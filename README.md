@@ -104,7 +104,8 @@ ASYMILLE_HOME=/path/to/asymille uv run pytest -q                          # + jo
 ASYMILLE_HOME=/path/to/asymille uv run --python 3.12 --group devstack pytest -q    # + a job through a local HAPS, with the agent's own tools
 ```
 
-33 tests with everything present. None calls a model: how the agent behaves
+35 tests with everything present, the last two against the application's
+image (`ASYMILLE_IMAGE=… pytest tests/test_image.py`, see `application/README.md`). None calls a model: how the agent behaves
 with one has not been measured (DESIGN.md §8).
 
 `uv run python tests/test_memory.py` prints, for each question of

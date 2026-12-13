@@ -6,7 +6,7 @@ command. A job brings data only.
     asymille_job.py   one job: reads JOB.json and the file of numbers, writes out/
     page.js           the page's own importer.js, plot.js and model.js, loaded in Node
     runtime.py        publishes the application on a HAPS and serves it
-    Dockerfile        the three above with Asymille, as an image (not built yet)
+    Dockerfile        the three above with Asymille, as an image
 
 It lives in the pack because the pack was made without changing Asymille's
 repository. Its place is beside the code it runs: DESIGN.md §9 says what moves
@@ -82,6 +82,34 @@ It publishes the application if it is not there, then serves it until stopped.
 Each job runs in its own directory, with an environment of three names (`PATH`,
 `ASYMILLE_HOME`, `MPLCONFIGDIR`), and is stopped after 300 s.
 
+## The image
+
+```bash
+docker build -f application/Dockerfile \
+    --build-context asymille=/path/to/a/checkout/of/asymille \
+    --build-arg ASYMILLE_COMMIT=$(git -C /path/to/a/checkout/of/asymille rev-parse HEAD) \
+    -t asymille-application .
+
+IMAGE=$(docker inspect -f '{{.Id}}' asymille-application)
+docker run --rm -e HAPS_PASSWORD -e ASYMILLE_IMAGE=$IMAGE asymille-application \
+    --ebservice https://…/api/v1 --ebuffer https://…/api/v1 --username maintainer --workdir /runs
+```
+
+Run from the root of the pack, with a checkout of Asymille given as a build
+context: the image holds its `asymille/` and `page/js/` and nothing else of it.
+The base image is named by its digest and the libraries installed are listed in
+`/opt/application/installed.txt`. The runtime runs as the user `runner`.
+
+`ASYMILLE_IMAGE` is what makes a job's record name the image: the runtime
+writes it into the published `code`, beside Asymille's commit. Give the id
+Docker shows for the image, or its digest in a registry once it is pushed.
+
+Behind a proxy that intercepts TLS, add `--secret id=ca,src=/path/to/ca-bundle.crt`
+(and `--network host` if the proxy listens on the machine itself): the
+certificate is used during the build and is not in the image.
+
+The image is not published anywhere: build it where the application is served.
+
 ## Tests
 
 ```bash
@@ -92,3 +120,10 @@ ASYMILLE_HOME=/path/to/asymille uv run --python 3.12 --group devstack pytest -q 
 The second starts ebservice and ebuffer on this machine (execution-kit's
 devstack), serves the application with `runtime.py`, and submits with
 execution-kit's agent tools.
+
+```bash
+ASYMILLE_IMAGE=asymille-application uv run --python 3.12 --group devstack pytest -q tests/test_image.py
+```
+
+runs a job inside the image, then serves the application FROM the image on the
+same local HAPS. It needs Docker and neither Asymille nor its libraries.

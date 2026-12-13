@@ -1,10 +1,10 @@
 # Design note — Asymille as a pack on HAPS
 
 Status: **first version built** (2026-12-13). The pack attaches to a platform,
-its application was run through a local HAPS with the agent's own tools, and
-its memory answers from Asymille's catalogue. Three things were *not* done and
-are named in §8: the agent has not been run with a model, the image has not
-been built, and nothing was published on a shared HAPS.
+its application was run through a local HAPS with the agent's own tools — from
+a virtual environment and from its image — and its memory answers from
+Asymille's catalogue. Two things were *not* done and are named in §8: the agent
+has not been run with a model, and nothing was published on a shared HAPS.
 
 Asymille's repository was not changed. Everything the pack needs of it and
 does not find there is in §9, as work owed.
@@ -284,9 +284,11 @@ On one machine, 2026-12-13, Asymille at commit `af48778`.
 | the same job through a local HAPS (execution-kit's devstack), submitted and read with `execution_kit.tools` | 4 to 8 s from `run_submit` to the files written back |
 | what the job record holds | the sha256 of `JOB.json` and of the data file, the command as published with Asymille's commit, `argv`, the results, the elapsed time |
 | the runtime's refusal of a file that is not a job's | the job fails before anything runs, naming the file |
+| the application's image (`application/Dockerfile`) | built in 46 s, 790 MB as Docker reports it; a job runs inside it with no network, as an ordinary user; served from it on the local HAPS, a job completes and its record names the image by its digest beside Asymille's commit |
+| the libraries in the image | numpy 2.5.5, scipy 1.18.1, lmfit 1.3.4, matplotlib 3.11.2, Node 20.19: the versions Asymille's own tests ran on here, Node aside (22 there) |
 | attaching the pack | `use_pack("fit")` → `connected`, `delegate_to_asymille`; the agent holds the 8 tools above and no shell, web or code tool |
 | both configurations | `agent-slapsci --validate` exits 0 |
-| tests | 33, none calling a model; 22 run with neither Asymille nor a HAPS |
+| tests | 35, none calling a model; 22 run with neither Asymille, a HAPS nor Docker |
 | the memory, asked by description | 24 of 33 questions answered first, 33 found; 14 and 28 before the descriptions were written (§7) |
 
 Not measured, and not to be read as done:
@@ -294,10 +296,11 @@ Not measured, and not to be read as done:
 - **The agent with a model.** No key was available. That the prompt leads a
   model to the four calls, to the right function, to passing warnings on, is a
   design, not an observation. This is the first thing to run.
-- **The image.** `application/Dockerfile` is written and was not built (no
-  Docker daemon on the machine). The runtime ran from a virtual environment.
-  Without a digest, a job record says which commit of Asymille ran but not
-  which numpy, scipy and lmfit.
+- **The image in a registry.** It was built and tested on one machine and
+  pushed nowhere: it does not outlive that machine. Its base is named by
+  digest, its libraries are not pinned: a rebuild later takes newer ones, and
+  is another image with another digest. `/opt/application/installed.txt` says
+  what a given image holds.
 - **A shared HAPS.** Only the devstack: one machine, password accounts, no
   instance suffix, no queue.
 - **The platform's resolver.** The tools ran with execution-kit's local
@@ -335,7 +338,8 @@ Not measured, and not to be read as done:
 
 **To publish:**
 
-5. Build the image, run the tests against it, publish with `--image <digest>`.
+5. Push the image to a registry the serving machine can pull from, and serve
+   with `ASYMILLE_IMAGE` set to its digest there.
 6. Who publishes, and under which instance, on the shared server.
 
 **On the platform:** nothing to install — `pack-kit` and `execution-kit` are
