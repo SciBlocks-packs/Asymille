@@ -325,10 +325,11 @@ Not measured, and not to be read as done:
   root, no home, the run directory alone mounted). That the image converts to a
   `.sif` and runs under Apptainer itself is the first thing to try on a machine
   that has it.
-- **The image in the registry.** A workflow of `SciBlocks-packs/haps` builds
-  it, tests it, pushes it to `ghcr.io/sciblocks-packs/asymille-job` and pins
-  its digest. It has not run yet: until it has, nothing names the image by a
-  digest.
+- **The image, pulled.** A workflow of `SciBlocks-packs/haps` built it on
+  GitHub's own machine, ran the service's 42 tests against it there, pushed it
+  to `ghcr.io/sciblocks-packs/asymille-job` and pinned its digest
+  (`sha256:f73f31e0…`) in the service. The package it made is private, as
+  every package a workflow pushes starts: nobody has pulled it yet.
 - **A shared HAPS.** Only a HAPS on one machine: password accounts, no queue.
 - **The platform's resolver.** The tools ran with execution-kit's local
   resolver (one user, files under `EXECUTION_KIT_HOME`), not with the
@@ -365,7 +366,7 @@ Not measured, and not to be read as done:
 
 **To serve it** (in `SciBlocks-packs/haps`):
 
-5. Let the image workflow run once, and make the package it pushes public, or
+5. Make the package `asymille-job` public (the organisation's Packages), or
    `apptainer pull` needs a login.
 6. Try a job under Apptainer itself.
 7. Who serves it, and under which instance, on the shared server.
