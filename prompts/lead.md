@@ -98,9 +98,13 @@ never rewritten — a new attempt takes a new name (`peak1`, `peak2`).
 2. **`prepare_job(name, data_file, x, y, model, …)`**. It writes
    `jobs/NAME/NAME.json` beside a copy of the data, and answers with the next
    call. Leave `model` empty for a figure alone.
-3. **`run_submit("asymille", {"job": NAME}, "jobs/NAME")`**, then
-   **`run_result(handle)`**. A job takes a few seconds. `ok=false` in the
-   results means Asymille refused the job, not that something broke.
+3. **`run_submit("asymille", {"name": NAME, "timeout": "120"}, "jobs/NAME")`**,
+   then **`run_result(handle)`**. A job takes a few seconds. Three outcomes:
+   - `[COMPLETED]` with `ok=true`: Asymille did the job. Go on to step 4.
+   - `[COMPLETED]` with `ok=false`: Asymille **refused** the job, and `summary`
+     is its sentence. Nothing broke: correct what it names.
+   - `[FAILED]`: the service did not run the job, or refused a file that is
+     not a job's. Not a verdict on your model.
 4. **`read_result("jobs/NAME")`**. This is what you report from.
 
 When Asymille refuses a job, its sentence says what to change (the columns the
@@ -149,7 +153,8 @@ asked for; `svg` keeps the text editable.
 
 - Paths relative to your working directory, always. Announce every file a job
   wrote: `jobs/NAME/out/figure.pdf`, `jobs/NAME/out/curve.csv`,
-  `jobs/NAME/out/report.txt`, `jobs/NAME/out/result.json`.
+  `jobs/NAME/out/report.txt`, `jobs/NAME/out/result.json`. (`jobs/NAME/logs/`
+  holds what the program printed: for whoever maintains the service.)
 - A value comes with its uncertainty and its unit. The unit is the column's;
   if the file gives none, say that the unit is not known.
 - Say where each thing you state came from: the memory, the result of a job

@@ -1,10 +1,16 @@
 # Design note — Asymille as a pack on HAPS
 
 Status: **first version built** (2026-12-13). The pack attaches to a platform,
-its application was run through a local HAPS with the agent's own tools — from
-a virtual environment and from its image — and its memory answers from
-Asymille's catalogue. Two things were *not* done and are named in §8: the agent
-has not been run with a model, and nothing was published on a shared HAPS.
+its memory answers from Asymille's catalogue, and a job written by its tools
+goes through execution-kit, a HAPS, the orchestrator of `SciBlocks-packs/haps`
+and the service's image, and comes back. Three things were *not* done and are
+named in §8: the agent has not been run with a model, the image has not run
+under Apptainer itself, and nothing was published on a shared HAPS.
+
+**The application is not in this repository.** It is the service `asymille` of
+`SciBlocks-packs/haps` (`services/asymille`): a pack names applications, it
+does not ship the runtime that serves them. It was written here first, in an
+`application/` directory, and moved there the same day (§5).
 
 Asymille's repository was not changed. Everything the pack needs of it and
 does not find there is in §9, as work owed.
@@ -34,8 +40,10 @@ What follows from them, and was chosen while building:
 - **One application, not two.** pybigdft has `bigdft` and `bigdft-dryrun`
   (`role: check`). A fit takes milliseconds and its refusals are sentences
   written for a person, so the fit is its own check.
-- **The application lives in the pack's repository** (`application/`), because
-  of decision 5. That is not its place: §9.
+- **The application lives in `SciBlocks-packs/haps`**, as `services/asymille`:
+  the repository where an administrator publishes and serves what the packs
+  declare. Decision 5 kept it out of Asymille's repository; that repository's
+  own rule keeps it out of this one.
 - **The page's code is run, not ported.** Reading a file, laying out a figure:
   both are JavaScript in Asymille, written without a DOM and already run in Node
   by Asymille's own tests. The application loads those files as they are.
@@ -78,7 +86,8 @@ either is executed.
 ```
 
 `fit` and `figure` are each optional. The full list of what a job may hold, and
-of what comes back, is in `application/README.md`; four points carry the design.
+of what comes back, is in `services/asymille/README.md` of `SciBlocks-packs/haps`;
+four points carry the design.
 
 **The model is one line of text.** Asymille already reads and writes a model
 as `p1:gaussian(center~5, sigma>0) + bg:linear` (`models.parse`, `models.write`).
@@ -105,8 +114,11 @@ Left out of a job, on purpose (decision 3): §10.
 
 ## 5. How the application is made
 
+It is `services/asymille` of `SciBlocks-packs/haps`; what follows is what this
+pack relies on. That repository's README is the reference.
+
 ```
-JOB.json + data ──► asymille_job.py
+NAME.json + data ──► asymille-job . NAME                       in the image, the run directory alone mounted
                       │  read      page.js ─► importer.js          the page's own detection of
                       │                                            headings, units, separators
                       │  fit       asymille.fitting                guess, then fit
@@ -117,30 +129,42 @@ JOB.json + data ──► asymille_job.py
                     out/  result.json  report.txt  curve.csv  figure.<fmt>  figure.json
 ```
 
-`asymille_job.py` decides nothing about a fit or a figure: it carries a job to
-the code that does. `page.js` loads Asymille's scripts from `ASYMILLE_HOME` the
-way `tools/check_page.js` does, and builds the graph with the page's own calls
+The job program decides nothing about a fit or a figure: it carries a job to
+the code that does. It loads Asymille's scripts the way Asymille's
+`tools/check_page.js` does, and builds the graph with the page's own calls
 (`sheetFrom`, `plot`, `addFit`, `showFit`, `applyFormat`, `layout`).
 
 **One copy, known.** Applying a journal's preset is `applyJournal`, in
-`page/js/inspect.js`, a panel that needs a browser. `page.js` holds its five
-lines as `formatOf` and hands the result to `plot.applyFormat`, which is the
-page's own. This is the one place where the application could drift from the
-page (§9).
+`page/js/inspect.js`, a panel that needs a browser. The job program holds its
+five lines as `formatOf` and hands the result to `plot.applyFormat`, which is
+the page's own. This is the one place where the application could drift from
+the page (§9).
 
-**One choice made here.** The engine draws a fitted curve on 800 points.
+**One choice made there.** The engine draws a fitted curve on 800 points.
 Measured on the example spectrum (4001 points over 4000 kHz, a peak 2 kHz
 wide): the curve as drawn peaked at 1.61e-7 where the fit puts 2.03e-7 — the
 figure showed a fit lower than the one found. The job asks for four points per
 point of data fitted (800 at least, 20 000 at most), and the peak is drawn at
 2.05e-7. `fit.points` overrides it.
 
-`runtime.py` publishes the application and serves it, on the model of
-execution-kit's `echo` runtime. What is fixed there, and therefore in no job:
-the command (an argv, never a shell); the code, whose commit is written into
-the published `code`; what a job may bring — `JOB.json` and files of numbers,
-by name, eight at most, at the top of the archive. Each job runs in its own
-directory with an environment of three names.
+**What the service fixes**, and is therefore in no job: the command
+(`asymille-job . NAME`, an argv, never a shell); the image, named by digest in
+the published `code`, which holds Asymille at one commit and its libraries at
+exact versions; what a job may bring — `NAME.json` and files of numbers, by
+name, eight at most, flat. Each job runs with `apptainer exec --containall
+--cleanenv`, its run directory alone mounted.
+
+**Three outcomes reach the agent**, and the prompt tells them apart: completed
+with `ok=true`; completed with `ok=false`, Asymille's refusal and its sentence;
+failed, the service not having run the job. The first version here had only an
+exit code and a line of text to tell the first two apart.
+
+**What moving it changed for this pack.** The job is submitted with `name` and
+`timeout`, as a BigDFT run is, where it was `job`. `application/` and the two
+tests that ran it are gone from this repository; `tests/test_jobs.py` keeps
+the one thing two repositories must agree on — what `prepare_job` writes is
+what the application reads, and what it answers is what `read_result` reads —
+and runs it against the service's image when one is there.
 
 ## 6. The agent
 
@@ -280,15 +304,14 @@ On one machine, 2026-12-13, Asymille at commit `af48778`.
 | | |
 |---|---|
 | the engine alone, two Gaussians and a line on 500 points | `guess` 3 ms, `fit` 12 ms |
-| one job, run directly: the example spectrum (4001 points), a Lorentzian on a constant, a PDF at `aps-1` | 0.6 s inside the program; 2.0 s for the process as the runtime sees it |
-| the same job through a local HAPS (execution-kit's devstack), submitted and read with `execution_kit.tools` | 4 to 8 s from `run_submit` to the files written back |
-| what the job record holds | the sha256 of `JOB.json` and of the data file, the command as published with Asymille's commit, `argv`, the results, the elapsed time |
+| one job in the service's image: the example spectrum (4001 points), a Lorentzian on a constant, a PDF at `aps-1` | 0.5 s inside the program, 2.1 s for the container from start to end (Docker) |
+| the whole chain, once: `prepare_job`, `run_submit`, `run_result`, `read_result`, on a local HAPS served by `haps serve` reading THIS pack's `config.yaml` | the job completes in 4 to 9 s and its seven files are written back; a misspelt function comes back as `ok=false` with Asymille's sentence, in 4 s |
+| what the job record holds | the sha256 of `NAME.json` and of the data file, the command as published (the image it names), `argv`, the results, the elapsed time |
 | the runtime's refusal of a file that is not a job's | the job fails before anything runs, naming the file |
-| the application's image (`application/Dockerfile`) | built in 46 s, 790 MB as Docker reports it; a job runs inside it with no network, as an ordinary user; served from it on the local HAPS, a job completes and its record names the image by its digest beside Asymille's commit |
-| the libraries in the image | numpy 2.5.5, scipy 1.18.1, lmfit 1.3.4, matplotlib 3.11.2, Node 20.19: the versions Asymille's own tests ran on here, Node aside (22 there) |
+| the image | Asymille at one commit, numpy 2.5.5, scipy 1.18.1, lmfit 1.3.4, matplotlib 3.11.2 pinned, Node 20.19; 768 MB as Docker reports it. A job runs in it with no network, a read-only root and no home |
 | attaching the pack | `use_pack("fit")` → `connected`, `delegate_to_asymille`; the agent holds the 8 tools above and no shell, web or code tool |
 | both configurations | `agent-slapsci --validate` exits 0 |
-| tests | 35, none calling a model; 22 run with neither Asymille, a HAPS nor Docker |
+| tests | 24 here, none calling a model, one of them against the service's image; 129 in `SciBlocks-packs/haps`, 2 of them real jobs through `haps serve` |
 | the memory, asked by description | 24 of 33 questions answered first, 33 found; 14 and 28 before the descriptions were written (§7) |
 
 Not measured, and not to be read as done:
@@ -296,13 +319,17 @@ Not measured, and not to be read as done:
 - **The agent with a model.** No key was available. That the prompt leads a
   model to the four calls, to the right function, to passing warnings on, is a
   design, not an observation. This is the first thing to run.
-- **The image in a registry.** It was built and tested on one machine and
-  pushed nowhere: it does not outlive that machine. Its base is named by
-  digest, its libraries are not pinned: a rebuild later takes newer ones, and
-  is another image with another digest. `/opt/application/installed.txt` says
-  what a given image holds.
-- **A shared HAPS.** Only the devstack: one machine, password accounts, no
-  instance suffix, no queue.
+- **Apptainer.** The service starts the image with Apptainer; the machine it
+  was written on had none, and installing it was refused. Every job above ran
+  with Docker standing in, under the same restrictions (no network, a read-only
+  root, no home, the run directory alone mounted). That the image converts to a
+  `.sif` and runs under Apptainer itself is the first thing to try on a machine
+  that has it.
+- **The image in the registry.** A workflow of `SciBlocks-packs/haps` builds
+  it, tests it, pushes it to `ghcr.io/sciblocks-packs/asymille-job` and pins
+  its digest. It has not run yet: until it has, nothing names the image by a
+  digest.
+- **A shared HAPS.** Only a HAPS on one machine: password accounts, no queue.
 - **The platform's resolver.** The tools ran with execution-kit's local
   resolver (one user, files under `EXECUTION_KIT_HOME`), not with the
   platform's, which reads the user from the workspace path.
@@ -319,12 +346,13 @@ Not measured, and not to be read as done:
    again.
 1. **`applyJournal` moves from `inspect.js` to `plot.js`**, beside
    `applyFormat`. `page.js` then calls it and its copy goes. Five lines.
-2. **The application moves there**: `asymille_job.py`, `page.js`, `runtime.py`,
-   the Dockerfile, and `tests/test_application.py`. A program that runs
-   Asymille belongs with Asymille's tests, so that a change of `model.js` that
-   breaks a job fails where it is made. The pack keeps the agent's side. Until
-   then, the application is tied to the page's internal calls with nothing in
-   Asymille's repository to say so.
+2. **A test of its own for what the application uses of the page.** The job
+   program calls `sheetFrom`, `plot`, `addFit`, `showFit`, `applyFormat` and
+   `layout` of `model.js` and `plot.js`. Nothing in Asymille's repository says
+   so: a change there that breaks a job is seen only when the service's image
+   is rebuilt at a newer commit and its tests run. The image names its commit,
+   so nothing breaks by itself; but the day to find out is the day of the
+   change.
 3. **A licence.** The repository has none; the pack has none either, rather
    than choose one for it.
 
@@ -333,14 +361,14 @@ Not measured, and not to be read as done:
 4. **What an application accepts does not travel.** `Application.accepts`
    exists, and `HapsBackend` does not fill it. So `run_submit` sends every
    file of the job's directory, and the runtime is the only check. It is why a
-   job is a directory of its own, and why `prepare_job` builds it. The runtime
-   publishes its list as a tag (`accepts::…`) for the day it is read.
+   job is a directory of its own, and why `prepare_job` builds it.
 
-**To publish:**
+**To serve it** (in `SciBlocks-packs/haps`):
 
-5. Push the image to a registry the serving machine can pull from, and serve
-   with `ASYMILLE_IMAGE` set to its digest there.
-6. Who publishes, and under which instance, on the shared server.
+5. Let the image workflow run once, and make the package it pushes public, or
+   `apptainer pull` needs a login.
+6. Try a job under Apptainer itself.
+7. Who serves it, and under which instance, on the shared server.
 
 **On the platform:** nothing to install — `pack-kit` and `execution-kit` are
 its own dependencies — and nothing to build: the memory comes with the pack.

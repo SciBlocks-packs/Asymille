@@ -19,7 +19,7 @@ owed. Read it before changing anything here.
 |---|---|
 | user's agent | `config.yaml` — writes jobs, runs nothing, read-only memory, no network, no shell |
 | maintainer's agents | `config_admin.yaml` — the curator and its builder, as pack-kit scaffolds them |
-| the application | `application/` — one job program, the page's code loaded in Node, a HAPS runtime |
+| the application | not here: the service `asymille` of [`SciBlocks-packs/haps`](https://github.com/SciBlocks-packs/haps) (`services/asymille`) — its XGTD, its runtime, its image |
 | the memory | `memory/asymille.db` — Asymille's catalogue, loaded from `data/asymille-catalogue.ttl` **without an LLM**. Versioned here: 1.3 MB, and a clone answers at once |
 
 ## What the agent does
@@ -56,7 +56,10 @@ On a platform, the directory goes under its packs root; `use_pack("asymille")`
 pack are standard library.
 
 **The application must be published on the user's execution target**, or the
-agent says that nothing can run. `application/README.md` says how to serve it.
+agent says that nothing can run. That is the administrator's gesture, done
+with `SciBlocks-packs/haps` before the platform starts: `haps scan` shows this
+pack's application matched to its service, `haps pull` fetches the image,
+`haps serve` publishes it and runs its jobs.
 
 ## The files
 
@@ -74,7 +77,6 @@ asymille/
   fetchers/
     build_catalogue.py   writes the catalogue from a checkout of Asymille
     ttl_instances.py     loads it into the memory (pack-kit's loader, copied as pack-kit asks)
-  application/           the HAPS application: job program, page code in Node, runtime, Dockerfile
   tests/                 the pack, its tools, its memory asked by description, the application alone and through a local HAPS
   memory/                the graph, versioned: rebuilt by fetchers/ttl_instances.py, never edited by hand
   learn.sh  serve.sh     launchers into pack-kit — never copies, never edited
@@ -82,31 +84,33 @@ asymille/
 
 ## When Asymille changes
 
-The catalogue and the application must describe the same code.
+The catalogue and the application must describe the same code. The
+application's image names one commit of Asymille (`ASYMILLE_COMMIT` in
+`services/asymille/image/Dockerfile` of `SciBlocks-packs/haps`); the catalogue
+says in its header which commit it was read from.
 
 ```bash
-export ASYMILLE_HOME=/path/to/the/new/checkout
+export ASYMILLE_HOME=/path/to/a/checkout/at/that/commit
 uv run python fetchers/build_catalogue.py          # rewrites data/asymille-catalogue.ttl
 uv run python fetchers/ttl_instances.py --prune    # reloads the memory, drops what vanished
-uv run --python 3.12 --group devstack pytest -q    # the application, through a local HAPS
 git add data/ memory/                              # the catalogue and its memory are committed together
 ```
 
-Then republish the application from that checkout. `tests/test_pack.py` fails
-when the catalogue is not what the registries of `ASYMILLE_HOME` give, and when
-the memory does not hold the catalogue.
+`tests/test_pack.py` fails when the catalogue is not what the registries of
+`ASYMILLE_HOME` give, and when the memory does not hold the catalogue.
 
 ## Tests
 
 ```bash
-uv run pytest -q                                                          # the pack and its tools: no Asymille, no HAPS
-ASYMILLE_HOME=/path/to/asymille uv run pytest -q                          # + jobs run directly, + the catalogue against the registries
-ASYMILLE_HOME=/path/to/asymille uv run --python 3.12 --group devstack pytest -q    # + a job through a local HAPS, with the agent's own tools
+uv run pytest -q                                              # the pack, its tools, its memory: no Asymille, no HAPS
+ASYMILLE_HOME=/path/to/asymille uv run pytest -q              # + the catalogue against the registries
+ASYMILLE_JOB_IMAGE=asymille-job uv run pytest -q              # + what prepare_job writes, run by the service's image
 ```
 
-35 tests with everything present, the last two against the application's
-image (`ASYMILLE_IMAGE=… pytest tests/test_image.py`, see `application/README.md`). None calls a model: how the agent behaves
-with one has not been measured (DESIGN.md §8).
+24 tests with everything present, 22 without Asymille or the image. None calls a model: how the agent behaves
+with one has not been measured (DESIGN.md §8). A job from end to end — this
+pack's tools, a HAPS, the service — is tested where the service is, in
+`SciBlocks-packs/haps`.
 
 `uv run python tests/test_memory.py` prints, for each question of
 `tests/data/questions.json`, where its answer came in the memory. Run it after

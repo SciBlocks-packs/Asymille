@@ -28,7 +28,8 @@ _RootArg = Optional[Union[str, Path]]
 JOBS = "jobs"
 JOB_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
 #: The names the application's runtime accepts for a file of numbers
-#: (ACCEPTED in application/runtime.py, which is the authority).
+#: (asymille_haps/inputs.py of the service, in SciBlocks-packs/haps, which is
+#: the authority: this list saves a round trip, it decides nothing).
 DATA_SUFFIXES = (".txt", ".csv", ".tsv", ".dat", ".asc", ".xy")
 MAX_BYTES = 50_000_000
 
@@ -162,7 +163,8 @@ def prepare_job(name: str, data_file: str, x: str, y: str, model: str = "", yerr
         return json.dumps({"error": str(exc)})
     return json.dumps({
         "directory": f"{JOBS}/{name}", "files": [f"{name}.json", source.name], "job": asked,
-        "next": f'run_submit("asymille", {{"job": "{name}"}}, "{JOBS}/{name}") then run_result(handle), then read_result("{JOBS}/{name}")',
+        "next": f'run_submit("asymille", {{"name": "{name}", "timeout": "120"}}, "{JOBS}/{name}") then run_result(handle), '
+                f'then read_result("{JOBS}/{name}")',
     }, ensure_ascii=False)
 
 

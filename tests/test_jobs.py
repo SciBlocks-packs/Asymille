@@ -25,7 +25,7 @@ def test_a_job_is_a_directory_with_its_description_and_a_copy_of_the_data(root: 
     said = json.loads(jobs.prepare_job("two", "data/peaks.csv", "Energy", "Counts", "p1:gaussian + bg:linear", yerr="err", x_from="", x_to="5",
                                        journal="aps-1", format="PDF", width_mm="80", band="true", components=False, _root=root))
     assert said["directory"] == "jobs/two" and sorted(said["files"]) == ["peaks.csv", "two.json"]
-    assert 'run_submit("asymille", {"job": "two"}, "jobs/two")' in said["next"]
+    assert 'run_submit("asymille", {"name": "two", "timeout": "120"}, "jobs/two")' in said["next"]
     written = json.loads((root / "jobs" / "two" / "two.json").read_text(encoding="utf-8"))
     assert written == {"data": "peaks.csv", "x": "Energy", "y": "Counts", "yerr": "err", "range": [None, 5.0],
                        "fit": {"model": "p1:gaussian + bg:linear"}, "figure": {"format": "pdf", "journal": "aps-1", "width": 80.0, "band": True}}
@@ -101,3 +101,44 @@ def test_a_refusal_and_a_job_that_has_not_come_back(root: Path) -> None:
     assert said.startswith("[REFUSED] y: no column 'Count'. The file holds 1: Energy, 2: Counts") and "Nothing was computed" in said
     # a job that was run is not written over
     assert "already run" in json.loads(jobs.prepare_job("bad", "data/peaks.csv", "1", "2", "p1:gaussian", _root=root))["error"]
+
+
+# ── the contract with the application, which lives in another repository ─────
+
+def _job_image() -> str:
+    import os
+    import shutil
+    import subprocess
+
+    image = os.environ.get("ASYMILLE_JOB_IMAGE", "")
+    if not image or shutil.which("docker") is None:
+        return ""
+    return image if subprocess.run(["docker", "image", "inspect", image], capture_output=True).returncode == 0 else ""
+
+
+@pytest.mark.skipif(not _job_image(), reason="needs ASYMILLE_JOB_IMAGE: the image of the asymille service (SciBlocks-packs/haps) in a local Docker")
+def test_what_prepare_job_writes_is_what_the_application_reads_and_what_it_answers_is_what_read_result_reads(root: Path) -> None:
+    """Two repositories, one format: every option prepare_job can write, run by the real job program."""
+    import math
+    import os
+    import random
+    import subprocess
+
+    rng = random.Random(0)
+    rows = ["Energy (eV);Counts;err"]
+    for i in range(300):
+        x = 10 * i / 299
+        rows.append(f"{x:.5f};{3 * math.exp(-(x - 4) ** 2 / 0.5) + 0.2 + 0.05 * x + rng.gauss(0, 0.05):.5f};0.05")
+    (root / "data" / "peak.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    said = json.loads(jobs.prepare_job("all", "data/peak.csv", "Energy", "Counts", "p1:gaussian + bg:linear", yerr="err", x_from="1", x_to="8",
+                                       weights="instrumental", journal="nature-1", format="png", width_mm="80", height_mm="60",
+                                       x_label="E (eV)", y_label="Counts", title="A peak", log_y=True, band=True, components=True, _root=root))
+    where = root / said["directory"]
+    done = subprocess.run(["docker", "run", "--rm", "--network", "none", "--read-only", "--tmpfs", "/tmp", "--user", f"{os.getuid()}:{os.getgid()}",
+                           "-e", "HOME=/nonexistent", "-v", f"{where}:{where}", "-w", str(where), "--entrypoint", "asymille-job", _job_image(), ".", "all"],
+                          capture_output=True, text=True, timeout=300)
+    assert done.returncode == 0 and done.stdout.startswith("fit converged"), done.stdout + done.stderr
+    read = jobs.read_result(said["directory"], _root=root)
+    assert read.startswith("[DONE] job all") and "FIT CONVERGED" in read and "p1_center = " in read and "reduced χ² " in read
+    assert "FIGURE jobs/all/out/figure.png: 80 x 60 mm, png at 600 dpi" in read and "y axis: 'Counts', log" in read and "title 'A peak'" in read
+    assert "drawn: fitted band" in read and "journal preset nature-1" in read and "not re-read from the publishers' sites" in read

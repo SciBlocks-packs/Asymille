@@ -31,14 +31,20 @@ pack:
   # run_* tools (below). Nothing in this file names a server, an account or a
   # key.
   #
-  #   asymille   `python asymille_job.py RUNDIR JOB` on JOB.json and the file of
-  #              numbers it names: a fit, a figure, or both (application/)
+  #   asymille   `asymille-job . NAME` on NAME.json and the file of numbers
+  #              it names: a fit, a figure, or both
+  #
+  # WHERE THE APPLICATION IS. Not here: a pack names applications, it does not
+  # ship the runtime that serves them. It is the service `asymille` of
+  # SciBlocks-packs/haps (services/asymille): its XGTD, its runtime, its image.
+  # `haps serve`, run by whoever administers the HAPS, publishes it for every
+  # pack that declares it — which is what the entry below does.
   #
   # ONE application, where pybigdft has two. A fit takes milliseconds and its
   # refusals are written for a person, so the fit is its own check: there is no
   # `role: check` to declare.
   #
-  # On a shared server the publisher sets an instance and the mime type
+  # On a shared server the administrator sets an instance and the mime type
   # becomes application/x-asymille-<instance>; the platform resolves that, not
   # this file.
   applications:
@@ -47,8 +53,7 @@ pack:
       role: compute
 
   # No `container:` — nothing here is run by the maintainer's agent either. For
-  # computation, the image is part of the published application
-  # (application/Dockerfile).
+  # computation, the image is part of the published application.
 
 
 agents:
