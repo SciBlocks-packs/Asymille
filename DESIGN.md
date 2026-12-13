@@ -199,8 +199,13 @@ column figure for Physical Review", `query_memory` returns the three APS
 presets with their widths and the reserve; asked for "an exponential decay
 with two time constants", `exp_decay2` first, with its line.
 
-Three choices:
+Four choices:
 
+- **The database is versioned with the pack**, where pybigdft attaches its own
+  to a release. Decided by the maintainer once it was built: it is 2.6 MB, it
+  costs no model call to rebuild, and reading it does not change the file
+  (measured: the same sha256 before and after a `query_memory`). A clone then
+  answers at once. The cost is 2.6 MB of history at each new catalogue.
 - **`binary`**, not `nary`: every fact is pairwise. Prose learned beside the
   catalogue later would bring n-ary facts; that is the day to rebuild in
   `nary`, not to mix two shapes in one graph. `sources.yaml` declares nothing.
@@ -231,7 +236,7 @@ On one machine, 2026-12-13, Asymille at commit `af48778`.
 | the runtime's refusal of a file that is not a job's | the job fails before anything runs, naming the file |
 | attaching the pack | `use_pack("fit")` → `connected`, `delegate_to_asymille`; the agent holds the 8 tools above and no shell, web or code tool |
 | both configurations | `agent-slapsci --validate` exits 0 |
-| tests | 31, none calling a model; 20 run with neither Asymille nor a HAPS |
+| tests | 32, none calling a model; 21 run with neither Asymille nor a HAPS |
 
 Not measured, and not to be read as done:
 
@@ -279,8 +284,7 @@ Not measured, and not to be read as done:
 6. Who publishes, and under which instance, on the shared server.
 
 **On the platform:** nothing to install — `pack-kit` and `execution-kit` are
-its own dependencies. The memory is rebuilt at install by one command, with no
-key. A pack-kit release could carry the database as pybigdft's does.
+its own dependencies — and nothing to build: the memory comes with the pack.
 
 ## 10. Left out, and how each would open
 

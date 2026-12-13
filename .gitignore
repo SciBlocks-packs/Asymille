@@ -1,5 +1,12 @@
+# The memory IS versioned in this pack (memory/asymille.db, memory/ttl_state.json):
+# it is small (2.6 MB), built without an LLM from data/asymille-catalogue.ttl, and
+# reading it does not change the file. A clone then answers at once. Only SQLite's
+# transient files and the report of a learn.sh run are left out.
+memory/*.db-wal
+memory/*.db-shm
+memory/*.db-journal
+memory/last_run.json
 # Runtime state: regenerated, never versioned.
-memory/
 knowledge/
 sandbox/
 # experience/ — the builder's experience memory — is NOT here: it is lived once,

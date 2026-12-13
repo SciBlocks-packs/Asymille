@@ -74,6 +74,29 @@ def test_the_catalogue_is_a_graph_under_the_schema() -> None:
     assert "response" not in labels and "smooth_savgol" not in labels
 
 
+def test_the_memory_shipped_holds_the_catalogue() -> None:
+    """memory/asymille.db is versioned: it must be the reading of data/asymille-catalogue.ttl, whole and of this file."""
+    import json
+    import re
+    import sqlite3
+
+    catalogue = (PACK / "data" / "asymille-catalogue.ttl").read_text(encoding="utf-8")
+    individuals = {"data/asymille-catalogue.ttl#" + name for name in re.findall(r"^asymille:(\S+) a asymille:", catalogue, flags=re.M)}
+    db = sqlite3.connect(f"file:{PACK / 'memory' / 'asymille.db'}?mode=ro", uri=True)
+    try:
+        sources = {row[0] for row in db.execute("select source from memories")}
+        state = dict(db.execute("select key, value from system_state"))
+        triplets = db.execute("select count(*) from triplets").fetchone()[0]
+        rejected = db.execute("select count(*) from dead_letters").fetchone()[0]
+    finally:
+        db.close()
+    assert sources == individuals and len(sources) == 376
+    assert triplets > 1000 and rejected == 0
+    assert state["ontology_triplet_mode"] == "binary" == native_env()["MEMORY_TRIPLET_MODE"]
+    # the loader's own record of what it read: the same individuals, so a re-run changes nothing
+    assert set(json.loads((PACK / "memory" / "ttl_state.json").read_text(encoding="utf-8"))) == individuals
+
+
 @pytest.mark.skipif(not os.environ.get("ASYMILLE_HOME"), reason="needs ASYMILLE_HOME (a checkout of Asymille)")
 def test_the_catalogue_is_what_the_registries_give() -> None:
     pytest.importorskip("lmfit")

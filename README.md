@@ -20,7 +20,7 @@ owed. Read it before changing anything here.
 | user's agent | `config.yaml` — writes jobs, runs nothing, read-only memory, no network, no shell |
 | maintainer's agents | `config_admin.yaml` — the curator and its builder, as pack-kit scaffolds them |
 | the application | `application/` — one job program, the page's code loaded in Node, a HAPS runtime |
-| the memory | `memory/asymille.db` — Asymille's catalogue, loaded from `data/asymille-catalogue.ttl` **without an LLM** (gitignored: rebuilt in seconds) |
+| the memory | `memory/asymille.db` — Asymille's catalogue, loaded from `data/asymille-catalogue.ttl` **without an LLM**. Versioned here: 2.6 MB, and a clone answers at once |
 
 ## What the agent does
 
@@ -42,10 +42,13 @@ reachable from here: DESIGN.md §10.
 ```bash
 git clone <this repository> asymille && cd asymille
 uv sync                                    # .venv/: pack-kit, execution-kit, the memory bricks
-uv run python fetchers/ttl_instances.py    # memory/asymille.db from data/asymille-catalogue.ttl — no LLM, no key
 uv run agent-slapsci --validate -c config.yaml
 uv run pytest -q
 ```
+
+The memory comes with the clone. `uv run python fetchers/ttl_instances.py`
+rebuilds it from `data/asymille-catalogue.ttl`, in seconds, with no LLM and no
+key; it leaves the file as it is when nothing changed.
 
 On a platform, the directory goes under its packs root; `use_pack("asymille")`
 (or its alias `fit`) attaches it. The host provides `pack-kit` and
@@ -72,7 +75,7 @@ asymille/
     ttl_instances.py     loads it into the memory (pack-kit's loader, copied as pack-kit asks)
   application/           the HAPS application: job program, page code in Node, runtime, Dockerfile
   tests/                 the pack, its tools, the application alone and through a local HAPS
-  memory/                the graph — rebuilt, never versioned
+  memory/                the graph, versioned: rebuilt by fetchers/ttl_instances.py, never edited by hand
   learn.sh  serve.sh     launchers into pack-kit — never copies, never edited
 ```
 
@@ -85,10 +88,12 @@ export ASYMILLE_HOME=/path/to/the/new/checkout
 uv run python fetchers/build_catalogue.py          # rewrites data/asymille-catalogue.ttl
 uv run python fetchers/ttl_instances.py --prune    # reloads the memory, drops what vanished
 uv run --python 3.12 --group devstack pytest -q    # the application, through a local HAPS
+git add data/ memory/                              # the catalogue and its memory are committed together
 ```
 
 Then republish the application from that checkout. `tests/test_pack.py` fails
-when the catalogue is not what the registries of `ASYMILLE_HOME` give.
+when the catalogue is not what the registries of `ASYMILLE_HOME` give, and when
+the memory does not hold the catalogue.
 
 ## Tests
 
@@ -98,5 +103,5 @@ ASYMILLE_HOME=/path/to/asymille uv run pytest -q                          # + jo
 ASYMILLE_HOME=/path/to/asymille uv run --python 3.12 --group devstack pytest -q    # + a job through a local HAPS, with the agent's own tools
 ```
 
-31 tests with everything present. None calls a model: how the agent behaves
+32 tests with everything present. None calls a model: how the agent behaves
 with one has not been measured (DESIGN.md §8).
