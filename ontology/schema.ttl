@@ -28,18 +28,31 @@
 #  would be the day to add pivots and to rebuild the memory in
 #  `nary`, not to mix the two shapes in one graph.
 #
-#  THREE CONVENTIONS, carried over from the packs that work
+#  FIVE CONVENTIONS, carried over from the packs that work
 #
 #  - The things of the domain are DATA, not properties: a new fit
 #    function is an individual, and never edits this file.
 #  - Categorical -> node; numeric -> literal. A family or a
 #    publisher is a node (one asks "every function of that family");
 #    a width in millimetres is a number.
-#  - `belongs to` qualifies a label: the parameter `center` of
-#    `gaussian` is the node `gaussian.center`, because fifty
-#    functions have a `center` and a bare label would make them one
-#    word. The loader reads this predicate BY ITS LABEL
-#    (QUALIFYING_PREDICATES in fetchers/ttl_instances.py).
+#  - EVERY PROPERTY CARRIES AN rdfs:label, in plain words. The
+#    loader reads one of them BY THAT LABEL, and without one a
+#    property is known by its local name (`hasDescription`), which
+#    does not match. This file shipped without labels once: no
+#    description reached a vector, with nothing to say so.
+#      "has description"  is what a node's VECTOR is built from: the
+#                         text a question is compared with. A node
+#                         without one is found by its name alone.
+#  - A NODE IS A THING ONE ASKS FOR. A function, a preset, a
+#    weighting. A parameter is not: nobody asks for `sigma`, and no
+#    two functions share one. Parameters were nodes once, 192 of
+#    them, and a question about a curve brought back parameters
+#    before functions. They are statements of their function now.
+#  - A description says what the thing IS FOR, in the words a person
+#    would ask with. It is generated from Asymille's registries like
+#    the rest (fetchers/build_catalogue.py): the label, the note, the
+#    meaning of each parameter. tests/data/questions.json holds
+#    questions asked by description, and a test asks them.
 # =============================================================
 
 @prefix asymille: <https://sciblocks.org/onto/pack/asymille#> .
@@ -48,7 +61,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 <https://sciblocks.org/onto/pack/asymille> a owl:Ontology ;
-  owl:versionInfo "0.1" ;
+  owl:versionInfo "0.3" ;
   rdfs:label "asymille pack — catalogue schema" ;
   rdfs:comment """Deliberately axiom-poor: no disjointness, no cardinality.
   The individuals are generated from Asymille's registries, which are checked
@@ -68,42 +81,40 @@ asymille:Family a owl:Class ;
   rdfs:label "Family of functions" ;
   rdfs:comment "Peaks, baselines, exponentials… A node, so one can ask for every function of a family."@en .
 
-asymille:Parameter a owl:Class ;
-  rdfs:label "Parameter" ;
-  rdfs:comment """A parameter of ONE fit function. In a model it is called
-  `<id>_<name>` (p1_center), `id` being the name the component was given."""@en .
+asymille:CustomFormula a owl:Class ;
+  rdfs:label "Custom formula" ;
+  rdfs:comment """A component written as a formula of x, `id:{a*exp(-x/tau)}(a~1, tau~2)`,
+  for a law the catalogue does not hold. ONE individual: what a formula may call
+  (besides + - * / ^ and numbers) is its description. Nothing else is read: an
+  expression is walked, never executed."""@en .
 
-asymille:DerivedQuantity a owl:Class ;
-  rdfs:label "Derived quantity" ;
-  rdfs:comment """What a fit computes from the parameters of a function, with its
-  uncertainty: a width at half maximum, a height. Reported as `<id>_<name>`."""@en .
-
-asymille:ExpressionFunction a owl:Class ;
-  rdfs:label "Function of a custom expression" ;
-  rdfs:comment """What a custom component `id:{a*exp(-x/tau)}` may call, besides
-  + - * / ^ and numbers. Nothing else is read: an expression is walked, never executed."""@en .
-
-asymille:inFamily   a owl:ObjectProperty ; rdfs:domain asymille:FitFunction ; rdfs:range asymille:Family .
-asymille:hasKind    a owl:DatatypeProperty ; rdfs:domain asymille:FitFunction ; rdfs:range xsd:string ;
+asymille:inFamily   a owl:ObjectProperty ; rdfs:label "in family" ; rdfs:domain asymille:FitFunction ; rdfs:range asymille:Family .
+asymille:hasKind    a owl:DatatypeProperty ; rdfs:label "has kind" ; rdfs:domain asymille:FitFunction ; rdfs:range xsd:string ;
   rdfs:comment "peak, baseline or curve: it decides how starting values are read from the data."@en .
-asymille:hasEquation a owl:DatatypeProperty ; rdfs:domain asymille:FitFunction ; rdfs:range xsd:string ;
+asymille:hasEquation a owl:DatatypeProperty ; rdfs:label "has equation" ; rdfs:domain asymille:FitFunction ; rdfs:range xsd:string ;
   rdfs:comment "The equation on one line, in the markup Asymille draws (x_c, ^2, \\sigma)."@en .
-asymille:hasNote    a owl:DatatypeProperty ; rdfs:range xsd:string ;
-  rdfs:comment "Domain left open: a function and a preset each carry one."@en .
-asymille:writtenAs  a owl:DatatypeProperty ; rdfs:domain asymille:FitFunction ; rdfs:range xsd:string ;
+asymille:hasNote    a owl:DatatypeProperty ; rdfs:label "has note" ; rdfs:range xsd:string ;
+  rdfs:comment "Domain left open: a function and a preset each carry one. Asymille's own words."@en .
+asymille:writtenAs  a owl:DatatypeProperty ; rdfs:label "written as" ; rdfs:range xsd:string ;
   rdfs:comment """The function as a component of a model, with every parameter at
   its default: a line Asymille itself wrote and read back. Verbatim."""@en .
 
-asymille:belongsTo  a owl:ObjectProperty ; rdfs:range asymille:FitFunction ;
-  rdfs:comment "Domain left open: a parameter and a derived quantity each belong to a function."@en .
-asymille:hasMeaning a owl:DatatypeProperty ; rdfs:range xsd:string ;
-  rdfs:comment "What the parameter or the quantity is, in words: 'position of the maximum'."@en .
-asymille:hasSymbol  a owl:DatatypeProperty ; rdfs:domain asymille:Parameter ; rdfs:range xsd:string ;
-  rdfs:comment "How the equation writes it."@en .
-asymille:hasDefault a owl:DatatypeProperty ; rdfs:domain asymille:Parameter ;
-  rdfs:comment "The value it takes when a model does not write it AND the job does not read it from the data."@en .
-asymille:hasLowerBound a owl:DatatypeProperty ; rdfs:domain asymille:Parameter .
-asymille:hasUpperBound a owl:DatatypeProperty ; rdfs:domain asymille:Parameter .
+asymille:hasDescription a owl:DatatypeProperty ; rdfs:label "has description" ; rdfs:range xsd:string ;
+  rdfs:comment """Domain left open: what the thing is, or is for, in words. The
+  label is read by the loader: a node's vector is built from this text."""@en .
+asymille:askedAs a owl:DatatypeProperty ; rdfs:label "asked as" ; rdfs:domain asymille:FitFunction ; rdfs:range xsd:string ;
+  rdfs:comment """What the function is called and fitted to, in the words of a
+  question. NOT Asymille's words: written by hand with the pack
+  (data/function-uses.yaml), where the registry gives an equation and no use.
+  Stated apart from `has note` so that the two can be told apart."""@en .
+asymille:hasParameter a owl:DatatypeProperty ; rdfs:label "has parameter" ; rdfs:domain asymille:FitFunction ; rdfs:range xsd:string ;
+  rdfs:comment """One statement per parameter: its name, its meaning, its default,
+  its bounds, how the equation writes it. In a model the parameter is called
+  `<id>_<name>` (p1_center), `id` being the name the component was given. A
+  value of its function and not a node: no two functions share a parameter."""@en .
+asymille:alsoGives a owl:DatatypeProperty ; rdfs:label "also gives" ; rdfs:domain asymille:FitFunction ; rdfs:range xsd:string ;
+  rdfs:comment """One statement per quantity a fit computes from the parameters, with
+  its uncertainty: a width at half maximum, a height. Reported as `<id>_<name>`."""@en .
 
 
 # =============================================================
@@ -118,8 +129,8 @@ asymille:FitMethod a owl:Class ;
   rdfs:label "Fit method" ;
   rdfs:comment "The minimiser: the value of `fit.method` in a job."@en .
 
-asymille:hasDescription a owl:DatatypeProperty ; rdfs:range xsd:string ;
-  rdfs:comment "Domain left open: a weighting, a method and a figure format each carry one."@en .
+# `has description` (§1) also says what a weighting, a method, a figure format
+# and a journal preset are.
 
 
 # =============================================================
@@ -140,22 +151,22 @@ asymille:FigureFormat a owl:Class ;
   rdfs:label "Figure format" ;
   rdfs:comment "The value of `figure.format` in a job."@en .
 
-asymille:publishedBy  a owl:ObjectProperty ; rdfs:domain asymille:JournalPreset ; rdfs:range asymille:Publisher .
-asymille:forColumn    a owl:DatatypeProperty ; rdfs:domain asymille:JournalPreset ; rdfs:range xsd:string .
-asymille:widthMm      a owl:DatatypeProperty ; rdfs:domain asymille:JournalPreset .
-asymille:heightMm     a owl:DatatypeProperty ; rdfs:domain asymille:JournalPreset ;
+asymille:publishedBy  a owl:ObjectProperty ; rdfs:label "published by" ; rdfs:domain asymille:JournalPreset ; rdfs:range asymille:Publisher .
+asymille:forColumn    a owl:DatatypeProperty ; rdfs:label "for column" ; rdfs:domain asymille:JournalPreset ; rdfs:range xsd:string .
+asymille:widthMm      a owl:DatatypeProperty ; rdfs:label "width in mm" ; rdfs:domain asymille:JournalPreset .
+asymille:heightMm     a owl:DatatypeProperty ; rdfs:label "height in mm" ; rdfs:domain asymille:JournalPreset ;
   rdfs:comment "A pleasant default, not a rule of the journal."@en .
-asymille:maxHeightMm  a owl:DatatypeProperty ; rdfs:domain asymille:JournalPreset ;
+asymille:maxHeightMm  a owl:DatatypeProperty ; rdfs:label "maximum height in mm" ; rdfs:domain asymille:JournalPreset ;
   rdfs:comment "The page of the journal."@en .
-asymille:hasFont      a owl:DatatypeProperty ; rdfs:domain asymille:JournalPreset ; rdfs:range xsd:string .
-asymille:labelSizePt  a owl:DatatypeProperty ; rdfs:domain asymille:JournalPreset ;
+asymille:hasFont      a owl:DatatypeProperty ; rdfs:label "has font" ; rdfs:domain asymille:JournalPreset ; rdfs:range xsd:string .
+asymille:labelSizePt  a owl:DatatypeProperty ; rdfs:label "label size in pt" ; rdfs:domain asymille:JournalPreset ;
   rdfs:comment "Axis titles."@en .
-asymille:tickSizePt   a owl:DatatypeProperty ; rdfs:domain asymille:JournalPreset ;
+asymille:tickSizePt   a owl:DatatypeProperty ; rdfs:label "tick size in pt" ; rdfs:domain asymille:JournalPreset ;
   rdfs:comment "Numbers on the axes, legend."@en .
-asymille:strokePt     a owl:DatatypeProperty ; rdfs:domain asymille:JournalPreset ;
+asymille:strokePt     a owl:DatatypeProperty ; rdfs:label "stroke in pt" ; rdfs:domain asymille:JournalPreset ;
   rdfs:comment "Axes and ticks."@en .
-asymille:linePt       a owl:DatatypeProperty ; rdfs:domain asymille:JournalPreset ;
+asymille:linePt       a owl:DatatypeProperty ; rdfs:label "line width in pt" ; rdfs:domain asymille:JournalPreset ;
   rdfs:comment "Curves."@en .
-asymille:hasReserve   a owl:DatatypeProperty ; rdfs:domain asymille:JournalPreset ; rdfs:range xsd:string ;
+asymille:hasReserve   a owl:DatatypeProperty ; rdfs:label "has reserve" ; rdfs:domain asymille:JournalPreset ; rdfs:range xsd:string ;
   rdfs:comment """How far the preset was checked, in Asymille's own words. To be
   repeated whenever a preset is applied: a preset is not a verified rule."""@en .

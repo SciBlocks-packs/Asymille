@@ -189,23 +189,21 @@ states the facts. So (decision 2):
 2. `fetchers/ttl_instances.py` — pack-kit's own loader, copied as pack-kit
    asks — writes the graph into `memory/asymille.db` under
    `ontology/schema.ttl`. The only model that runs is the local one that
-   embeds labels.
+   embeds descriptions.
 
-Measured: 376 individuals (55 fit functions, 192 parameters, 42 derived
-quantities, 28 journal presets, 12 publishers, 27 functions of a custom
-expression, 6 families, 5 methods, 5 formats, 4 weightings), 1 511 triplets, 0
-rejected, loaded in 21 s, a database of 2.6 MB. Asked "how wide is a single
-column figure for Physical Review", `query_memory` returns the three APS
-presets with their widths and the reserve; asked for "an exponential decay
-with two time constants", `exp_decay2` first, with its line.
+Measured: 116 individuals (55 fit functions, 28 journal presets, 12
+publishers, 6 families, 5 methods, 5 formats, 4 weightings, the custom
+formula), 947 triplets, 0 rejected, loaded in 8 s, a database of 1.3 MB.
 
-Four choices:
+Five choices:
 
 - **The database is versioned with the pack**, where pybigdft attaches its own
-  to a release. Decided by the maintainer once it was built: it is 2.6 MB, it
+  to a release. Decided by the maintainer once it was built: it is small, it
   costs no model call to rebuild, and reading it does not change the file
   (measured: the same sha256 before and after a `query_memory`). A clone then
-  answers at once. The cost is 2.6 MB of history at each new catalogue.
+  answers at once. The cost is a megabyte of history at each new catalogue.
+- **A function is one node, and holds its parameters** (`hasParameter`,
+  `alsoGives`). See below: they were nodes of their own at first.
 - **`binary`**, not `nary`: every fact is pairwise. Prose learned beside the
   catalogue later would bring n-ary facts; that is the day to rebuild in
   `nary`, not to mix two shapes in one graph. `sources.yaml` declares nothing.
@@ -216,6 +214,58 @@ Four choices:
   presets were written from the guides for authors and not re-read from the
   publishers. The graph says it 28 times, the application says it in
   `figure.json`, `read_result` tells the agent to say it.
+
+### Finding a function by what it is
+
+A question reaches the memory as "an asymmetric peak", never as
+`split_gaussian`. `tests/data/questions.json` holds 33 questions asked that
+way, written before anything below was changed, and `tests/test_memory.py`
+asks them. A function is *first* when it is the closest function to the
+question, *found* when it is in the answer at all.
+
+| the catalogue | first | found |
+|---|---|---|
+| as first shipped | 14 / 33 | 28 / 33 |
+| properties labelled, descriptions composed from the registry | 24 / 33 | 28 / 33 |
+| parameters as statements of their function, no longer nodes | 24 / 33 | 29 / 33 |
+| lines of use written by hand, descriptions cut short | 24 / 33 | 33 / 33 |
+
+Three things were wrong, and each is a rule now written in the schema.
+
+1. **The first catalogue described nothing, and said so nowhere.** The loader
+   builds a node's vector from its `has description`, read *by that label*.
+   The schema gave its properties no `rdfs:label`, so `hasDescription` was known
+   as `hasDescription`, matched nothing, and every vector was built from a bare
+   name. The same fault left every parameter unqualified, where this note
+   claimed `gaussian.center`. Every property carries a label now, and a test
+   holds it.
+2. **Parameters were nodes: 192 of them beside 55 functions.** Once described,
+   they answered first: a question about a curve brought back the parameters of
+   five functions, and the answer was cut at its budget before the right
+   function. Nobody asks for `sigma`, and no two functions share a parameter:
+   it is a value of its function, not a thing of its own. A function found is
+   now a function one can write, in one block.
+3. **A long description is a far one.** With the kind, the family and the
+   meaning of every parameter in it, a question almost word for word in the
+   description of `linear` scored 0.31 against it, and 0.66 against the bare
+   family name "Peaks". A vector averages its text. A description is now the
+   registry's label and note, and one line of use.
+
+**One file is written by hand**: `data/function-uses.yaml`, a line for each of
+the 33 functions the registry describes by an equation and no use ("a bell
+curve", "the charging of a capacitor"). It is the only part of the catalogue
+that is not generated, and its header says so. In the memory each line is
+stated apart (`asked as`) from Asymille's own note (`has note`), and the prompt
+tells the agent the difference: the first is how a function is called, not a
+reason to choose it. Twelve more questions were written with that file, in
+other words than its lines: 8 first, 10 found. So the lines are found by more
+than their own wording, and not always.
+
+What still misses, and why it is left: "a line broadened by the lifetime of
+the excited state" brings back the decays before the Lorentzian, and
+"cooperative binding of oxygen to haemoglobin" does not bring `hill`. The
+local model that embeds a question knows words, not physics. The agent asks
+again in other words; the skill tells it to.
 
 **What the graph does not know**: which model suits which measurement. That is
 a judgement, written nowhere in the registries. It is in `skills/`
@@ -236,7 +286,8 @@ On one machine, 2026-12-13, Asymille at commit `af48778`.
 | the runtime's refusal of a file that is not a job's | the job fails before anything runs, naming the file |
 | attaching the pack | `use_pack("fit")` → `connected`, `delegate_to_asymille`; the agent holds the 8 tools above and no shell, web or code tool |
 | both configurations | `agent-slapsci --validate` exits 0 |
-| tests | 32, none calling a model; 21 run with neither Asymille nor a HAPS |
+| tests | 33, none calling a model; 22 run with neither Asymille nor a HAPS |
+| the memory, asked by description | 24 of 33 questions answered first, 33 found; 14 and 28 before the descriptions were written (§7) |
 
 Not measured, and not to be read as done:
 
@@ -259,6 +310,10 @@ Not measured, and not to be read as done:
 
 **To Asymille's repository** (untouched here, decision 5):
 
+0. **The lines of `data/function-uses.yaml` belong in the registry**, as the
+   `note` of each function, where Asymille's page would show them too. A line
+   moved there is a line deleted here, and the catalogue is generated whole
+   again.
 1. **`applyJournal` moves from `inspect.js` to `plot.js`**, beside
    `applyFormat`. `page.js` then calls it and its copy goes. Five lines.
 2. **The application moves there**: `asymille_job.py`, `page.js`, `runtime.py`,

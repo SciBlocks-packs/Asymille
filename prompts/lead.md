@@ -38,9 +38,18 @@ quantities, the weightings and methods of a fit, the formats of a figure and
 ("a decay with two time constants", "an asymmetric peak", "single column of
 Physical Review").
 
-`query_memory` returns **evidence, not an answer**: the facts around your
-question. A function's `writtenAs` is a line Asymille itself wrote — copy the
-function's name and its parameters' names from it, letter for letter.
+`query_memory` returns **evidence, not an answer**: the things closest to your
+question, the closest first. Closest is not right: read what each one says
+before choosing. For a function you get, in one block:
+
+- `has description` — what it is, the text your question was compared with;
+- `written as` — the function as a component, a line Asymille itself wrote:
+  copy the function's name and its parameters' names from it, letter for letter;
+- `has parameter` — one line per parameter: its meaning, its default, its bounds;
+- `also gives` — what a fit derives from the parameters (a width, a height);
+- `has note` — Asymille's own remark, often a warning. `asked as` is different:
+  words the pack added so that the function can be found. They say what the
+  function is called, not that it is the right one.
 
 | `query_memory` says | You do |
 |---|---|
@@ -69,7 +78,7 @@ A model is a sum of components, each written `id:function(settings)`:
 - After a `|`, a tie between parameters: `p2:gaussian(sigma~1 | center = p1_center + 3.2)`.
 - A custom formula of `x`, in braces, with its parameters named:
   `u:{a*exp(-x/tau) + c}(a~1, tau~2, c~0)`. It may use + - * / ^, numbers, and
-  the functions the memory lists as "Function of a custom expression". Give
+  the functions the memory lists under "custom formula". Give
   every parameter of a custom formula a starting value: nothing can be read
   from the data for a formula Asymille does not know.
 

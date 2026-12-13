@@ -69,6 +69,17 @@ def test_the_catalogue_is_a_graph_under_the_schema() -> None:
     assert count("FitFunction") == 55 and count("JournalPreset") == 28
     # every preset carries the reserve Asymille states of them
     assert len(set(graph.subjects(rdflib.URIRef(ns + "hasReserve"), None))) == 28
+    # one node per function, which holds its parameters: a parameter is not a thing one asks for
+    described = set(graph.subjects(rdflib.URIRef(ns + "hasDescription"), None))
+    functions = set(graph.subjects(rdflib.RDF.type, rdflib.URIRef(ns + "FitFunction")))
+    assert functions <= described and all(len(list(graph.objects(f, rdflib.URIRef(ns + "hasParameter")))) >= 1 for f in functions)
+    # every property has a label in plain words: the loader reads "has description" by it
+    labelled = {str(s) for s in schema.subjects(rdflib.RDFS.label, None)}
+    assert declared <= labelled and "has description" in {str(o) for o in schema.objects(rdflib.URIRef(ns + "hasDescription"), rdflib.RDFS.label)}
+    # the lines written by hand name functions that exist, and are stated apart from Asymille's words
+    uses = yaml.safe_load((PACK / "data" / "function-uses.yaml").read_text(encoding="utf-8"))
+    asked = {str(s).removeprefix(ns + "Function_") for s in graph.subjects(rdflib.URIRef(ns + "askedAs"), None)}
+    assert set(uses) == asked and asked <= {str(f).removeprefix(ns + "Function_") for f in functions}
     # what a job cannot ask for is not in the memory: an agent would promise it
     labels = {str(o) for o in graph.objects(None, rdflib.RDFS.label)}
     assert "response" not in labels and "smooth_savgol" not in labels
@@ -90,8 +101,8 @@ def test_the_memory_shipped_holds_the_catalogue() -> None:
         rejected = db.execute("select count(*) from dead_letters").fetchone()[0]
     finally:
         db.close()
-    assert sources == individuals and len(sources) == 376
-    assert triplets > 1000 and rejected == 0
+    assert sources == individuals and len(sources) == 116
+    assert triplets > 800 and rejected == 0
     assert state["ontology_triplet_mode"] == "binary" == native_env()["MEMORY_TRIPLET_MODE"]
     # the loader's own record of what it read: the same individuals, so a re-run changes nothing
     assert set(json.loads((PACK / "memory" / "ttl_state.json").read_text(encoding="utf-8"))) == individuals

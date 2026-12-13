@@ -15,7 +15,7 @@ Ask the request, then the file, in that order:
 
 - **Did the user name a law?** ("a Lorentzian", "Arrhenius", "a stretched
   exponential".) Then that is the model. `query_memory` with the name, and copy
-  the function's name from `writtenAs`. Do not substitute a relative you find
+  the function's name from `written as`. Do not substitute a relative you find
   more suitable; say so if you think one is, and fit what was asked.
 - **Did the user give a formula?** Write it as a custom component,
   `u:{…}(…)`, with every parameter named and started.

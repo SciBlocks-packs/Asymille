@@ -20,7 +20,7 @@ owed. Read it before changing anything here.
 | user's agent | `config.yaml` — writes jobs, runs nothing, read-only memory, no network, no shell |
 | maintainer's agents | `config_admin.yaml` — the curator and its builder, as pack-kit scaffolds them |
 | the application | `application/` — one job program, the page's code loaded in Node, a HAPS runtime |
-| the memory | `memory/asymille.db` — Asymille's catalogue, loaded from `data/asymille-catalogue.ttl` **without an LLM**. Versioned here: 2.6 MB, and a clone answers at once |
+| the memory | `memory/asymille.db` — Asymille's catalogue, loaded from `data/asymille-catalogue.ttl` **without an LLM**. Versioned here: 1.3 MB, and a clone answers at once |
 
 ## What the agent does
 
@@ -70,11 +70,12 @@ asymille/
   tools/jobs.py          prepare_job, read_result — standard library only
   ontology/schema.ttl    the vocabulary of the catalogue
   data/asymille-catalogue.ttl   the catalogue, GENERATED from Asymille's registries — never edited
+  data/function-uses.yaml       what a function is asked as, where the registry does not say — the one file written by hand
   fetchers/
     build_catalogue.py   writes the catalogue from a checkout of Asymille
     ttl_instances.py     loads it into the memory (pack-kit's loader, copied as pack-kit asks)
   application/           the HAPS application: job program, page code in Node, runtime, Dockerfile
-  tests/                 the pack, its tools, the application alone and through a local HAPS
+  tests/                 the pack, its tools, its memory asked by description, the application alone and through a local HAPS
   memory/                the graph, versioned: rebuilt by fetchers/ttl_instances.py, never edited by hand
   learn.sh  serve.sh     launchers into pack-kit — never copies, never edited
 ```
@@ -103,5 +104,9 @@ ASYMILLE_HOME=/path/to/asymille uv run pytest -q                          # + jo
 ASYMILLE_HOME=/path/to/asymille uv run --python 3.12 --group devstack pytest -q    # + a job through a local HAPS, with the agent's own tools
 ```
 
-32 tests with everything present. None calls a model: how the agent behaves
+33 tests with everything present. None calls a model: how the agent behaves
 with one has not been measured (DESIGN.md §8).
+
+`uv run python tests/test_memory.py` prints, for each question of
+`tests/data/questions.json`, where its answer came in the memory. Run it after
+changing a description: it is how the descriptions were written.

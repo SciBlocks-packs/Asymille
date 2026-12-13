@@ -10,6 +10,30 @@ written here by hand: a label, a default, a bound, a width in millimetres is
 read from the registry, and every example of a component (`writtenAs`) is a
 line Asymille wrote (`models.write`) and read back (`models.parse`).
 
+**A function is ONE node, and holds everything of it.** Its parameters and
+the quantities a fit derives are statements of the function (`hasParameter`,
+`alsoGives`), not nodes of their own. They were nodes at first: 192 parameters
+and 42 derived quantities beside 55 functions, each with a vector. A question
+about a curve then brought back the parameters of five functions before any
+function, and the answer was cut at its budget with the right function left
+out. A parameter is not a join point — no two functions share one — so it is a
+value of its function, and a function found is a function one can write.
+
+**The description of a function is what it is found by.** A question reaches
+the memory as "an asymmetric peak", never as `split_gaussian`, and the loader
+builds each node's vector from its `hasDescription`. So a function's
+description is what the registry says it IS, and nothing else: its label
+("Exponentially modified Gaussian") and its note ("A Gaussian convolved with a
+one-sided exponential decay: chromatography, time-resolved signals"). Composed,
+not written: a function that is hard to find is a function whose registry entry
+says too little, and the place to say more is its `note` in Asymille.
+
+**One file is written by hand**: data/function-uses.yaml, a line per function
+the registry describes by its equation alone, saying what it is asked as ("a
+bell curve", "the charging of a capacitor"). Each line joins the description
+and is also stated apart (`askedAs`), so the memory tells Asymille's words from
+the pack's. tests/data/questions.json measures all of it.
+
 Then `python fetchers/ttl_instances.py` loads the file into the pack's memory,
 under ontology/schema.ttl, again without a model.
 
@@ -61,6 +85,47 @@ def stanza(subject: str, cls: str, label: str, statements: list[tuple[str, str]]
     return " ;\n".join(lines) + " .\n"
 
 
+USES = PACK / "data" / "function-uses.yaml"
+
+
+def sentence(text: str) -> str:
+    text = text.strip()
+    return text if text.endswith((".", "!", "?")) else text + "."
+
+
+def uses(names: set[str]) -> dict[str, str]:
+    """data/function-uses.yaml: what a function is asked as, where the registry does not say. By hand; see its header."""
+    import yaml
+
+    written = yaml.safe_load(USES.read_text(encoding="utf-8")) or {}
+    unknown = sorted(set(written) - names)
+    if unknown:
+        raise SystemExit(f"{USES.relative_to(PACK)} names {', '.join(unknown)}: not a function of this Asymille. Delete the line, or correct the name.")
+    return {name: " ".join(str(text).split()) for name, text in written.items()}
+
+
+def describe(f: dict, asked_as: str = "") -> str:
+    """What a function is: the registry's label and note, then how it is asked for. What a question is compared with.
+
+    SHORT, on purpose. The first version also listed the kind, the family and the meaning of every
+    parameter: a question nearly word for word in the description of `linear` then scored 0.31 against
+    it and 0.66 against the bare family name "Peaks". A vector is an average of its text, and a short
+    question is closest to a short text. Parameters are stated beside (`hasParameter`), not in here."""
+    parts = [sentence(f["label"])]
+    if f["note"]:
+        parts.append(sentence(f["note"]))
+    if asked_as:
+        parts.append(sentence(asked_as))
+    return " ".join(parts)
+
+
+def parameter(p: dict) -> str:
+    """One parameter of a function, whole: name, meaning, default, bounds, how the equation writes it."""
+    bounds = [f"at least {num(p['min'])}"] if p["min"] is not None else []
+    bounds += [f"at most {num(p['max'])}"] if p["max"] is not None else []
+    return f"{p['name']}: {p['label']}. Default {num(p['default'])}" + "".join(", " + b for b in bounds) + f". Written {p['symbol']} in the equation."
+
+
 def commit(home: Path) -> str:
     try:
         said = subprocess.run(["git", "-C", str(home), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10)
@@ -82,23 +147,28 @@ def build(home: Path) -> str:
     for family in functions.FAMILIES:
         if any(f["family"] == family for f in described):
             out.append(stanza(iri("Family", family), "Family", family, []))
+    asked = uses({f["name"] for f in described})
     for f in described:
         line = models.write(models.parse("f1:" + f["name"]))
-        said = [("inFamily", iri("Family", f["family"])), ("hasKind", lit(f["kind"])), ("hasEquation", lit(f["plain"])), ("writtenAs", lit(line))]
+        said = [("hasDescription", lit(describe(f, asked.get(f["name"], "")))), ("inFamily", iri("Family", f["family"])), ("hasKind", lit(f["kind"])), ("hasEquation", lit(f["plain"])),
+                ("writtenAs", lit(line))]
         if f["note"]:
             said.append(("hasNote", lit(f["note"])))
+        if f["name"] in asked:
+            said.append(("askedAs", lit(asked[f["name"]])))
+        said += [("hasParameter", lit(parameter(p))) for p in f["params"]]
+        said += [("alsoGives", lit(f"{d['name']}: {d['label']}")) for d in f["derived"]]
         out.append(stanza(iri("Function", f["name"]), "FitFunction", f["name"], said, comment=f["label"]))
-        for p in f["params"]:
-            said = [("belongsTo", iri("Function", f["name"])), ("hasMeaning", lit(p["label"])), ("hasSymbol", lit(p["symbol"])), ("hasDefault", num(p["default"]))]
-            if p["min"] is not None:
-                said.append(("hasLowerBound", num(p["min"])))
-            if p["max"] is not None:
-                said.append(("hasUpperBound", num(p["max"])))
-            out.append(stanza(iri("Parameter", f["name"], p["name"]), "Parameter", p["name"], said))
-        for d in f["derived"]:
-            out.append(stanza(iri("Derived", f["name"], d["name"]), "DerivedQuantity", d["name"], [("belongsTo", iri("Function", f["name"])), ("hasMeaning", lit(d["label"]))]))
-    for name in sorted(FUNCTIONS):
-        out.append(stanza(iri("Expression", name), "ExpressionFunction", name, []))
+    # A custom formula is one thing to find, not twenty-seven: the functions it
+    # may call are its description. The example is read back by Asymille here,
+    # so a change of the grammar fails this script and not a user's job.
+    example = "u:{a*exp(-x/tau) + c}(a~1, tau~2, c~0)"
+    models.parse(example)
+    out.append(stanza(iri("Formula", "custom"), "CustomFormula", "custom formula", [
+        ("hasDescription", lit("A component written as a formula of x of your own, in braces, when no function of the catalogue is the law to fit: "
+                               "any expression, equation or model given by the user. Each name in it other than x is a parameter, to be named and "
+                               "started after the braces. It may use + - * / ^, numbers, and these functions: " + ", ".join(sorted(FUNCTIONS)) + ".")),
+        ("writtenAs", lit(example))]))
 
     for name, what in fitting.WEIGHTS.items():
         out.append(stanza(iri("Weighting", name), "Weighting", name, [("hasDescription", lit(what))]))
@@ -111,7 +181,8 @@ def build(home: Path) -> str:
     for publisher in dict.fromkeys(p["publisher"] for p in presets["presets"]):
         out.append(stanza(iri("Publisher", publisher), "Publisher", publisher, []))
     for p in presets["presets"]:
-        said = [("publishedBy", iri("Publisher", p["publisher"])), ("forColumn", lit(p["label"])), ("widthMm", num(p["width"])), ("heightMm", num(p["height"])),
+        about = f"The size and type of a figure for {p['publisher']}, {p['label']}: {p['width']:g} mm wide, {p['font']}, {p['label_size']:g} pt axis titles."
+        said = [("hasDescription", lit(about)), ("publishedBy", iri("Publisher", p["publisher"])), ("forColumn", lit(p["label"])), ("widthMm", num(p["width"])), ("heightMm", num(p["height"])),
                 ("maxHeightMm", num(p["max_height"])), ("hasFont", lit(p["font"])), ("labelSizePt", num(p["label_size"])), ("tickSizePt", num(p["tick_size"])),
                 ("strokePt", num(p["stroke"])), ("linePt", num(p["line"])), ("hasReserve", lit(presets["checked"]))]
         if p["note"]:

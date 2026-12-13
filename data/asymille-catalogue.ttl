@@ -26,2171 +26,799 @@ asymille:Family_Physics_and_chemistry a asymille:Family ;
 asymille:Function_gaussian a asymille:FitFunction ;
     rdfs:label "gaussian" ;
     rdfs:comment "Gaussian" ;
+    asymille:hasDescription "Gaussian. A bell curve, a normal distribution. A line broadened by the instrument or by the Doppler effect; the profile of a laser beam." ;
     asymille:inFamily asymille:Family_Peaks ;
     asymille:hasKind "peak" ;
     asymille:hasEquation "y = A/(\\sigma√(2\\pi)) · exp(−(x−x_c)^2 / 2\\sigma^2)" ;
-    asymille:writtenAs "f1:gaussian(amplitude~1, center~0, sigma~1)" .
-
-asymille:Parameter_gaussian_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_gaussian ;
-    asymille:hasMeaning "area under the peak" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_gaussian_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_gaussian ;
-    asymille:hasMeaning "position of the maximum" ;
-    asymille:hasSymbol "x_c" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_gaussian_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_gaussian ;
-    asymille:hasMeaning "width" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_gaussian_fwhm a asymille:DerivedQuantity ;
-    rdfs:label "fwhm" ;
-    asymille:belongsTo asymille:Function_gaussian ;
-    asymille:hasMeaning "full width at half maximum" .
-
-asymille:Derived_gaussian_height a asymille:DerivedQuantity ;
-    rdfs:label "height" ;
-    asymille:belongsTo asymille:Function_gaussian ;
-    asymille:hasMeaning "height of the maximum" .
+    asymille:writtenAs "f1:gaussian(amplitude~1, center~0, sigma~1)" ;
+    asymille:askedAs "A bell curve, a normal distribution. A line broadened by the instrument or by the Doppler effect; the profile of a laser beam." ;
+    asymille:hasParameter "amplitude: area under the peak. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: position of the maximum. Default 0. Written x_c in the equation." ;
+    asymille:hasParameter "sigma: width. Default 1, at least 0. Written \\sigma in the equation." ;
+    asymille:alsoGives "fwhm: full width at half maximum" ;
+    asymille:alsoGives "height: height of the maximum" .
 
 asymille:Function_lorentzian a asymille:FitFunction ;
     rdfs:label "lorentzian" ;
     rdfs:comment "Lorentzian" ;
+    asymille:hasDescription "Lorentzian. A resonance; a spectral line broadened by a finite lifetime (natural, homogeneous broadening). Also called a Cauchy or Breit–Wigner profile." ;
     asymille:inFamily asymille:Family_Peaks ;
     asymille:hasKind "peak" ;
     asymille:hasEquation "y = A/\\pi · \\sigma/((x−x_c)^2 + \\sigma^2)" ;
-    asymille:writtenAs "f1:lorentzian(amplitude~1, center~0, sigma~1)" .
-
-asymille:Parameter_lorentzian_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_lorentzian ;
-    asymille:hasMeaning "area under the peak" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_lorentzian_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_lorentzian ;
-    asymille:hasMeaning "position of the maximum" ;
-    asymille:hasSymbol "x_c" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_lorentzian_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_lorentzian ;
-    asymille:hasMeaning "half width at half maximum" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_lorentzian_fwhm a asymille:DerivedQuantity ;
-    rdfs:label "fwhm" ;
-    asymille:belongsTo asymille:Function_lorentzian ;
-    asymille:hasMeaning "full width at half maximum" .
-
-asymille:Derived_lorentzian_height a asymille:DerivedQuantity ;
-    rdfs:label "height" ;
-    asymille:belongsTo asymille:Function_lorentzian ;
-    asymille:hasMeaning "height of the maximum" .
+    asymille:writtenAs "f1:lorentzian(amplitude~1, center~0, sigma~1)" ;
+    asymille:askedAs "A resonance; a spectral line broadened by a finite lifetime (natural, homogeneous broadening). Also called a Cauchy or Breit–Wigner profile." ;
+    asymille:hasParameter "amplitude: area under the peak. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: position of the maximum. Default 0. Written x_c in the equation." ;
+    asymille:hasParameter "sigma: half width at half maximum. Default 1, at least 0. Written \\sigma in the equation." ;
+    asymille:alsoGives "fwhm: full width at half maximum" ;
+    asymille:alsoGives "height: height of the maximum" .
 
 asymille:Function_voigt a asymille:FitFunction ;
     rdfs:label "voigt" ;
     rdfs:comment "Voigt" ;
+    asymille:hasDescription "Voigt. A Gaussian convolved with a Lorentzian; w is the Faddeeva function. When the two widths cannot be told apart, fix one of them." ;
     asymille:inFamily asymille:Family_Peaks ;
     asymille:hasKind "peak" ;
     asymille:hasEquation "y = A · (Re w(z))/(\\sigma√(2\\pi)),  z = (x − x_c + i\\gamma)/(\\sigma√2)" ;
     asymille:writtenAs "f1:voigt(amplitude~1, center~0, sigma~1, gamma~1)" ;
-    asymille:hasNote "A Gaussian convolved with a Lorentzian; w is the Faddeeva function. When the two widths cannot be told apart, fix one of them." .
-
-asymille:Parameter_voigt_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_voigt ;
-    asymille:hasMeaning "area under the peak" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_voigt_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_voigt ;
-    asymille:hasMeaning "position of the maximum" ;
-    asymille:hasSymbol "x_c" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_voigt_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_voigt ;
-    asymille:hasMeaning "width of the Gaussian part" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_voigt_gamma a asymille:Parameter ;
-    rdfs:label "gamma" ;
-    asymille:belongsTo asymille:Function_voigt ;
-    asymille:hasMeaning "half width of the Lorentzian part" ;
-    asymille:hasSymbol "\\gamma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_voigt_fwhm a asymille:DerivedQuantity ;
-    rdfs:label "fwhm" ;
-    asymille:belongsTo asymille:Function_voigt ;
-    asymille:hasMeaning "full width at half maximum (Olivero–Longbothum)" .
-
-asymille:Derived_voigt_height a asymille:DerivedQuantity ;
-    rdfs:label "height" ;
-    asymille:belongsTo asymille:Function_voigt ;
-    asymille:hasMeaning "height of the maximum" .
+    asymille:hasNote "A Gaussian convolved with a Lorentzian; w is the Faddeeva function. When the two widths cannot be told apart, fix one of them." ;
+    asymille:hasParameter "amplitude: area under the peak. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: position of the maximum. Default 0. Written x_c in the equation." ;
+    asymille:hasParameter "sigma: width of the Gaussian part. Default 1, at least 0. Written \\sigma in the equation." ;
+    asymille:hasParameter "gamma: half width of the Lorentzian part. Default 1, at least 0. Written \\gamma in the equation." ;
+    asymille:alsoGives "fwhm: full width at half maximum (Olivero–Longbothum)" ;
+    asymille:alsoGives "height: height of the maximum" .
 
 asymille:Function_pseudo_voigt a asymille:FitFunction ;
     rdfs:label "pseudo_voigt" ;
     rdfs:comment "Pseudo-Voigt" ;
+    asymille:hasDescription "Pseudo-Voigt. A sum of a Gaussian and a Lorentzian of the same width: the usual stand-in for a Voigt profile." ;
     asymille:inFamily asymille:Family_Peaks ;
     asymille:hasKind "peak" ;
     asymille:hasEquation "y = (1−\\eta) G(x; A, x_c, \\sigma_g) + \\eta L(x; A, x_c, \\sigma),  \\sigma_g = \\sigma / √(2ln 2)" ;
     asymille:writtenAs "f1:pseudo_voigt(amplitude~1, center~0, sigma~1, fraction~0.5)" ;
-    asymille:hasNote "A sum of a Gaussian and a Lorentzian of the same width: the usual stand-in for a Voigt profile." .
-
-asymille:Parameter_pseudo_voigt_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_pseudo_voigt ;
-    asymille:hasMeaning "area under the peak" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_pseudo_voigt_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_pseudo_voigt ;
-    asymille:hasMeaning "position of the maximum" ;
-    asymille:hasSymbol "x_c" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_pseudo_voigt_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_pseudo_voigt ;
-    asymille:hasMeaning "half width at half maximum" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_pseudo_voigt_fraction a asymille:Parameter ;
-    rdfs:label "fraction" ;
-    asymille:belongsTo asymille:Function_pseudo_voigt ;
-    asymille:hasMeaning "Lorentzian share, 0 (Gaussian) to 1 (Lorentzian)" ;
-    asymille:hasSymbol "\\eta" ;
-    asymille:hasDefault 0.5e0 ;
-    asymille:hasLowerBound 0 ;
-    asymille:hasUpperBound 1 .
-
-asymille:Derived_pseudo_voigt_fwhm a asymille:DerivedQuantity ;
-    rdfs:label "fwhm" ;
-    asymille:belongsTo asymille:Function_pseudo_voigt ;
-    asymille:hasMeaning "full width at half maximum" .
-
-asymille:Derived_pseudo_voigt_height a asymille:DerivedQuantity ;
-    rdfs:label "height" ;
-    asymille:belongsTo asymille:Function_pseudo_voigt ;
-    asymille:hasMeaning "height of the maximum" .
+    asymille:hasNote "A sum of a Gaussian and a Lorentzian of the same width: the usual stand-in for a Voigt profile." ;
+    asymille:hasParameter "amplitude: area under the peak. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: position of the maximum. Default 0. Written x_c in the equation." ;
+    asymille:hasParameter "sigma: half width at half maximum. Default 1, at least 0. Written \\sigma in the equation." ;
+    asymille:hasParameter "fraction: Lorentzian share, 0 (Gaussian) to 1 (Lorentzian). Default 0.5e0, at least 0, at most 1. Written \\eta in the equation." ;
+    asymille:alsoGives "fwhm: full width at half maximum" ;
+    asymille:alsoGives "height: height of the maximum" .
 
 asymille:Function_pearson7 a asymille:FitFunction ;
     rdfs:label "pearson7" ;
     rdfs:comment "Pearson VII" ;
+    asymille:hasDescription "Pearson VII. A peak with adjustable tails, between a Lorentzian and a Gaussian: X-ray and neutron diffraction peaks." ;
     asymille:inFamily asymille:Family_Peaks ;
     asymille:hasKind "peak" ;
     asymille:hasEquation "y = A/(\\sigma B(m − 1/2, 1/2)) · [1 + ((x−x_c)^2)/(\\sigma^2)]^{−m}" ;
-    asymille:writtenAs "f1:pearson7(amplitude~1, center~0, sigma~1, expon~1.5)" .
-
-asymille:Parameter_pearson7_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_pearson7 ;
-    asymille:hasMeaning "area under the peak" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_pearson7_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_pearson7 ;
-    asymille:hasMeaning "position of the maximum" ;
-    asymille:hasSymbol "x_c" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_pearson7_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_pearson7 ;
-    asymille:hasMeaning "width" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_pearson7_expon a asymille:Parameter ;
-    rdfs:label "expon" ;
-    asymille:belongsTo asymille:Function_pearson7 ;
-    asymille:hasMeaning "shape: 1 is a Lorentzian, large is a Gaussian" ;
-    asymille:hasSymbol "m" ;
-    asymille:hasDefault 1.5e0 ;
-    asymille:hasLowerBound 0.5e0 .
-
-asymille:Derived_pearson7_fwhm a asymille:DerivedQuantity ;
-    rdfs:label "fwhm" ;
-    asymille:belongsTo asymille:Function_pearson7 ;
-    asymille:hasMeaning "full width at half maximum" .
-
-asymille:Derived_pearson7_height a asymille:DerivedQuantity ;
-    rdfs:label "height" ;
-    asymille:belongsTo asymille:Function_pearson7 ;
-    asymille:hasMeaning "height of the maximum" .
+    asymille:writtenAs "f1:pearson7(amplitude~1, center~0, sigma~1, expon~1.5)" ;
+    asymille:askedAs "A peak with adjustable tails, between a Lorentzian and a Gaussian: X-ray and neutron diffraction peaks." ;
+    asymille:hasParameter "amplitude: area under the peak. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: position of the maximum. Default 0. Written x_c in the equation." ;
+    asymille:hasParameter "sigma: width. Default 1, at least 0. Written \\sigma in the equation." ;
+    asymille:hasParameter "expon: shape: 1 is a Lorentzian, large is a Gaussian. Default 1.5e0, at least 0.5e0. Written m in the equation." ;
+    asymille:alsoGives "fwhm: full width at half maximum" ;
+    asymille:alsoGives "height: height of the maximum" .
 
 asymille:Function_moffat a asymille:FitFunction ;
     rdfs:label "moffat" ;
     rdfs:comment "Moffat" ;
+    asymille:hasDescription "Moffat. A peak with adjustable wings, known from astronomy: the image of a star, a point spread function." ;
     asymille:inFamily asymille:Family_Peaks ;
     asymille:hasKind "peak" ;
     asymille:hasEquation "y = H [1 + ((x−x_c)^2)/(\\sigma^2)]^{−\\beta}" ;
-    asymille:writtenAs "f1:moffat(amplitude~1, center~0, sigma~1, beta~1)" .
-
-asymille:Parameter_moffat_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_moffat ;
-    asymille:hasMeaning "height of the maximum" ;
-    asymille:hasSymbol "H" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_moffat_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_moffat ;
-    asymille:hasMeaning "position of the maximum" ;
-    asymille:hasSymbol "x_c" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_moffat_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_moffat ;
-    asymille:hasMeaning "width" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_moffat_beta a asymille:Parameter ;
-    rdfs:label "beta" ;
-    asymille:belongsTo asymille:Function_moffat ;
-    asymille:hasMeaning "how fast the wings fall" ;
-    asymille:hasSymbol "\\beta" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_moffat_fwhm a asymille:DerivedQuantity ;
-    rdfs:label "fwhm" ;
-    asymille:belongsTo asymille:Function_moffat ;
-    asymille:hasMeaning "full width at half maximum" .
+    asymille:writtenAs "f1:moffat(amplitude~1, center~0, sigma~1, beta~1)" ;
+    asymille:askedAs "A peak with adjustable wings, known from astronomy: the image of a star, a point spread function." ;
+    asymille:hasParameter "amplitude: height of the maximum. Default 1. Written H in the equation." ;
+    asymille:hasParameter "center: position of the maximum. Default 0. Written x_c in the equation." ;
+    asymille:hasParameter "sigma: width. Default 1, at least 0. Written \\sigma in the equation." ;
+    asymille:hasParameter "beta: how fast the wings fall. Default 1, at least 0. Written \\beta in the equation." ;
+    asymille:alsoGives "fwhm: full width at half maximum" .
 
 asymille:Function_split_lorentzian a asymille:FitFunction ;
     rdfs:label "split_lorentzian" ;
     rdfs:comment "Split Lorentzian" ;
+    asymille:hasDescription "Split Lorentzian. An asymmetric peak: a Lorentzian with one width on each side." ;
     asymille:inFamily asymille:Family_Peaks ;
     asymille:hasKind "peak" ;
     asymille:hasEquation "y = 2A/(\\pi(\\sigma + \\sigma_r)) · s^2/((x − x_c)^2 + s^2),  s = \\sigma for x < x_c, \\sigma_r for x ≥ x_c" ;
     asymille:writtenAs "f1:split_lorentzian(amplitude~1, center~0, sigma~1, sigma_r~1)" ;
-    asymille:hasNote "An asymmetric peak: a Lorentzian with one width on each side." .
-
-asymille:Parameter_split_lorentzian_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_split_lorentzian ;
-    asymille:hasMeaning "area under the peak" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_split_lorentzian_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_split_lorentzian ;
-    asymille:hasMeaning "position of the maximum" ;
-    asymille:hasSymbol "x_c" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_split_lorentzian_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_split_lorentzian ;
-    asymille:hasMeaning "half width on the left" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_split_lorentzian_sigma_r a asymille:Parameter ;
-    rdfs:label "sigma_r" ;
-    asymille:belongsTo asymille:Function_split_lorentzian ;
-    asymille:hasMeaning "half width on the right" ;
-    asymille:hasSymbol "\\sigma_r" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_split_lorentzian_fwhm a asymille:DerivedQuantity ;
-    rdfs:label "fwhm" ;
-    asymille:belongsTo asymille:Function_split_lorentzian ;
-    asymille:hasMeaning "full width at half maximum" .
-
-asymille:Derived_split_lorentzian_height a asymille:DerivedQuantity ;
-    rdfs:label "height" ;
-    asymille:belongsTo asymille:Function_split_lorentzian ;
-    asymille:hasMeaning "height of the maximum" .
+    asymille:hasNote "An asymmetric peak: a Lorentzian with one width on each side." ;
+    asymille:hasParameter "amplitude: area under the peak. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: position of the maximum. Default 0. Written x_c in the equation." ;
+    asymille:hasParameter "sigma: half width on the left. Default 1, at least 0. Written \\sigma in the equation." ;
+    asymille:hasParameter "sigma_r: half width on the right. Default 1, at least 0. Written \\sigma_r in the equation." ;
+    asymille:alsoGives "fwhm: full width at half maximum" ;
+    asymille:alsoGives "height: height of the maximum" .
 
 asymille:Function_skewed_gaussian a asymille:FitFunction ;
     rdfs:label "skewed_gaussian" ;
     rdfs:comment "Skewed Gaussian" ;
+    asymille:hasDescription "Skewed Gaussian. An asymmetric peak: a Gaussian that leans to one side, a skewed distribution." ;
     asymille:inFamily asymille:Family_Peaks ;
     asymille:hasKind "peak" ;
     asymille:hasEquation "y = G(x; A, x_c, \\sigma) [1 + erf((\\gamma (x − x_c))/(\\sigma√2))]" ;
-    asymille:writtenAs "f1:skewed_gaussian(amplitude~1, center~0, sigma~1, gamma~0)" .
-
-asymille:Parameter_skewed_gaussian_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_skewed_gaussian ;
-    asymille:hasMeaning "area under the peak" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_skewed_gaussian_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_skewed_gaussian ;
-    asymille:hasMeaning "position of the maximum" ;
-    asymille:hasSymbol "x_c" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_skewed_gaussian_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_skewed_gaussian ;
-    asymille:hasMeaning "width" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_skewed_gaussian_gamma a asymille:Parameter ;
-    rdfs:label "gamma" ;
-    asymille:belongsTo asymille:Function_skewed_gaussian ;
-    asymille:hasMeaning "skew: 0 is symmetric, positive leans to the right" ;
-    asymille:hasSymbol "\\gamma" ;
-    asymille:hasDefault 0 .
+    asymille:writtenAs "f1:skewed_gaussian(amplitude~1, center~0, sigma~1, gamma~0)" ;
+    asymille:askedAs "An asymmetric peak: a Gaussian that leans to one side, a skewed distribution." ;
+    asymille:hasParameter "amplitude: area under the peak. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: position of the maximum. Default 0. Written x_c in the equation." ;
+    asymille:hasParameter "sigma: width. Default 1, at least 0. Written \\sigma in the equation." ;
+    asymille:hasParameter "gamma: skew: 0 is symmetric, positive leans to the right. Default 0. Written \\gamma in the equation." .
 
 asymille:Function_exp_gaussian a asymille:FitFunction ;
     rdfs:label "exp_gaussian" ;
     rdfs:comment "Exponentially modified Gaussian" ;
+    asymille:hasDescription "Exponentially modified Gaussian. A Gaussian convolved with a one-sided exponential decay: chromatography, time-resolved signals." ;
     asymille:inFamily asymille:Family_Peaks ;
     asymille:hasKind "peak" ;
     asymille:hasEquation "y = (A\\gamma)/2 · exp[\\gamma(x_c − x + (\\gamma\\sigma^2)/2)] erfc((x_c + \\gamma\\sigma^2 − x)/(\\sigma√2))" ;
     asymille:writtenAs "f1:exp_gaussian(amplitude~1, center~0, sigma~1, gamma~1)" ;
-    asymille:hasNote "A Gaussian convolved with a one-sided exponential decay: chromatography, time-resolved signals." .
-
-asymille:Parameter_exp_gaussian_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_exp_gaussian ;
-    asymille:hasMeaning "area under the peak" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_exp_gaussian_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_exp_gaussian ;
-    asymille:hasMeaning "position of the Gaussian" ;
-    asymille:hasSymbol "x_c" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_exp_gaussian_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_exp_gaussian ;
-    asymille:hasMeaning "width" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_exp_gaussian_gamma a asymille:Parameter ;
-    rdfs:label "gamma" ;
-    asymille:belongsTo asymille:Function_exp_gaussian ;
-    asymille:hasMeaning "rate of the exponential tail" ;
-    asymille:hasSymbol "\\gamma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
+    asymille:hasNote "A Gaussian convolved with a one-sided exponential decay: chromatography, time-resolved signals." ;
+    asymille:hasParameter "amplitude: area under the peak. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: position of the Gaussian. Default 0. Written x_c in the equation." ;
+    asymille:hasParameter "sigma: width. Default 1, at least 0. Written \\sigma in the equation." ;
+    asymille:hasParameter "gamma: rate of the exponential tail. Default 1, at least 0. Written \\gamma in the equation." .
 
 asymille:Function_lognormal a asymille:FitFunction ;
     rdfs:label "lognormal" ;
     rdfs:comment "Log-normal" ;
+    asymille:hasDescription "Log-normal. Defined for x > 0. An asymmetric distribution of a positive quantity, with a long tail towards large values: sizes of particles, grains or droplets." ;
     asymille:inFamily asymille:Family_Peaks ;
     asymille:hasKind "peak" ;
     asymille:hasEquation "y = A/(x \\sigma√(2\\pi)) · exp(−(ln x − \\mu)^2 / 2\\sigma^2)" ;
     asymille:writtenAs "f1:lognormal(amplitude~1, center~0, sigma~1)" ;
-    asymille:hasNote "Defined for x > 0." .
-
-asymille:Parameter_lognormal_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_lognormal ;
-    asymille:hasMeaning "area under the peak" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_lognormal_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_lognormal ;
-    asymille:hasMeaning "mean of ln x" ;
-    asymille:hasSymbol "\\mu" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_lognormal_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_lognormal ;
-    asymille:hasMeaning "width" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_lognormal_mode a asymille:DerivedQuantity ;
-    rdfs:label "mode" ;
-    asymille:belongsTo asymille:Function_lognormal ;
-    asymille:hasMeaning "position of the maximum" .
-
-asymille:Derived_lognormal_median a asymille:DerivedQuantity ;
-    rdfs:label "median" ;
-    asymille:belongsTo asymille:Function_lognormal ;
-    asymille:hasMeaning "median" .
+    asymille:hasNote "Defined for x > 0." ;
+    asymille:askedAs "An asymmetric distribution of a positive quantity, with a long tail towards large values: sizes of particles, grains or droplets." ;
+    asymille:hasParameter "amplitude: area under the peak. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: mean of ln x. Default 0. Written \\mu in the equation." ;
+    asymille:hasParameter "sigma: width. Default 1, at least 0. Written \\sigma in the equation." ;
+    asymille:alsoGives "mode: position of the maximum" ;
+    asymille:alsoGives "median: median" .
 
 asymille:Function_fano a asymille:FitFunction ;
     rdfs:label "fano" ;
     rdfs:comment "Fano (Breit–Wigner)" ;
+    asymille:hasDescription "Fano (Breit–Wigner). An asymmetric resonance: a discrete state that interferes with a continuum or a background, with a dip beside the maximum." ;
     asymille:inFamily asymille:Family_Peaks ;
     asymille:hasKind "peak" ;
     asymille:hasEquation "y = A · ((q\\sigma/2 + x − x_c)^2)/((\\sigma/2)^2 + (x − x_c)^2)" ;
-    asymille:writtenAs "f1:fano(amplitude~1, center~0, sigma~1, q~1)" .
-
-asymille:Parameter_fano_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_fano ;
-    asymille:hasMeaning "level far from the resonance" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_fano_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_fano ;
-    asymille:hasMeaning "position of the resonance" ;
-    asymille:hasSymbol "x_c" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_fano_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_fano ;
-    asymille:hasMeaning "width of the resonance" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_fano_q a asymille:Parameter ;
-    rdfs:label "q" ;
-    asymille:belongsTo asymille:Function_fano ;
-    asymille:hasMeaning "asymmetry (Fano parameter)" ;
-    asymille:hasSymbol "q" ;
-    asymille:hasDefault 1 .
+    asymille:writtenAs "f1:fano(amplitude~1, center~0, sigma~1, q~1)" ;
+    asymille:askedAs "An asymmetric resonance: a discrete state that interferes with a continuum or a background, with a dip beside the maximum." ;
+    asymille:hasParameter "amplitude: level far from the resonance. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: position of the resonance. Default 0. Written x_c in the equation." ;
+    asymille:hasParameter "sigma: width of the resonance. Default 1, at least 0. Written \\sigma in the equation." ;
+    asymille:hasParameter "q: asymmetry (Fano parameter). Default 1. Written q in the equation." .
 
 asymille:Function_doniach a asymille:FitFunction ;
     rdfs:label "doniach" ;
     rdfs:comment "Doniach–Šunjić" ;
+    asymille:hasDescription "Doniach–Šunjić. The asymmetric line of a metal in photoemission." ;
     asymille:inFamily asymille:Family_Peaks ;
     asymille:hasKind "peak" ;
     asymille:hasEquation "y = A/(\\sigma^{1−\\gamma}) · (cos[\\pi\\gamma/2 + (1−\\gamma)arctan((x−x_c)/\\sigma)])/([1 + ((x−x_c)/\\sigma)^2]^{(1−\\gamma)/2})" ;
     asymille:writtenAs "f1:doniach(amplitude~1, center~0, sigma~1, gamma~0.1)" ;
-    asymille:hasNote "The asymmetric line of a metal in photoemission." .
-
-asymille:Parameter_doniach_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_doniach ;
-    asymille:hasMeaning "intensity" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_doniach_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_doniach ;
-    asymille:hasMeaning "position of the maximum" ;
-    asymille:hasSymbol "x_c" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_doniach_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_doniach ;
-    asymille:hasMeaning "width" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_doniach_gamma a asymille:Parameter ;
-    rdfs:label "gamma" ;
-    asymille:belongsTo asymille:Function_doniach ;
-    asymille:hasMeaning "asymmetry, 0 (Lorentzian) to 1" ;
-    asymille:hasSymbol "\\gamma" ;
-    asymille:hasDefault 0.1e0 ;
-    asymille:hasLowerBound 0 ;
-    asymille:hasUpperBound 1 .
+    asymille:hasNote "The asymmetric line of a metal in photoemission." ;
+    asymille:hasParameter "amplitude: intensity. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: position of the maximum. Default 0. Written x_c in the equation." ;
+    asymille:hasParameter "sigma: width. Default 1, at least 0. Written \\sigma in the equation." ;
+    asymille:hasParameter "gamma: asymmetry, 0 (Lorentzian) to 1. Default 0.1e0, at least 0, at most 1. Written \\gamma in the equation." .
 
 asymille:Function_split_gaussian a asymille:FitFunction ;
     rdfs:label "split_gaussian" ;
     rdfs:comment "Bi-Gaussian (two half widths)" ;
+    asymille:hasDescription "Bi-Gaussian (two half widths). An asymmetric peak: a Gaussian with one width on each side." ;
     asymille:inFamily asymille:Family_Peaks ;
     asymille:hasKind "peak" ;
     asymille:hasEquation "y = 2A/(√(2\\pi)(\\sigma + \\sigma_r)) exp(−(x − x_c)^2 / 2s^2),  s = \\sigma for x < x_c, \\sigma_r for x ≥ x_c" ;
     asymille:writtenAs "f1:split_gaussian(amplitude~1, center~0, sigma~1, sigma_r~1)" ;
-    asymille:hasNote "An asymmetric peak: a Gaussian with one width on each side." .
-
-asymille:Parameter_split_gaussian_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_split_gaussian ;
-    asymille:hasMeaning "area under the peak" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_split_gaussian_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_split_gaussian ;
-    asymille:hasMeaning "position of the maximum" ;
-    asymille:hasSymbol "x_c" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_split_gaussian_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_split_gaussian ;
-    asymille:hasMeaning "width on the left" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_split_gaussian_sigma_r a asymille:Parameter ;
-    rdfs:label "sigma_r" ;
-    asymille:belongsTo asymille:Function_split_gaussian ;
-    asymille:hasMeaning "width on the right" ;
-    asymille:hasSymbol "\\sigma_r" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_split_gaussian_fwhm a asymille:DerivedQuantity ;
-    rdfs:label "fwhm" ;
-    asymille:belongsTo asymille:Function_split_gaussian ;
-    asymille:hasMeaning "full width at half maximum" .
-
-asymille:Derived_split_gaussian_height a asymille:DerivedQuantity ;
-    rdfs:label "height" ;
-    asymille:belongsTo asymille:Function_split_gaussian ;
-    asymille:hasMeaning "height of the maximum" .
+    asymille:hasNote "An asymmetric peak: a Gaussian with one width on each side." ;
+    asymille:hasParameter "amplitude: area under the peak. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: position of the maximum. Default 0. Written x_c in the equation." ;
+    asymille:hasParameter "sigma: width on the left. Default 1, at least 0. Written \\sigma in the equation." ;
+    asymille:hasParameter "sigma_r: width on the right. Default 1, at least 0. Written \\sigma_r in the equation." ;
+    asymille:alsoGives "fwhm: full width at half maximum" ;
+    asymille:alsoGives "height: height of the maximum" .
 
 asymille:Function_sinc2 a asymille:FitFunction ;
     rdfs:label "sinc2" ;
     rdfs:comment "Sinc squared (diffraction by a slit)" ;
+    asymille:hasDescription "Sinc squared (diffraction by a slit). The intensity diffracted by a single slit; the power spectrum of a rectangular pulse." ;
     asymille:inFamily asymille:Family_Peaks ;
     asymille:hasKind "peak" ;
     asymille:hasEquation "y = H [(sin(\\pi (x − x_c)/w))/(\\pi (x − x_c)/w)]^2" ;
-    asymille:writtenAs "f1:sinc2(amplitude~1, center~0, width~1)" .
-
-asymille:Parameter_sinc2_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_sinc2 ;
-    asymille:hasMeaning "height of the maximum" ;
-    asymille:hasSymbol "H" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_sinc2_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_sinc2 ;
-    asymille:hasMeaning "position of the maximum" ;
-    asymille:hasSymbol "x_c" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_sinc2_width a asymille:Parameter ;
-    rdfs:label "width" ;
-    asymille:belongsTo asymille:Function_sinc2 ;
-    asymille:hasMeaning "distance from the maximum to the first zero" ;
-    asymille:hasSymbol "w" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_sinc2_fwhm a asymille:DerivedQuantity ;
-    rdfs:label "fwhm" ;
-    asymille:belongsTo asymille:Function_sinc2 ;
-    asymille:hasMeaning "full width at half maximum" .
+    asymille:writtenAs "f1:sinc2(amplitude~1, center~0, width~1)" ;
+    asymille:askedAs "The intensity diffracted by a single slit; the power spectrum of a rectangular pulse." ;
+    asymille:hasParameter "amplitude: height of the maximum. Default 1. Written H in the equation." ;
+    asymille:hasParameter "center: position of the maximum. Default 0. Written x_c in the equation." ;
+    asymille:hasParameter "width: distance from the maximum to the first zero. Default 1, at least 0. Written w in the equation." ;
+    asymille:alsoGives "fwhm: full width at half maximum" .
 
 asymille:Function_constant a asymille:FitFunction ;
     rdfs:label "constant" ;
     rdfs:comment "Constant" ;
+    asymille:hasDescription "Constant. A flat background, an offset under the signal." ;
     asymille:inFamily asymille:Family_Baseline_and_polynomials ;
     asymille:hasKind "baseline" ;
     asymille:hasEquation "y = c" ;
-    asymille:writtenAs "f1:constant(c~0)" .
-
-asymille:Parameter_constant_c a asymille:Parameter ;
-    rdfs:label "c" ;
-    asymille:belongsTo asymille:Function_constant ;
-    asymille:hasMeaning "level" ;
-    asymille:hasSymbol "c" ;
-    asymille:hasDefault 0 .
+    asymille:writtenAs "f1:constant(c~0)" ;
+    asymille:askedAs "A flat background, an offset under the signal." ;
+    asymille:hasParameter "c: level. Default 0. Written c in the equation." .
 
 asymille:Function_linear a asymille:FitFunction ;
     rdfs:label "linear" ;
     rdfs:comment "Line" ;
+    asymille:hasDescription "Line. A straight line: a linear regression, or a sloping background under peaks." ;
     asymille:inFamily asymille:Family_Baseline_and_polynomials ;
     asymille:hasKind "baseline" ;
     asymille:hasEquation "y = ax + b" ;
-    asymille:writtenAs "f1:linear(slope~1, intercept~0)" .
-
-asymille:Parameter_linear_slope a asymille:Parameter ;
-    rdfs:label "slope" ;
-    asymille:belongsTo asymille:Function_linear ;
-    asymille:hasMeaning "slope" ;
-    asymille:hasSymbol "a" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_linear_intercept a asymille:Parameter ;
-    rdfs:label "intercept" ;
-    asymille:belongsTo asymille:Function_linear ;
-    asymille:hasMeaning "value at x = 0" ;
-    asymille:hasSymbol "b" ;
-    asymille:hasDefault 0 .
+    asymille:writtenAs "f1:linear(slope~1, intercept~0)" ;
+    asymille:askedAs "A straight line: a linear regression, or a sloping background under peaks." ;
+    asymille:hasParameter "slope: slope. Default 1. Written a in the equation." ;
+    asymille:hasParameter "intercept: value at x = 0. Default 0. Written b in the equation." .
 
 asymille:Function_quadratic a asymille:FitFunction ;
     rdfs:label "quadratic" ;
     rdfs:comment "Quadratic" ;
+    asymille:hasDescription "Quadratic. A parabola: a curved background, or a quadratic dependence." ;
     asymille:inFamily asymille:Family_Baseline_and_polynomials ;
     asymille:hasKind "baseline" ;
     asymille:hasEquation "y = c_0 + c_1 x + c_2 x^2" ;
-    asymille:writtenAs "f1:quadratic(c0~0, c1~0, c2~0)" .
-
-asymille:Parameter_quadratic_c0 a asymille:Parameter ;
-    rdfs:label "c0" ;
-    asymille:belongsTo asymille:Function_quadratic ;
-    asymille:hasMeaning "constant term" ;
-    asymille:hasSymbol "c_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_quadratic_c1 a asymille:Parameter ;
-    rdfs:label "c1" ;
-    asymille:belongsTo asymille:Function_quadratic ;
-    asymille:hasMeaning "coefficient of x" ;
-    asymille:hasSymbol "c_1" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_quadratic_c2 a asymille:Parameter ;
-    rdfs:label "c2" ;
-    asymille:belongsTo asymille:Function_quadratic ;
-    asymille:hasMeaning "coefficient of x^2" ;
-    asymille:hasSymbol "c_2" ;
-    asymille:hasDefault 0 .
+    asymille:writtenAs "f1:quadratic(c0~0, c1~0, c2~0)" ;
+    asymille:askedAs "A parabola: a curved background, or a quadratic dependence." ;
+    asymille:hasParameter "c0: constant term. Default 0. Written c_0 in the equation." ;
+    asymille:hasParameter "c1: coefficient of x. Default 0. Written c_1 in the equation." ;
+    asymille:hasParameter "c2: coefficient of x^2. Default 0. Written c_2 in the equation." .
 
 asymille:Function_cubic a asymille:FitFunction ;
     rdfs:label "cubic" ;
     rdfs:comment "Cubic" ;
+    asymille:hasDescription "Cubic. A curved background of third order, when a parabola is not enough." ;
     asymille:inFamily asymille:Family_Baseline_and_polynomials ;
     asymille:hasKind "baseline" ;
     asymille:hasEquation "y = c_0 + c_1 x + c_2 x^2 + c_3 x^3" ;
-    asymille:writtenAs "f1:cubic(c0~0, c1~0, c2~0, c3~0)" .
-
-asymille:Parameter_cubic_c0 a asymille:Parameter ;
-    rdfs:label "c0" ;
-    asymille:belongsTo asymille:Function_cubic ;
-    asymille:hasMeaning "constant term" ;
-    asymille:hasSymbol "c_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_cubic_c1 a asymille:Parameter ;
-    rdfs:label "c1" ;
-    asymille:belongsTo asymille:Function_cubic ;
-    asymille:hasMeaning "coefficient of x" ;
-    asymille:hasSymbol "c_1" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_cubic_c2 a asymille:Parameter ;
-    rdfs:label "c2" ;
-    asymille:belongsTo asymille:Function_cubic ;
-    asymille:hasMeaning "coefficient of x^2" ;
-    asymille:hasSymbol "c_2" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_cubic_c3 a asymille:Parameter ;
-    rdfs:label "c3" ;
-    asymille:belongsTo asymille:Function_cubic ;
-    asymille:hasMeaning "coefficient of x^3" ;
-    asymille:hasSymbol "c_3" ;
-    asymille:hasDefault 0 .
+    asymille:writtenAs "f1:cubic(c0~0, c1~0, c2~0, c3~0)" ;
+    asymille:askedAs "A curved background of third order, when a parabola is not enough." ;
+    asymille:hasParameter "c0: constant term. Default 0. Written c_0 in the equation." ;
+    asymille:hasParameter "c1: coefficient of x. Default 0. Written c_1 in the equation." ;
+    asymille:hasParameter "c2: coefficient of x^2. Default 0. Written c_2 in the equation." ;
+    asymille:hasParameter "c3: coefficient of x^3. Default 0. Written c_3 in the equation." .
 
 asymille:Function_poly4 a asymille:FitFunction ;
     rdfs:label "poly4" ;
     rdfs:comment "Polynomial of degree 4" ;
+    asymille:hasDescription "Polynomial of degree 4. A curved background of fourth order." ;
     asymille:inFamily asymille:Family_Baseline_and_polynomials ;
     asymille:hasKind "baseline" ;
     asymille:hasEquation "y = c_0 + c_1 x + c_2 x^2 + c_3 x^3 + c_4 x^4" ;
-    asymille:writtenAs "f1:poly4(c0~0, c1~0, c2~0, c3~0, c4~0)" .
-
-asymille:Parameter_poly4_c0 a asymille:Parameter ;
-    rdfs:label "c0" ;
-    asymille:belongsTo asymille:Function_poly4 ;
-    asymille:hasMeaning "constant term" ;
-    asymille:hasSymbol "c_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_poly4_c1 a asymille:Parameter ;
-    rdfs:label "c1" ;
-    asymille:belongsTo asymille:Function_poly4 ;
-    asymille:hasMeaning "coefficient of x" ;
-    asymille:hasSymbol "c_1" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_poly4_c2 a asymille:Parameter ;
-    rdfs:label "c2" ;
-    asymille:belongsTo asymille:Function_poly4 ;
-    asymille:hasMeaning "coefficient of x^2" ;
-    asymille:hasSymbol "c_2" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_poly4_c3 a asymille:Parameter ;
-    rdfs:label "c3" ;
-    asymille:belongsTo asymille:Function_poly4 ;
-    asymille:hasMeaning "coefficient of x^3" ;
-    asymille:hasSymbol "c_3" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_poly4_c4 a asymille:Parameter ;
-    rdfs:label "c4" ;
-    asymille:belongsTo asymille:Function_poly4 ;
-    asymille:hasMeaning "coefficient of x^4" ;
-    asymille:hasSymbol "c_4" ;
-    asymille:hasDefault 0 .
+    asymille:writtenAs "f1:poly4(c0~0, c1~0, c2~0, c3~0, c4~0)" ;
+    asymille:askedAs "A curved background of fourth order." ;
+    asymille:hasParameter "c0: constant term. Default 0. Written c_0 in the equation." ;
+    asymille:hasParameter "c1: coefficient of x. Default 0. Written c_1 in the equation." ;
+    asymille:hasParameter "c2: coefficient of x^2. Default 0. Written c_2 in the equation." ;
+    asymille:hasParameter "c3: coefficient of x^3. Default 0. Written c_3 in the equation." ;
+    asymille:hasParameter "c4: coefficient of x^4. Default 0. Written c_4 in the equation." .
 
 asymille:Function_poly5 a asymille:FitFunction ;
     rdfs:label "poly5" ;
     rdfs:comment "Polynomial of degree 5" ;
+    asymille:hasDescription "Polynomial of degree 5. A curved background of fifth order." ;
     asymille:inFamily asymille:Family_Baseline_and_polynomials ;
     asymille:hasKind "baseline" ;
     asymille:hasEquation "y = c_0 + c_1 x + c_2 x^2 + c_3 x^3 + c_4 x^4 + c_5 x^5" ;
-    asymille:writtenAs "f1:poly5(c0~0, c1~0, c2~0, c3~0, c4~0, c5~0)" .
-
-asymille:Parameter_poly5_c0 a asymille:Parameter ;
-    rdfs:label "c0" ;
-    asymille:belongsTo asymille:Function_poly5 ;
-    asymille:hasMeaning "constant term" ;
-    asymille:hasSymbol "c_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_poly5_c1 a asymille:Parameter ;
-    rdfs:label "c1" ;
-    asymille:belongsTo asymille:Function_poly5 ;
-    asymille:hasMeaning "coefficient of x" ;
-    asymille:hasSymbol "c_1" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_poly5_c2 a asymille:Parameter ;
-    rdfs:label "c2" ;
-    asymille:belongsTo asymille:Function_poly5 ;
-    asymille:hasMeaning "coefficient of x^2" ;
-    asymille:hasSymbol "c_2" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_poly5_c3 a asymille:Parameter ;
-    rdfs:label "c3" ;
-    asymille:belongsTo asymille:Function_poly5 ;
-    asymille:hasMeaning "coefficient of x^3" ;
-    asymille:hasSymbol "c_3" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_poly5_c4 a asymille:Parameter ;
-    rdfs:label "c4" ;
-    asymille:belongsTo asymille:Function_poly5 ;
-    asymille:hasMeaning "coefficient of x^4" ;
-    asymille:hasSymbol "c_4" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_poly5_c5 a asymille:Parameter ;
-    rdfs:label "c5" ;
-    asymille:belongsTo asymille:Function_poly5 ;
-    asymille:hasMeaning "coefficient of x^5" ;
-    asymille:hasSymbol "c_5" ;
-    asymille:hasDefault 0 .
+    asymille:writtenAs "f1:poly5(c0~0, c1~0, c2~0, c3~0, c4~0, c5~0)" ;
+    asymille:askedAs "A curved background of fifth order." ;
+    asymille:hasParameter "c0: constant term. Default 0. Written c_0 in the equation." ;
+    asymille:hasParameter "c1: coefficient of x. Default 0. Written c_1 in the equation." ;
+    asymille:hasParameter "c2: coefficient of x^2. Default 0. Written c_2 in the equation." ;
+    asymille:hasParameter "c3: coefficient of x^3. Default 0. Written c_3 in the equation." ;
+    asymille:hasParameter "c4: coefficient of x^4. Default 0. Written c_4 in the equation." ;
+    asymille:hasParameter "c5: coefficient of x^5. Default 0. Written c_5 in the equation." .
 
 asymille:Function_exp_decay a asymille:FitFunction ;
     rdfs:label "exp_decay" ;
     rdfs:comment "Exponential decay" ;
+    asymille:hasDescription "Exponential decay. One lifetime: radioactive decay, a luminescence or fluorescence lifetime, a relaxation, the discharge of a capacitor." ;
     asymille:inFamily asymille:Family_Exponential_and_power ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_0 + A exp(−x/\\tau)" ;
-    asymille:writtenAs "f1:exp_decay(y0~0, A~1, tau~1)" .
-
-asymille:Parameter_exp_decay_y0 a asymille:Parameter ;
-    rdfs:label "y0" ;
-    asymille:belongsTo asymille:Function_exp_decay ;
-    asymille:hasMeaning "offset: the value far away" ;
-    asymille:hasSymbol "y_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_exp_decay_A a asymille:Parameter ;
-    rdfs:label "A" ;
-    asymille:belongsTo asymille:Function_exp_decay ;
-    asymille:hasMeaning "amplitude at x = 0" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_exp_decay_tau a asymille:Parameter ;
-    rdfs:label "tau" ;
-    asymille:belongsTo asymille:Function_exp_decay ;
-    asymille:hasMeaning "time constant" ;
-    asymille:hasSymbol "\\tau" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_exp_decay_half_life a asymille:DerivedQuantity ;
-    rdfs:label "half_life" ;
-    asymille:belongsTo asymille:Function_exp_decay ;
-    asymille:hasMeaning "half-life" .
-
-asymille:Derived_exp_decay_rate a asymille:DerivedQuantity ;
-    rdfs:label "rate" ;
-    asymille:belongsTo asymille:Function_exp_decay ;
-    asymille:hasMeaning "rate 1/τ" .
+    asymille:writtenAs "f1:exp_decay(y0~0, A~1, tau~1)" ;
+    asymille:askedAs "One lifetime: radioactive decay, a luminescence or fluorescence lifetime, a relaxation, the discharge of a capacitor." ;
+    asymille:hasParameter "y0: offset: the value far away. Default 0. Written y_0 in the equation." ;
+    asymille:hasParameter "A: amplitude at x = 0. Default 1. Written A in the equation." ;
+    asymille:hasParameter "tau: time constant. Default 1, at least 0. Written \\tau in the equation." ;
+    asymille:alsoGives "half_life: half-life" ;
+    asymille:alsoGives "rate: rate 1/τ" .
 
 asymille:Function_exp_decay2 a asymille:FitFunction ;
     rdfs:label "exp_decay2" ;
     rdfs:comment "Two exponential decays" ;
+    asymille:hasDescription "Two exponential decays. A bi-exponential decay: two lifetimes, a fast and a slow component." ;
     asymille:inFamily asymille:Family_Exponential_and_power ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_0 + A_1 exp(−x/\\tau_1) + A_2 exp(−x/\\tau_2)" ;
-    asymille:writtenAs "f1:exp_decay2(y0~0, A1~1, tau1~1, A2~1, tau2~10)" .
-
-asymille:Parameter_exp_decay2_y0 a asymille:Parameter ;
-    rdfs:label "y0" ;
-    asymille:belongsTo asymille:Function_exp_decay2 ;
-    asymille:hasMeaning "offset: the value far away" ;
-    asymille:hasSymbol "y_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_exp_decay2_A1 a asymille:Parameter ;
-    rdfs:label "A1" ;
-    asymille:belongsTo asymille:Function_exp_decay2 ;
-    asymille:hasMeaning "first amplitude" ;
-    asymille:hasSymbol "A_1" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_exp_decay2_tau1 a asymille:Parameter ;
-    rdfs:label "tau1" ;
-    asymille:belongsTo asymille:Function_exp_decay2 ;
-    asymille:hasMeaning "first time constant" ;
-    asymille:hasSymbol "\\tau_1" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_exp_decay2_A2 a asymille:Parameter ;
-    rdfs:label "A2" ;
-    asymille:belongsTo asymille:Function_exp_decay2 ;
-    asymille:hasMeaning "second amplitude" ;
-    asymille:hasSymbol "A_2" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_exp_decay2_tau2 a asymille:Parameter ;
-    rdfs:label "tau2" ;
-    asymille:belongsTo asymille:Function_exp_decay2 ;
-    asymille:hasMeaning "second time constant" ;
-    asymille:hasSymbol "\\tau_2" ;
-    asymille:hasDefault 10 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_exp_decay2_tau_mean a asymille:DerivedQuantity ;
-    rdfs:label "tau_mean" ;
-    asymille:belongsTo asymille:Function_exp_decay2 ;
-    asymille:hasMeaning "amplitude-weighted mean time constant" .
+    asymille:writtenAs "f1:exp_decay2(y0~0, A1~1, tau1~1, A2~1, tau2~10)" ;
+    asymille:askedAs "A bi-exponential decay: two lifetimes, a fast and a slow component." ;
+    asymille:hasParameter "y0: offset: the value far away. Default 0. Written y_0 in the equation." ;
+    asymille:hasParameter "A1: first amplitude. Default 1. Written A_1 in the equation." ;
+    asymille:hasParameter "tau1: first time constant. Default 1, at least 0. Written \\tau_1 in the equation." ;
+    asymille:hasParameter "A2: second amplitude. Default 1. Written A_2 in the equation." ;
+    asymille:hasParameter "tau2: second time constant. Default 10, at least 0. Written \\tau_2 in the equation." ;
+    asymille:alsoGives "tau_mean: amplitude-weighted mean time constant" .
 
 asymille:Function_exp_decay3 a asymille:FitFunction ;
     rdfs:label "exp_decay3" ;
     rdfs:comment "Three exponential decays" ;
+    asymille:hasDescription "Three exponential decays. A tri-exponential decay: three lifetimes." ;
     asymille:inFamily asymille:Family_Exponential_and_power ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_0 + A_1 exp(−x/\\tau_1) + A_2 exp(−x/\\tau_2) + A_3 exp(−x/\\tau_3)" ;
-    asymille:writtenAs "f1:exp_decay3(y0~0, A1~1, tau1~1, A2~1, tau2~10, A3~1, tau3~100)" .
-
-asymille:Parameter_exp_decay3_y0 a asymille:Parameter ;
-    rdfs:label "y0" ;
-    asymille:belongsTo asymille:Function_exp_decay3 ;
-    asymille:hasMeaning "offset: the value far away" ;
-    asymille:hasSymbol "y_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_exp_decay3_A1 a asymille:Parameter ;
-    rdfs:label "A1" ;
-    asymille:belongsTo asymille:Function_exp_decay3 ;
-    asymille:hasMeaning "amplitude 1" ;
-    asymille:hasSymbol "A_1" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_exp_decay3_tau1 a asymille:Parameter ;
-    rdfs:label "tau1" ;
-    asymille:belongsTo asymille:Function_exp_decay3 ;
-    asymille:hasMeaning "time constant 1" ;
-    asymille:hasSymbol "\\tau_1" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_exp_decay3_A2 a asymille:Parameter ;
-    rdfs:label "A2" ;
-    asymille:belongsTo asymille:Function_exp_decay3 ;
-    asymille:hasMeaning "amplitude 2" ;
-    asymille:hasSymbol "A_2" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_exp_decay3_tau2 a asymille:Parameter ;
-    rdfs:label "tau2" ;
-    asymille:belongsTo asymille:Function_exp_decay3 ;
-    asymille:hasMeaning "time constant 2" ;
-    asymille:hasSymbol "\\tau_2" ;
-    asymille:hasDefault 10 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_exp_decay3_A3 a asymille:Parameter ;
-    rdfs:label "A3" ;
-    asymille:belongsTo asymille:Function_exp_decay3 ;
-    asymille:hasMeaning "amplitude 3" ;
-    asymille:hasSymbol "A_3" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_exp_decay3_tau3 a asymille:Parameter ;
-    rdfs:label "tau3" ;
-    asymille:belongsTo asymille:Function_exp_decay3 ;
-    asymille:hasMeaning "time constant 3" ;
-    asymille:hasSymbol "\\tau_3" ;
-    asymille:hasDefault 100 ;
-    asymille:hasLowerBound 0 .
+    asymille:writtenAs "f1:exp_decay3(y0~0, A1~1, tau1~1, A2~1, tau2~10, A3~1, tau3~100)" ;
+    asymille:askedAs "A tri-exponential decay: three lifetimes." ;
+    asymille:hasParameter "y0: offset: the value far away. Default 0. Written y_0 in the equation." ;
+    asymille:hasParameter "A1: amplitude 1. Default 1. Written A_1 in the equation." ;
+    asymille:hasParameter "tau1: time constant 1. Default 1, at least 0. Written \\tau_1 in the equation." ;
+    asymille:hasParameter "A2: amplitude 2. Default 1. Written A_2 in the equation." ;
+    asymille:hasParameter "tau2: time constant 2. Default 10, at least 0. Written \\tau_2 in the equation." ;
+    asymille:hasParameter "A3: amplitude 3. Default 1. Written A_3 in the equation." ;
+    asymille:hasParameter "tau3: time constant 3. Default 100, at least 0. Written \\tau_3 in the equation." .
 
 asymille:Function_exp_rise a asymille:FitFunction ;
     rdfs:label "exp_rise" ;
     rdfs:comment "Exponential rise to a plateau" ;
+    asymille:hasDescription "Exponential rise to a plateau. A saturating rise: the charging of a capacitor, an approach to equilibrium, a signal that builds up and levels off." ;
     asymille:inFamily asymille:Family_Exponential_and_power ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_0 + A(1 − exp(−x/\\tau))" ;
-    asymille:writtenAs "f1:exp_rise(y0~0, A~1, tau~1)" .
-
-asymille:Parameter_exp_rise_y0 a asymille:Parameter ;
-    rdfs:label "y0" ;
-    asymille:belongsTo asymille:Function_exp_rise ;
-    asymille:hasMeaning "value at x = 0" ;
-    asymille:hasSymbol "y_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_exp_rise_A a asymille:Parameter ;
-    rdfs:label "A" ;
-    asymille:belongsTo asymille:Function_exp_rise ;
-    asymille:hasMeaning "height of the rise" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_exp_rise_tau a asymille:Parameter ;
-    rdfs:label "tau" ;
-    asymille:belongsTo asymille:Function_exp_rise ;
-    asymille:hasMeaning "time constant" ;
-    asymille:hasSymbol "\\tau" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
+    asymille:writtenAs "f1:exp_rise(y0~0, A~1, tau~1)" ;
+    asymille:askedAs "A saturating rise: the charging of a capacitor, an approach to equilibrium, a signal that builds up and levels off." ;
+    asymille:hasParameter "y0: value at x = 0. Default 0. Written y_0 in the equation." ;
+    asymille:hasParameter "A: height of the rise. Default 1. Written A in the equation." ;
+    asymille:hasParameter "tau: time constant. Default 1, at least 0. Written \\tau in the equation." .
 
 asymille:Function_exp_growth a asymille:FitFunction ;
     rdfs:label "exp_growth" ;
     rdfs:comment "Exponential growth" ;
+    asymille:hasDescription "Exponential growth. Growth without limit at a constant rate: a population or a signal that doubles at regular intervals." ;
     asymille:inFamily asymille:Family_Exponential_and_power ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_0 + A exp(x/\\tau)" ;
-    asymille:writtenAs "f1:exp_growth(y0~0, A~1, tau~1)" .
-
-asymille:Parameter_exp_growth_y0 a asymille:Parameter ;
-    rdfs:label "y0" ;
-    asymille:belongsTo asymille:Function_exp_growth ;
-    asymille:hasMeaning "offset" ;
-    asymille:hasSymbol "y_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_exp_growth_A a asymille:Parameter ;
-    rdfs:label "A" ;
-    asymille:belongsTo asymille:Function_exp_growth ;
-    asymille:hasMeaning "amplitude at x = 0" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_exp_growth_tau a asymille:Parameter ;
-    rdfs:label "tau" ;
-    asymille:belongsTo asymille:Function_exp_growth ;
-    asymille:hasMeaning "time constant" ;
-    asymille:hasSymbol "\\tau" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_exp_growth_doubling a asymille:DerivedQuantity ;
-    rdfs:label "doubling" ;
-    asymille:belongsTo asymille:Function_exp_growth ;
-    asymille:hasMeaning "doubling time" .
+    asymille:writtenAs "f1:exp_growth(y0~0, A~1, tau~1)" ;
+    asymille:askedAs "Growth without limit at a constant rate: a population or a signal that doubles at regular intervals." ;
+    asymille:hasParameter "y0: offset. Default 0. Written y_0 in the equation." ;
+    asymille:hasParameter "A: amplitude at x = 0. Default 1. Written A in the equation." ;
+    asymille:hasParameter "tau: time constant. Default 1, at least 0. Written \\tau in the equation." ;
+    asymille:alsoGives "doubling: doubling time" .
 
 asymille:Function_stretched_exp a asymille:FitFunction ;
     rdfs:label "stretched_exp" ;
     rdfs:comment "Stretched exponential" ;
+    asymille:hasDescription "Stretched exponential. Kohlrausch–Williams–Watts relaxation. Defined for x ≥ 0." ;
     asymille:inFamily asymille:Family_Exponential_and_power ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_0 + A exp(−(x/\\tau)^{\\beta})" ;
     asymille:writtenAs "f1:stretched_exp(y0~0, A~1, tau~1, beta~0.7)" ;
-    asymille:hasNote "Kohlrausch–Williams–Watts relaxation. Defined for x ≥ 0." .
-
-asymille:Parameter_stretched_exp_y0 a asymille:Parameter ;
-    rdfs:label "y0" ;
-    asymille:belongsTo asymille:Function_stretched_exp ;
-    asymille:hasMeaning "offset: the value far away" ;
-    asymille:hasSymbol "y_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_stretched_exp_A a asymille:Parameter ;
-    rdfs:label "A" ;
-    asymille:belongsTo asymille:Function_stretched_exp ;
-    asymille:hasMeaning "amplitude at x = 0" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_stretched_exp_tau a asymille:Parameter ;
-    rdfs:label "tau" ;
-    asymille:belongsTo asymille:Function_stretched_exp ;
-    asymille:hasMeaning "time constant" ;
-    asymille:hasSymbol "\\tau" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_stretched_exp_beta a asymille:Parameter ;
-    rdfs:label "beta" ;
-    asymille:belongsTo asymille:Function_stretched_exp ;
-    asymille:hasMeaning "stretching exponent, 0 to 1" ;
-    asymille:hasSymbol "\\beta" ;
-    asymille:hasDefault 0.7e0 ;
-    asymille:hasLowerBound 0 ;
-    asymille:hasUpperBound 2 .
-
-asymille:Derived_stretched_exp_tau_mean a asymille:DerivedQuantity ;
-    rdfs:label "tau_mean" ;
-    asymille:belongsTo asymille:Function_stretched_exp ;
-    asymille:hasMeaning "mean relaxation time (τ/β)·Γ(1/β)" .
+    asymille:hasNote "Kohlrausch–Williams–Watts relaxation. Defined for x ≥ 0." ;
+    asymille:hasParameter "y0: offset: the value far away. Default 0. Written y_0 in the equation." ;
+    asymille:hasParameter "A: amplitude at x = 0. Default 1. Written A in the equation." ;
+    asymille:hasParameter "tau: time constant. Default 1, at least 0. Written \\tau in the equation." ;
+    asymille:hasParameter "beta: stretching exponent, 0 to 1. Default 0.7e0, at least 0, at most 2. Written \\beta in the equation." ;
+    asymille:alsoGives "tau_mean: mean relaxation time (τ/β)·Γ(1/β)" .
 
 asymille:Function_power_law a asymille:FitFunction ;
     rdfs:label "power_law" ;
     rdfs:comment "Power law" ;
+    asymille:hasDescription "Power law. Defined for x > 0 unless the exponent is an integer. A scaling law; a straight line on a log–log plot." ;
     asymille:inFamily asymille:Family_Exponential_and_power ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = A x^{k}" ;
     asymille:writtenAs "f1:power_law(A~1, k~1)" ;
-    asymille:hasNote "Defined for x > 0 unless the exponent is an integer." .
-
-asymille:Parameter_power_law_A a asymille:Parameter ;
-    rdfs:label "A" ;
-    asymille:belongsTo asymille:Function_power_law ;
-    asymille:hasMeaning "value at x = 1" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_power_law_k a asymille:Parameter ;
-    rdfs:label "k" ;
-    asymille:belongsTo asymille:Function_power_law ;
-    asymille:hasMeaning "exponent" ;
-    asymille:hasSymbol "k" ;
-    asymille:hasDefault 1 .
+    asymille:hasNote "Defined for x > 0 unless the exponent is an integer." ;
+    asymille:askedAs "A scaling law; a straight line on a log–log plot." ;
+    asymille:hasParameter "A: value at x = 1. Default 1. Written A in the equation." ;
+    asymille:hasParameter "k: exponent. Default 1. Written k in the equation." .
 
 asymille:Function_decay_gauss a asymille:FitFunction ;
     rdfs:label "decay_gauss" ;
     rdfs:comment "Exponential decay after a Gaussian pulse" ;
+    asymille:hasDescription "Exponential decay after a Gaussian pulse. A decay that starts at x₀, seen with a Gaussian response: time-resolved luminescence, pump–probe. With a measured response, use “Measured instrument response” instead." ;
     asymille:inFamily asymille:Family_Exponential_and_power ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_0 + A/2 · exp((\\sigma^2)/(2\\tau^2) − (x − x_0)/\\tau) erfc((\\sigma/\\tau − (x − x_0)/\\sigma)/(√2))" ;
     asymille:writtenAs "f1:decay_gauss(y0~0, A~1, tau~1, x0~0, sigma~0.1)" ;
-    asymille:hasNote "A decay that starts at x₀, seen with a Gaussian response: time-resolved luminescence, pump–probe. With a measured response, use “Measured instrument response” instead." .
-
-asymille:Parameter_decay_gauss_y0 a asymille:Parameter ;
-    rdfs:label "y0" ;
-    asymille:belongsTo asymille:Function_decay_gauss ;
-    asymille:hasMeaning "offset: the value far away" ;
-    asymille:hasSymbol "y_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_decay_gauss_A a asymille:Parameter ;
-    rdfs:label "A" ;
-    asymille:belongsTo asymille:Function_decay_gauss ;
-    asymille:hasMeaning "amplitude the decay would have at the pulse if the pulse had no width" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_decay_gauss_tau a asymille:Parameter ;
-    rdfs:label "tau" ;
-    asymille:belongsTo asymille:Function_decay_gauss ;
-    asymille:hasMeaning "time constant" ;
-    asymille:hasSymbol "\\tau" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_decay_gauss_x0 a asymille:Parameter ;
-    rdfs:label "x0" ;
-    asymille:belongsTo asymille:Function_decay_gauss ;
-    asymille:hasMeaning "time of the pulse" ;
-    asymille:hasSymbol "x_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_decay_gauss_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_decay_gauss ;
-    asymille:hasMeaning "width of the pulse (standard deviation)" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 0.1e0 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_decay_gauss_pulse_fwhm a asymille:DerivedQuantity ;
-    rdfs:label "pulse_fwhm" ;
-    asymille:belongsTo asymille:Function_decay_gauss ;
-    asymille:hasMeaning "full width at half maximum of the pulse" .
-
-asymille:Derived_decay_gauss_rate a asymille:DerivedQuantity ;
-    rdfs:label "rate" ;
-    asymille:belongsTo asymille:Function_decay_gauss ;
-    asymille:hasMeaning "rate 1/τ" .
+    asymille:hasNote "A decay that starts at x₀, seen with a Gaussian response: time-resolved luminescence, pump–probe. With a measured response, use “Measured instrument response” instead." ;
+    asymille:hasParameter "y0: offset: the value far away. Default 0. Written y_0 in the equation." ;
+    asymille:hasParameter "A: amplitude the decay would have at the pulse if the pulse had no width. Default 1. Written A in the equation." ;
+    asymille:hasParameter "tau: time constant. Default 1, at least 0. Written \\tau in the equation." ;
+    asymille:hasParameter "x0: time of the pulse. Default 0. Written x_0 in the equation." ;
+    asymille:hasParameter "sigma: width of the pulse (standard deviation). Default 0.1e0, at least 0. Written \\sigma in the equation." ;
+    asymille:alsoGives "pulse_fwhm: full width at half maximum of the pulse" ;
+    asymille:alsoGives "rate: rate 1/τ" .
 
 asymille:Function_decay2_gauss a asymille:FitFunction ;
     rdfs:label "decay2_gauss" ;
     rdfs:comment "Two exponential decays after a Gaussian pulse" ;
+    asymille:hasDescription "Two exponential decays after a Gaussian pulse. Two lifetimes seen with a Gaussian response: time-resolved luminescence, pump–probe with a fast and a slow component." ;
     asymille:inFamily asymille:Family_Exponential_and_power ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_0 + d(A_1, \\tau_1) + d(A_2, \\tau_2),  d(A, \\tau) = (A/2) exp(\\sigma^2/(2\\tau^2) − (x − x_0)/\\tau) erfc((\\sigma/\\tau − (x − x_0)/\\sigma)/√2)" ;
-    asymille:writtenAs "f1:decay2_gauss(y0~0, A1~1, tau1~1, A2~1, tau2~10, x0~0, sigma~0.1)" .
-
-asymille:Parameter_decay2_gauss_y0 a asymille:Parameter ;
-    rdfs:label "y0" ;
-    asymille:belongsTo asymille:Function_decay2_gauss ;
-    asymille:hasMeaning "offset: the value far away" ;
-    asymille:hasSymbol "y_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_decay2_gauss_A1 a asymille:Parameter ;
-    rdfs:label "A1" ;
-    asymille:belongsTo asymille:Function_decay2_gauss ;
-    asymille:hasMeaning "first amplitude" ;
-    asymille:hasSymbol "A_1" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_decay2_gauss_tau1 a asymille:Parameter ;
-    rdfs:label "tau1" ;
-    asymille:belongsTo asymille:Function_decay2_gauss ;
-    asymille:hasMeaning "first time constant" ;
-    asymille:hasSymbol "\\tau_1" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_decay2_gauss_A2 a asymille:Parameter ;
-    rdfs:label "A2" ;
-    asymille:belongsTo asymille:Function_decay2_gauss ;
-    asymille:hasMeaning "second amplitude" ;
-    asymille:hasSymbol "A_2" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_decay2_gauss_tau2 a asymille:Parameter ;
-    rdfs:label "tau2" ;
-    asymille:belongsTo asymille:Function_decay2_gauss ;
-    asymille:hasMeaning "second time constant" ;
-    asymille:hasSymbol "\\tau_2" ;
-    asymille:hasDefault 10 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_decay2_gauss_x0 a asymille:Parameter ;
-    rdfs:label "x0" ;
-    asymille:belongsTo asymille:Function_decay2_gauss ;
-    asymille:hasMeaning "time of the pulse" ;
-    asymille:hasSymbol "x_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_decay2_gauss_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_decay2_gauss ;
-    asymille:hasMeaning "width of the pulse (standard deviation)" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 0.1e0 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_decay2_gauss_tau_mean a asymille:DerivedQuantity ;
-    rdfs:label "tau_mean" ;
-    asymille:belongsTo asymille:Function_decay2_gauss ;
-    asymille:hasMeaning "amplitude-weighted mean time constant" .
-
-asymille:Derived_decay2_gauss_pulse_fwhm a asymille:DerivedQuantity ;
-    rdfs:label "pulse_fwhm" ;
-    asymille:belongsTo asymille:Function_decay2_gauss ;
-    asymille:hasMeaning "full width at half maximum of the pulse" .
+    asymille:writtenAs "f1:decay2_gauss(y0~0, A1~1, tau1~1, A2~1, tau2~10, x0~0, sigma~0.1)" ;
+    asymille:askedAs "Two lifetimes seen with a Gaussian response: time-resolved luminescence, pump–probe with a fast and a slow component." ;
+    asymille:hasParameter "y0: offset: the value far away. Default 0. Written y_0 in the equation." ;
+    asymille:hasParameter "A1: first amplitude. Default 1. Written A_1 in the equation." ;
+    asymille:hasParameter "tau1: first time constant. Default 1, at least 0. Written \\tau_1 in the equation." ;
+    asymille:hasParameter "A2: second amplitude. Default 1. Written A_2 in the equation." ;
+    asymille:hasParameter "tau2: second time constant. Default 10, at least 0. Written \\tau_2 in the equation." ;
+    asymille:hasParameter "x0: time of the pulse. Default 0. Written x_0 in the equation." ;
+    asymille:hasParameter "sigma: width of the pulse (standard deviation). Default 0.1e0, at least 0. Written \\sigma in the equation." ;
+    asymille:alsoGives "tau_mean: amplitude-weighted mean time constant" ;
+    asymille:alsoGives "pulse_fwhm: full width at half maximum of the pulse" .
 
 asymille:Function_power_offset a asymille:FitFunction ;
     rdfs:label "power_offset" ;
     rdfs:comment "Power law with an offset" ;
+    asymille:hasDescription "Power law with an offset. Defined for x > 0 unless the exponent is an integer. A scaling law above a constant level." ;
     asymille:inFamily asymille:Family_Exponential_and_power ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_0 + A x^{k}" ;
     asymille:writtenAs "f1:power_offset(y0~0, A~1, k~1)" ;
-    asymille:hasNote "Defined for x > 0 unless the exponent is an integer." .
-
-asymille:Parameter_power_offset_y0 a asymille:Parameter ;
-    rdfs:label "y0" ;
-    asymille:belongsTo asymille:Function_power_offset ;
-    asymille:hasMeaning "offset: the value at x = 0" ;
-    asymille:hasSymbol "y_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_power_offset_A a asymille:Parameter ;
-    rdfs:label "A" ;
-    asymille:belongsTo asymille:Function_power_offset ;
-    asymille:hasMeaning "amplitude" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_power_offset_k a asymille:Parameter ;
-    rdfs:label "k" ;
-    asymille:belongsTo asymille:Function_power_offset ;
-    asymille:hasMeaning "exponent" ;
-    asymille:hasSymbol "k" ;
-    asymille:hasDefault 1 .
+    asymille:hasNote "Defined for x > 0 unless the exponent is an integer." ;
+    asymille:askedAs "A scaling law above a constant level." ;
+    asymille:hasParameter "y0: offset: the value at x = 0. Default 0. Written y_0 in the equation." ;
+    asymille:hasParameter "A: amplitude. Default 1. Written A in the equation." ;
+    asymille:hasParameter "k: exponent. Default 1. Written k in the equation." .
 
 asymille:Function_logarithm a asymille:FitFunction ;
     rdfs:label "logarithm" ;
     rdfs:comment "Logarithm" ;
+    asymille:hasDescription "Logarithm. Defined for x > 0. A straight line on a plot whose x axis is logarithmic." ;
     asymille:inFamily asymille:Family_Exponential_and_power ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = a + b ln x" ;
     asymille:writtenAs "f1:logarithm(a~0, b~1)" ;
-    asymille:hasNote "Defined for x > 0." .
-
-asymille:Parameter_logarithm_a a asymille:Parameter ;
-    rdfs:label "a" ;
-    asymille:belongsTo asymille:Function_logarithm ;
-    asymille:hasMeaning "value at x = 1" ;
-    asymille:hasSymbol "a" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_logarithm_b a asymille:Parameter ;
-    rdfs:label "b" ;
-    asymille:belongsTo asymille:Function_logarithm ;
-    asymille:hasMeaning "slope against ln x" ;
-    asymille:hasSymbol "b" ;
-    asymille:hasDefault 1 .
-
-asymille:Derived_logarithm_per_decade a asymille:DerivedQuantity ;
-    rdfs:label "per_decade" ;
-    asymille:belongsTo asymille:Function_logarithm ;
-    asymille:hasMeaning "change of y when x is multiplied by 10" .
+    asymille:hasNote "Defined for x > 0." ;
+    asymille:askedAs "A straight line on a plot whose x axis is logarithmic." ;
+    asymille:hasParameter "a: value at x = 1. Default 0. Written a in the equation." ;
+    asymille:hasParameter "b: slope against ln x. Default 1. Written b in the equation." ;
+    asymille:alsoGives "per_decade: change of y when x is multiplied by 10" .
 
 asymille:Function_logistic a asymille:FitFunction ;
     rdfs:label "logistic" ;
     rdfs:comment "Logistic (Boltzmann sigmoid)" ;
+    asymille:hasDescription "Logistic (Boltzmann sigmoid). A smooth transition between two levels, symmetric about its midpoint: a switching or melting curve, a titration, growth that saturates." ;
     asymille:inFamily asymille:Family_Sigmoids_and_steps ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_1 + (y_2 − y_1)/(1 + exp(−(x − x_0)/w))" ;
-    asymille:writtenAs "f1:logistic(low~0, high~1, x0~0, width~1)" .
-
-asymille:Parameter_logistic_low a asymille:Parameter ;
-    rdfs:label "low" ;
-    asymille:belongsTo asymille:Function_logistic ;
-    asymille:hasMeaning "plateau on the left" ;
-    asymille:hasSymbol "y_1" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_logistic_high a asymille:Parameter ;
-    rdfs:label "high" ;
-    asymille:belongsTo asymille:Function_logistic ;
-    asymille:hasMeaning "plateau on the right" ;
-    asymille:hasSymbol "y_2" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_logistic_x0 a asymille:Parameter ;
-    rdfs:label "x0" ;
-    asymille:belongsTo asymille:Function_logistic ;
-    asymille:hasMeaning "position of the half-way point" ;
-    asymille:hasSymbol "x_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_logistic_width a asymille:Parameter ;
-    rdfs:label "width" ;
-    asymille:belongsTo asymille:Function_logistic ;
-    asymille:hasMeaning "width of the transition" ;
-    asymille:hasSymbol "w" ;
-    asymille:hasDefault 1 .
-
-asymille:Derived_logistic_slope a asymille:DerivedQuantity ;
-    rdfs:label "slope" ;
-    asymille:belongsTo asymille:Function_logistic ;
-    asymille:hasMeaning "slope at the half-way point" .
+    asymille:writtenAs "f1:logistic(low~0, high~1, x0~0, width~1)" ;
+    asymille:askedAs "A smooth transition between two levels, symmetric about its midpoint: a switching or melting curve, a titration, growth that saturates." ;
+    asymille:hasParameter "low: plateau on the left. Default 0. Written y_1 in the equation." ;
+    asymille:hasParameter "high: plateau on the right. Default 1. Written y_2 in the equation." ;
+    asymille:hasParameter "x0: position of the half-way point. Default 0. Written x_0 in the equation." ;
+    asymille:hasParameter "width: width of the transition. Default 1. Written w in the equation." ;
+    asymille:alsoGives "slope: slope at the half-way point" .
 
 asymille:Function_erf_step a asymille:FitFunction ;
     rdfs:label "erf_step" ;
     rdfs:comment "Error-function step" ;
+    asymille:hasDescription "Error-function step. A sharp edge seen through a Gaussian resolution: knife-edge beam profiles, absorption edges." ;
     asymille:inFamily asymille:Family_Sigmoids_and_steps ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_1 + (y_2 − y_1)/2 · [1 + erf((x − x_0)/(w√2))]" ;
     asymille:writtenAs "f1:erf_step(low~0, high~1, x0~0, width~1)" ;
-    asymille:hasNote "A sharp edge seen through a Gaussian resolution: knife-edge beam profiles, absorption edges." .
-
-asymille:Parameter_erf_step_low a asymille:Parameter ;
-    rdfs:label "low" ;
-    asymille:belongsTo asymille:Function_erf_step ;
-    asymille:hasMeaning "plateau on the left" ;
-    asymille:hasSymbol "y_1" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_erf_step_high a asymille:Parameter ;
-    rdfs:label "high" ;
-    asymille:belongsTo asymille:Function_erf_step ;
-    asymille:hasMeaning "plateau on the right" ;
-    asymille:hasSymbol "y_2" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_erf_step_x0 a asymille:Parameter ;
-    rdfs:label "x0" ;
-    asymille:belongsTo asymille:Function_erf_step ;
-    asymille:hasMeaning "position of the half-way point" ;
-    asymille:hasSymbol "x_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_erf_step_width a asymille:Parameter ;
-    rdfs:label "width" ;
-    asymille:belongsTo asymille:Function_erf_step ;
-    asymille:hasMeaning "standard deviation of the edge" ;
-    asymille:hasSymbol "w" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_erf_step_width_10_90 a asymille:DerivedQuantity ;
-    rdfs:label "width_10_90" ;
-    asymille:belongsTo asymille:Function_erf_step ;
-    asymille:hasMeaning "10 % to 90 % width" .
+    asymille:hasNote "A sharp edge seen through a Gaussian resolution: knife-edge beam profiles, absorption edges." ;
+    asymille:hasParameter "low: plateau on the left. Default 0. Written y_1 in the equation." ;
+    asymille:hasParameter "high: plateau on the right. Default 1. Written y_2 in the equation." ;
+    asymille:hasParameter "x0: position of the half-way point. Default 0. Written x_0 in the equation." ;
+    asymille:hasParameter "width: standard deviation of the edge. Default 1, at least 0. Written w in the equation." ;
+    asymille:alsoGives "width_10_90: 10 % to 90 % width" .
 
 asymille:Function_hill a asymille:FitFunction ;
     rdfs:label "hill" ;
     rdfs:comment "Hill" ;
+    asymille:hasDescription "Hill. Defined for x ≥ 0. With n = 1: Michaelis–Menten, Langmuir. Binding or response that saturates, with cooperativity: the binding of a ligand, a sigmoid on a linear axis that starts from zero." ;
     asymille:inFamily asymille:Family_Sigmoids_and_steps ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_{max} · (x^{n})/(K^{n} + x^{n})" ;
     asymille:writtenAs "f1:hill(top~1, k~1, n~1)" ;
-    asymille:hasNote "Defined for x ≥ 0. With n = 1: Michaelis–Menten, Langmuir." .
-
-asymille:Parameter_hill_top a asymille:Parameter ;
-    rdfs:label "top" ;
-    asymille:belongsTo asymille:Function_hill ;
-    asymille:hasMeaning "plateau" ;
-    asymille:hasSymbol "y_{max}" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_hill_k a asymille:Parameter ;
-    rdfs:label "k" ;
-    asymille:belongsTo asymille:Function_hill ;
-    asymille:hasMeaning "x at half the plateau" ;
-    asymille:hasSymbol "K" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_hill_n a asymille:Parameter ;
-    rdfs:label "n" ;
-    asymille:belongsTo asymille:Function_hill ;
-    asymille:hasMeaning "cooperativity (Hill coefficient)" ;
-    asymille:hasSymbol "n" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
+    asymille:hasNote "Defined for x ≥ 0. With n = 1: Michaelis–Menten, Langmuir." ;
+    asymille:askedAs "Binding or response that saturates, with cooperativity: the binding of a ligand, a sigmoid on a linear axis that starts from zero." ;
+    asymille:hasParameter "top: plateau. Default 1. Written y_{max} in the equation." ;
+    asymille:hasParameter "k: x at half the plateau. Default 1, at least 0. Written K in the equation." ;
+    asymille:hasParameter "n: cooperativity (Hill coefficient). Default 1, at least 0. Written n in the equation." .
 
 asymille:Function_dose_response a asymille:FitFunction ;
     rdfs:label "dose_response" ;
     rdfs:comment "Dose–response (four parameters)" ;
+    asymille:hasDescription "Dose–response (four parameters). x is the logarithm of the dose. A sigmoid in the logarithm of a dose or of a concentration: EC50, IC50." ;
     asymille:inFamily asymille:Family_Sigmoids_and_steps ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_1 + (y_2 − y_1)/(1 + 10^((log_{10} EC_{50} − x) p))" ;
     asymille:writtenAs "f1:dose_response(low~0, high~1, logec50~0, p~1)" ;
-    asymille:hasNote "x is the logarithm of the dose." .
-
-asymille:Parameter_dose_response_low a asymille:Parameter ;
-    rdfs:label "low" ;
-    asymille:belongsTo asymille:Function_dose_response ;
-    asymille:hasMeaning "plateau on the left" ;
-    asymille:hasSymbol "y_1" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_dose_response_high a asymille:Parameter ;
-    rdfs:label "high" ;
-    asymille:belongsTo asymille:Function_dose_response ;
-    asymille:hasMeaning "plateau on the right" ;
-    asymille:hasSymbol "y_2" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_dose_response_logec50 a asymille:Parameter ;
-    rdfs:label "logec50" ;
-    asymille:belongsTo asymille:Function_dose_response ;
-    asymille:hasMeaning "log₁₀ of the half-effect dose" ;
-    asymille:hasSymbol "\\log_{10} EC_{50}" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_dose_response_p a asymille:Parameter ;
-    rdfs:label "p" ;
-    asymille:belongsTo asymille:Function_dose_response ;
-    asymille:hasMeaning "Hill slope" ;
-    asymille:hasSymbol "p" ;
-    asymille:hasDefault 1 .
-
-asymille:Derived_dose_response_ec50 a asymille:DerivedQuantity ;
-    rdfs:label "ec50" ;
-    asymille:belongsTo asymille:Function_dose_response ;
-    asymille:hasMeaning "half-effect dose" .
+    asymille:hasNote "x is the logarithm of the dose." ;
+    asymille:askedAs "A sigmoid in the logarithm of a dose or of a concentration: EC50, IC50." ;
+    asymille:hasParameter "low: plateau on the left. Default 0. Written y_1 in the equation." ;
+    asymille:hasParameter "high: plateau on the right. Default 1. Written y_2 in the equation." ;
+    asymille:hasParameter "logec50: log₁₀ of the half-effect dose. Default 0. Written \\log_{10} EC_{50} in the equation." ;
+    asymille:hasParameter "p: Hill slope. Default 1. Written p in the equation." ;
+    asymille:alsoGives "ec50: half-effect dose" .
 
 asymille:Function_gompertz a asymille:FitFunction ;
     rdfs:label "gompertz" ;
     rdfs:comment "Gompertz growth" ;
+    asymille:hasDescription "Gompertz growth. An asymmetric sigmoid that starts from zero: growth of a population, of a tumour, of a layer." ;
     asymille:inFamily asymille:Family_Sigmoids_and_steps ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_{max} exp[−exp(−(x − x_0)/w)]" ;
     asymille:writtenAs "f1:gompertz(top~1, x0~0, width~1)" ;
-    asymille:hasNote "An asymmetric sigmoid that starts from zero: growth of a population, of a tumour, of a layer." .
-
-asymille:Parameter_gompertz_top a asymille:Parameter ;
-    rdfs:label "top" ;
-    asymille:belongsTo asymille:Function_gompertz ;
-    asymille:hasMeaning "plateau" ;
-    asymille:hasSymbol "y_{max}" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_gompertz_x0 a asymille:Parameter ;
-    rdfs:label "x0" ;
-    asymille:belongsTo asymille:Function_gompertz ;
-    asymille:hasMeaning "position of the steepest point" ;
-    asymille:hasSymbol "x_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_gompertz_width a asymille:Parameter ;
-    rdfs:label "width" ;
-    asymille:belongsTo asymille:Function_gompertz ;
-    asymille:hasMeaning "time scale of the growth" ;
-    asymille:hasSymbol "w" ;
-    asymille:hasDefault 1 .
-
-asymille:Derived_gompertz_max_rate a asymille:DerivedQuantity ;
-    rdfs:label "max_rate" ;
-    asymille:belongsTo asymille:Function_gompertz ;
-    asymille:hasMeaning "steepest slope" .
+    asymille:hasNote "An asymmetric sigmoid that starts from zero: growth of a population, of a tumour, of a layer." ;
+    asymille:hasParameter "top: plateau. Default 1. Written y_{max} in the equation." ;
+    asymille:hasParameter "x0: position of the steepest point. Default 0. Written x_0 in the equation." ;
+    asymille:hasParameter "width: time scale of the growth. Default 1. Written w in the equation." ;
+    asymille:alsoGives "max_rate: steepest slope" .
 
 asymille:Function_weibull a asymille:FitFunction ;
     rdfs:label "weibull" ;
     rdfs:comment "Weibull (cumulative)" ;
+    asymille:hasDescription "Weibull (cumulative). Defined for x ≥ 0. Failure and release curves, crystallisation (Avrami)." ;
     asymille:inFamily asymille:Family_Sigmoids_and_steps ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_{max} [1 − exp(−(x/\\lambda)^{k})]" ;
     asymille:writtenAs "f1:weibull(top~1, scale~1, shape~1)" ;
-    asymille:hasNote "Defined for x ≥ 0. Failure and release curves, crystallisation (Avrami)." .
-
-asymille:Parameter_weibull_top a asymille:Parameter ;
-    rdfs:label "top" ;
-    asymille:belongsTo asymille:Function_weibull ;
-    asymille:hasMeaning "plateau" ;
-    asymille:hasSymbol "y_{max}" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_weibull_scale a asymille:Parameter ;
-    rdfs:label "scale" ;
-    asymille:belongsTo asymille:Function_weibull ;
-    asymille:hasMeaning "x at 63 % of the plateau" ;
-    asymille:hasSymbol "\\lambda" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_weibull_shape a asymille:Parameter ;
-    rdfs:label "shape" ;
-    asymille:belongsTo asymille:Function_weibull ;
-    asymille:hasMeaning "shape: 1 is an exponential rise" ;
-    asymille:hasSymbol "k" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
+    asymille:hasNote "Defined for x ≥ 0. Failure and release curves, crystallisation (Avrami)." ;
+    asymille:hasParameter "top: plateau. Default 1. Written y_{max} in the equation." ;
+    asymille:hasParameter "scale: x at 63 % of the plateau. Default 1, at least 0. Written \\lambda in the equation." ;
+    asymille:hasParameter "shape: shape: 1 is an exponential rise. Default 1, at least 0. Written k in the equation." .
 
 asymille:Function_sine a asymille:FitFunction ;
     rdfs:label "sine" ;
     rdfs:comment "Sine" ;
+    asymille:hasDescription "Sine. A periodic signal of constant amplitude." ;
     asymille:inFamily asymille:Family_Oscillations ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_0 + A sin(2\\pi f x + \\phi)" ;
-    asymille:writtenAs "f1:sine(y0~0, A~1, f~1, phi~0)" .
-
-asymille:Parameter_sine_y0 a asymille:Parameter ;
-    rdfs:label "y0" ;
-    asymille:belongsTo asymille:Function_sine ;
-    asymille:hasMeaning "offset: the value far away" ;
-    asymille:hasSymbol "y_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_sine_A a asymille:Parameter ;
-    rdfs:label "A" ;
-    asymille:belongsTo asymille:Function_sine ;
-    asymille:hasMeaning "amplitude" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_sine_f a asymille:Parameter ;
-    rdfs:label "f" ;
-    asymille:belongsTo asymille:Function_sine ;
-    asymille:hasMeaning "frequency" ;
-    asymille:hasSymbol "f" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_sine_phi a asymille:Parameter ;
-    rdfs:label "phi" ;
-    asymille:belongsTo asymille:Function_sine ;
-    asymille:hasMeaning "phase, in radians" ;
-    asymille:hasSymbol "\\varphi" ;
-    asymille:hasDefault 0 .
-
-asymille:Derived_sine_period a asymille:DerivedQuantity ;
-    rdfs:label "period" ;
-    asymille:belongsTo asymille:Function_sine ;
-    asymille:hasMeaning "period" .
+    asymille:writtenAs "f1:sine(y0~0, A~1, f~1, phi~0)" ;
+    asymille:askedAs "A periodic signal of constant amplitude." ;
+    asymille:hasParameter "y0: offset: the value far away. Default 0. Written y_0 in the equation." ;
+    asymille:hasParameter "A: amplitude. Default 1. Written A in the equation." ;
+    asymille:hasParameter "f: frequency. Default 1. Written f in the equation." ;
+    asymille:hasParameter "phi: phase, in radians. Default 0. Written \\varphi in the equation." ;
+    asymille:alsoGives "period: period" .
 
 asymille:Function_damped_sine a asymille:FitFunction ;
     rdfs:label "damped_sine" ;
     rdfs:comment "Damped sine" ;
+    asymille:hasDescription "Damped sine. An oscillation that dies out: ringing after an impulse, a damped oscillator, a free induction decay." ;
     asymille:inFamily asymille:Family_Oscillations ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = y_0 + A exp(−x/\\tau) sin(2\\pi f x + \\phi)" ;
-    asymille:writtenAs "f1:damped_sine(y0~0, A~1, tau~1, f~1, phi~0)" .
-
-asymille:Parameter_damped_sine_y0 a asymille:Parameter ;
-    rdfs:label "y0" ;
-    asymille:belongsTo asymille:Function_damped_sine ;
-    asymille:hasMeaning "offset: the value far away" ;
-    asymille:hasSymbol "y_0" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_damped_sine_A a asymille:Parameter ;
-    rdfs:label "A" ;
-    asymille:belongsTo asymille:Function_damped_sine ;
-    asymille:hasMeaning "amplitude at x = 0" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_damped_sine_tau a asymille:Parameter ;
-    rdfs:label "tau" ;
-    asymille:belongsTo asymille:Function_damped_sine ;
-    asymille:hasMeaning "time constant" ;
-    asymille:hasSymbol "\\tau" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_damped_sine_f a asymille:Parameter ;
-    rdfs:label "f" ;
-    asymille:belongsTo asymille:Function_damped_sine ;
-    asymille:hasMeaning "frequency" ;
-    asymille:hasSymbol "f" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_damped_sine_phi a asymille:Parameter ;
-    rdfs:label "phi" ;
-    asymille:belongsTo asymille:Function_damped_sine ;
-    asymille:hasMeaning "phase, in radians" ;
-    asymille:hasSymbol "\\varphi" ;
-    asymille:hasDefault 0 .
-
-asymille:Derived_damped_sine_period a asymille:DerivedQuantity ;
-    rdfs:label "period" ;
-    asymille:belongsTo asymille:Function_damped_sine ;
-    asymille:hasMeaning "period" .
-
-asymille:Derived_damped_sine_q_factor a asymille:DerivedQuantity ;
-    rdfs:label "q_factor" ;
-    asymille:belongsTo asymille:Function_damped_sine ;
-    asymille:hasMeaning "quality factor π f τ" .
+    asymille:writtenAs "f1:damped_sine(y0~0, A~1, tau~1, f~1, phi~0)" ;
+    asymille:askedAs "An oscillation that dies out: ringing after an impulse, a damped oscillator, a free induction decay." ;
+    asymille:hasParameter "y0: offset: the value far away. Default 0. Written y_0 in the equation." ;
+    asymille:hasParameter "A: amplitude at x = 0. Default 1. Written A in the equation." ;
+    asymille:hasParameter "tau: time constant. Default 1, at least 0. Written \\tau in the equation." ;
+    asymille:hasParameter "f: frequency. Default 1. Written f in the equation." ;
+    asymille:hasParameter "phi: phase, in radians. Default 0. Written \\varphi in the equation." ;
+    asymille:alsoGives "period: period" ;
+    asymille:alsoGives "q_factor: quality factor π f τ" .
 
 asymille:Function_arrhenius a asymille:FitFunction ;
     rdfs:label "arrhenius" ;
     rdfs:comment "Arrhenius" ;
+    asymille:hasDescription "Arrhenius. x is the temperature in kelvin; k_B = 8.617333262·10⁻⁵ eV/K. A thermally activated rate, conductivity or diffusion against temperature." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = A exp(−E_a / k_B T)" ;
     asymille:writtenAs "f1:arrhenius(A~1, Ea~0.1)" ;
-    asymille:hasNote "x is the temperature in kelvin; k_B = 8.617333262·10⁻⁵ eV/K." .
-
-asymille:Parameter_arrhenius_A a asymille:Parameter ;
-    rdfs:label "A" ;
-    asymille:belongsTo asymille:Function_arrhenius ;
-    asymille:hasMeaning "prefactor" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_arrhenius_Ea a asymille:Parameter ;
-    rdfs:label "Ea" ;
-    asymille:belongsTo asymille:Function_arrhenius ;
-    asymille:hasMeaning "activation energy, in eV" ;
-    asymille:hasSymbol "E_a" ;
-    asymille:hasDefault 0.1e0 .
-
-asymille:Derived_arrhenius_Ea_kJ_mol a asymille:DerivedQuantity ;
-    rdfs:label "Ea_kJ_mol" ;
-    asymille:belongsTo asymille:Function_arrhenius ;
-    asymille:hasMeaning "activation energy, in kJ/mol" .
+    asymille:hasNote "x is the temperature in kelvin; k_B = 8.617333262·10⁻⁵ eV/K." ;
+    asymille:askedAs "A thermally activated rate, conductivity or diffusion against temperature." ;
+    asymille:hasParameter "A: prefactor. Default 1. Written A in the equation." ;
+    asymille:hasParameter "Ea: activation energy, in eV. Default 0.1e0. Written E_a in the equation." ;
+    asymille:alsoGives "Ea_kJ_mol: activation energy, in kJ/mol" .
 
 asymille:Function_langmuir a asymille:FitFunction ;
     rdfs:label "langmuir" ;
     rdfs:comment "Langmuir isotherm" ;
+    asymille:hasDescription "Langmuir isotherm. Adsorption: the coverage of a surface against pressure or concentration, saturating at a monolayer." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = q_{max} · (K x)/(1 + K x)" ;
-    asymille:writtenAs "f1:langmuir(qmax~1, K~1)" .
-
-asymille:Parameter_langmuir_qmax a asymille:Parameter ;
-    rdfs:label "qmax" ;
-    asymille:belongsTo asymille:Function_langmuir ;
-    asymille:hasMeaning "coverage at saturation" ;
-    asymille:hasSymbol "q_{max}" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_langmuir_K a asymille:Parameter ;
-    rdfs:label "K" ;
-    asymille:belongsTo asymille:Function_langmuir ;
-    asymille:hasMeaning "affinity" ;
-    asymille:hasSymbol "K" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
+    asymille:writtenAs "f1:langmuir(qmax~1, K~1)" ;
+    asymille:askedAs "Adsorption: the coverage of a surface against pressure or concentration, saturating at a monolayer." ;
+    asymille:hasParameter "qmax: coverage at saturation. Default 1. Written q_{max} in the equation." ;
+    asymille:hasParameter "K: affinity. Default 1, at least 0. Written K in the equation." .
 
 asymille:Function_michaelis_menten a asymille:FitFunction ;
     rdfs:label "michaelis_menten" ;
     rdfs:comment "Michaelis–Menten" ;
+    asymille:hasDescription "Michaelis–Menten. Enzyme kinetics: the rate of a reaction against the concentration of substrate." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = (V_{max} x)/(K_m + x)" ;
-    asymille:writtenAs "f1:michaelis_menten(vmax~1, km~1)" .
-
-asymille:Parameter_michaelis_menten_vmax a asymille:Parameter ;
-    rdfs:label "vmax" ;
-    asymille:belongsTo asymille:Function_michaelis_menten ;
-    asymille:hasMeaning "rate at saturation" ;
-    asymille:hasSymbol "V_{max}" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_michaelis_menten_km a asymille:Parameter ;
-    rdfs:label "km" ;
-    asymille:belongsTo asymille:Function_michaelis_menten ;
-    asymille:hasMeaning "concentration at half the maximum rate" ;
-    asymille:hasSymbol "K_m" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
+    asymille:writtenAs "f1:michaelis_menten(vmax~1, km~1)" ;
+    asymille:askedAs "Enzyme kinetics: the rate of a reaction against the concentration of substrate." ;
+    asymille:hasParameter "vmax: rate at saturation. Default 1. Written V_{max} in the equation." ;
+    asymille:hasParameter "km: concentration at half the maximum rate. Default 1, at least 0. Written K_m in the equation." .
 
 asymille:Function_fermi_dirac a asymille:FitFunction ;
     rdfs:label "fermi_dirac" ;
     rdfs:comment "Fermi–Dirac edge" ;
+    asymille:hasDescription "Fermi–Dirac edge. A step widened by temperature: the occupation of electronic states around the Fermi level." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = A/(exp((x − \\mu)/k_B T) + 1)" ;
-    asymille:writtenAs "f1:fermi_dirac(amplitude~1, center~0, kt~0.025)" .
-
-asymille:Parameter_fermi_dirac_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_fermi_dirac ;
-    asymille:hasMeaning "level below the edge" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_fermi_dirac_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_fermi_dirac ;
-    asymille:hasMeaning "position of the edge" ;
-    asymille:hasSymbol "\\mu" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_fermi_dirac_kt a asymille:Parameter ;
-    rdfs:label "kt" ;
-    asymille:belongsTo asymille:Function_fermi_dirac ;
-    asymille:hasMeaning "thermal width, in the unit of x" ;
-    asymille:hasSymbol "k_B T" ;
-    asymille:hasDefault 0.025e0 ;
-    asymille:hasLowerBound 0 .
+    asymille:writtenAs "f1:fermi_dirac(amplitude~1, center~0, kt~0.025)" ;
+    asymille:askedAs "A step widened by temperature: the occupation of electronic states around the Fermi level." ;
+    asymille:hasParameter "amplitude: level below the edge. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: position of the edge. Default 0. Written \\mu in the equation." ;
+    asymille:hasParameter "kt: thermal width, in the unit of x. Default 0.025e0, at least 0. Written k_B T in the equation." .
 
 asymille:Function_fermi_gaussian a asymille:FitFunction ;
     rdfs:label "fermi_gaussian" ;
     rdfs:comment "Fermi–Dirac edge seen through a Gaussian resolution" ;
+    asymille:hasDescription "Fermi–Dirac edge seen through a Gaussian resolution. The Fermi edge of a metal in photoemission. The temperature and the resolution widen the edge in nearly the same way: hold the one that is known." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = A/(exp((x − \\mu)/k_B T) + 1), seen through a Gaussian of width \\sigma" ;
     asymille:writtenAs "f1:fermi_gaussian(amplitude~1, center~0, kt~0.025, sigma~0.05)" ;
-    asymille:hasNote "The Fermi edge of a metal in photoemission. The temperature and the resolution widen the edge in nearly the same way: hold the one that is known." .
-
-asymille:Parameter_fermi_gaussian_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_fermi_gaussian ;
-    asymille:hasMeaning "level below the edge" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_fermi_gaussian_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_fermi_gaussian ;
-    asymille:hasMeaning "position of the edge" ;
-    asymille:hasSymbol "\\mu" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_fermi_gaussian_kt a asymille:Parameter ;
-    rdfs:label "kt" ;
-    asymille:belongsTo asymille:Function_fermi_gaussian ;
-    asymille:hasMeaning "thermal width, in the unit of x" ;
-    asymille:hasSymbol "k_B T" ;
-    asymille:hasDefault 0.025e0 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_fermi_gaussian_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_fermi_gaussian ;
-    asymille:hasMeaning "resolution (standard deviation)" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 0.05e0 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_fermi_gaussian_resolution_fwhm a asymille:DerivedQuantity ;
-    rdfs:label "resolution_fwhm" ;
-    asymille:belongsTo asymille:Function_fermi_gaussian ;
-    asymille:hasMeaning "resolution, full width at half maximum" .
+    asymille:hasNote "The Fermi edge of a metal in photoemission. The temperature and the resolution widen the edge in nearly the same way: hold the one that is known." ;
+    asymille:hasParameter "amplitude: level below the edge. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: position of the edge. Default 0. Written \\mu in the equation." ;
+    asymille:hasParameter "kt: thermal width, in the unit of x. Default 0.025e0, at least 0. Written k_B T in the equation." ;
+    asymille:hasParameter "sigma: resolution (standard deviation). Default 0.05e0, at least 0. Written \\sigma in the equation." ;
+    asymille:alsoGives "resolution_fwhm: resolution, full width at half maximum" .
 
 asymille:Function_planck a asymille:FitFunction ;
     rdfs:label "planck" ;
     rdfs:comment "Planck's law (black body)" ;
+    asymille:hasDescription "Planck's law (black body). x is the wavelength in micrometres; c₂ = hc/k_B = 14387.77 µm·K." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = A/(x^{5} (exp(c_2 / xT) − 1))" ;
     asymille:writtenAs "f1:planck(A~1, T~3000)" ;
-    asymille:hasNote "x is the wavelength in micrometres; c₂ = hc/k_B = 14387.77 µm·K." .
-
-asymille:Parameter_planck_A a asymille:Parameter ;
-    rdfs:label "A" ;
-    asymille:belongsTo asymille:Function_planck ;
-    asymille:hasMeaning "scale" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_planck_T a asymille:Parameter ;
-    rdfs:label "T" ;
-    asymille:belongsTo asymille:Function_planck ;
-    asymille:hasMeaning "temperature, in kelvin" ;
-    asymille:hasSymbol "T" ;
-    asymille:hasDefault 3000 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_planck_peak a asymille:DerivedQuantity ;
-    rdfs:label "peak" ;
-    asymille:belongsTo asymille:Function_planck ;
-    asymille:hasMeaning "wavelength of the maximum, in µm (Wien)" .
+    asymille:hasNote "x is the wavelength in micrometres; c₂ = hc/k_B = 14387.77 µm·K." ;
+    asymille:hasParameter "A: scale. Default 1. Written A in the equation." ;
+    asymille:hasParameter "T: temperature, in kelvin. Default 3000, at least 0. Written T in the equation." ;
+    asymille:alsoGives "peak: wavelength of the maximum, in µm (Wien)" .
 
 asymille:Function_varshni a asymille:FitFunction ;
     rdfs:label "varshni" ;
     rdfs:comment "Band gap with temperature (Varshni)" ;
+    asymille:hasDescription "Band gap with temperature (Varshni). x is the temperature in kelvin." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = E_0 − (\\alpha x^2)/(x + \\beta)" ;
     asymille:writtenAs "f1:varshni(e0~1, alpha~0.0005, beta~200)" ;
-    asymille:hasNote "x is the temperature in kelvin." .
-
-asymille:Parameter_varshni_e0 a asymille:Parameter ;
-    rdfs:label "e0" ;
-    asymille:belongsTo asymille:Function_varshni ;
-    asymille:hasMeaning "value at 0 K" ;
-    asymille:hasSymbol "E_0" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_varshni_alpha a asymille:Parameter ;
-    rdfs:label "alpha" ;
-    asymille:belongsTo asymille:Function_varshni ;
-    asymille:hasMeaning "strength" ;
-    asymille:hasSymbol "\\alpha" ;
-    asymille:hasDefault 0.0005e0 .
-
-asymille:Parameter_varshni_beta a asymille:Parameter ;
-    rdfs:label "beta" ;
-    asymille:belongsTo asymille:Function_varshni ;
-    asymille:hasMeaning "a temperature, close to the Debye temperature" ;
-    asymille:hasSymbol "\\beta" ;
-    asymille:hasDefault 200 ;
-    asymille:hasLowerBound 0 .
+    asymille:hasNote "x is the temperature in kelvin." ;
+    asymille:hasParameter "e0: value at 0 K. Default 1. Written E_0 in the equation." ;
+    asymille:hasParameter "alpha: strength. Default 0.0005e0. Written \\alpha in the equation." ;
+    asymille:hasParameter "beta: a temperature, close to the Debye temperature. Default 200, at least 0. Written \\beta in the equation." .
 
 asymille:Function_bose_einstein a asymille:FitFunction ;
     rdfs:label "bose_einstein" ;
     rdfs:comment "Band gap with temperature (Bose–Einstein)" ;
+    asymille:hasDescription "Band gap with temperature (Bose–Einstein). x is the temperature in kelvin, above 0. The form of Viña, of O'Donnell and Chen." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = E_0 − 2a/(exp(\\Theta/x) − 1)" ;
     asymille:writtenAs "f1:bose_einstein(e0~1, a~0.05, theta~300)" ;
-    asymille:hasNote "x is the temperature in kelvin, above 0. The form of Viña, of O'Donnell and Chen." .
-
-asymille:Parameter_bose_einstein_e0 a asymille:Parameter ;
-    rdfs:label "e0" ;
-    asymille:belongsTo asymille:Function_bose_einstein ;
-    asymille:hasMeaning "value at 0 K" ;
-    asymille:hasSymbol "E_0" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_bose_einstein_a a asymille:Parameter ;
-    rdfs:label "a" ;
-    asymille:belongsTo asymille:Function_bose_einstein ;
-    asymille:hasMeaning "strength of the coupling to phonons" ;
-    asymille:hasSymbol "a" ;
-    asymille:hasDefault 0.05e0 .
-
-asymille:Parameter_bose_einstein_theta a asymille:Parameter ;
-    rdfs:label "theta" ;
-    asymille:belongsTo asymille:Function_bose_einstein ;
-    asymille:hasMeaning "mean temperature of the phonons" ;
-    asymille:hasSymbol "\\Theta" ;
-    asymille:hasDefault 300 ;
-    asymille:hasLowerBound 0 .
+    asymille:hasNote "x is the temperature in kelvin, above 0. The form of Viña, of O'Donnell and Chen." ;
+    asymille:hasParameter "e0: value at 0 K. Default 1. Written E_0 in the equation." ;
+    asymille:hasParameter "a: strength of the coupling to phonons. Default 0.05e0. Written a in the equation." ;
+    asymille:hasParameter "theta: mean temperature of the phonons. Default 300, at least 0. Written \\Theta in the equation." .
 
 asymille:Function_thermal_quenching a asymille:FitFunction ;
     rdfs:label "thermal_quenching" ;
     rdfs:comment "Thermal quenching (one channel)" ;
+    asymille:hasDescription "Thermal quenching (one channel). x is the temperature in kelvin; k_B = 8.617333262·10⁻⁵ eV/K. The intensity of luminescence against temperature." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = I_0/(1 + C exp(−E_a / k_B T))" ;
     asymille:writtenAs "f1:thermal_quenching(i0~1, c~100, ea~0.02)" ;
-    asymille:hasNote "x is the temperature in kelvin; k_B = 8.617333262·10⁻⁵ eV/K. The intensity of luminescence against temperature." .
-
-asymille:Parameter_thermal_quenching_i0 a asymille:Parameter ;
-    rdfs:label "i0" ;
-    asymille:belongsTo asymille:Function_thermal_quenching ;
-    asymille:hasMeaning "intensity at low temperature" ;
-    asymille:hasSymbol "I_0" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_thermal_quenching_c a asymille:Parameter ;
-    rdfs:label "c" ;
-    asymille:belongsTo asymille:Function_thermal_quenching ;
-    asymille:hasMeaning "weight of the non-radiative channel" ;
-    asymille:hasSymbol "C" ;
-    asymille:hasDefault 100 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_thermal_quenching_ea a asymille:Parameter ;
-    rdfs:label "ea" ;
-    asymille:belongsTo asymille:Function_thermal_quenching ;
-    asymille:hasMeaning "activation energy, in eV" ;
-    asymille:hasSymbol "E_a" ;
-    asymille:hasDefault 0.02e0 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_thermal_quenching_ea_meV a asymille:DerivedQuantity ;
-    rdfs:label "ea_meV" ;
-    asymille:belongsTo asymille:Function_thermal_quenching ;
-    asymille:hasMeaning "activation energy, in meV" .
+    asymille:hasNote "x is the temperature in kelvin; k_B = 8.617333262·10⁻⁵ eV/K. The intensity of luminescence against temperature." ;
+    asymille:hasParameter "i0: intensity at low temperature. Default 1. Written I_0 in the equation." ;
+    asymille:hasParameter "c: weight of the non-radiative channel. Default 100, at least 0. Written C in the equation." ;
+    asymille:hasParameter "ea: activation energy, in eV. Default 0.02e0, at least 0. Written E_a in the equation." ;
+    asymille:alsoGives "ea_meV: activation energy, in meV" .
 
 asymille:Function_thermal_quenching2 a asymille:FitFunction ;
     rdfs:label "thermal_quenching2" ;
     rdfs:comment "Thermal quenching (two channels)" ;
+    asymille:hasDescription "Thermal quenching (two channels). x is the temperature in kelvin. The two channels are told apart only when their energies differ well: watch the correlations." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = I_0/(1 + C_1 exp(−E_1 / k_B T) + C_2 exp(−E_2 / k_B T))" ;
     asymille:writtenAs "f1:thermal_quenching2(i0~1, c~10, ea~0.005, c2~1000, ea2~0.05)" ;
-    asymille:hasNote "x is the temperature in kelvin. The two channels are told apart only when their energies differ well: watch the correlations." .
-
-asymille:Parameter_thermal_quenching2_i0 a asymille:Parameter ;
-    rdfs:label "i0" ;
-    asymille:belongsTo asymille:Function_thermal_quenching2 ;
-    asymille:hasMeaning "intensity at low temperature" ;
-    asymille:hasSymbol "I_0" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_thermal_quenching2_c a asymille:Parameter ;
-    rdfs:label "c" ;
-    asymille:belongsTo asymille:Function_thermal_quenching2 ;
-    asymille:hasMeaning "weight of the first channel" ;
-    asymille:hasSymbol "C_1" ;
-    asymille:hasDefault 10 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_thermal_quenching2_ea a asymille:Parameter ;
-    rdfs:label "ea" ;
-    asymille:belongsTo asymille:Function_thermal_quenching2 ;
-    asymille:hasMeaning "first activation energy, in eV" ;
-    asymille:hasSymbol "E_1" ;
-    asymille:hasDefault 0.005e0 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_thermal_quenching2_c2 a asymille:Parameter ;
-    rdfs:label "c2" ;
-    asymille:belongsTo asymille:Function_thermal_quenching2 ;
-    asymille:hasMeaning "weight of the second channel" ;
-    asymille:hasSymbol "C_2" ;
-    asymille:hasDefault 1000 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_thermal_quenching2_ea2 a asymille:Parameter ;
-    rdfs:label "ea2" ;
-    asymille:belongsTo asymille:Function_thermal_quenching2 ;
-    asymille:hasMeaning "second activation energy, in eV" ;
-    asymille:hasSymbol "E_2" ;
-    asymille:hasDefault 0.05e0 ;
-    asymille:hasLowerBound 0 .
+    asymille:hasNote "x is the temperature in kelvin. The two channels are told apart only when their energies differ well: watch the correlations." ;
+    asymille:hasParameter "i0: intensity at low temperature. Default 1. Written I_0 in the equation." ;
+    asymille:hasParameter "c: weight of the first channel. Default 10, at least 0. Written C_1 in the equation." ;
+    asymille:hasParameter "ea: first activation energy, in eV. Default 0.005e0, at least 0. Written E_1 in the equation." ;
+    asymille:hasParameter "c2: weight of the second channel. Default 1000, at least 0. Written C_2 in the equation." ;
+    asymille:hasParameter "ea2: second activation energy, in eV. Default 0.05e0, at least 0. Written E_2 in the equation." .
 
 asymille:Function_langevin a asymille:FitFunction ;
     rdfs:label "langevin" ;
     rdfs:comment "Langevin (classical paramagnet)" ;
+    asymille:hasDescription "Langevin (classical paramagnet). Magnetisation of superparamagnetic particles against field." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = M_s [coth(x/s) − s/x]" ;
     asymille:writtenAs "f1:langevin(ms~1, scale~1)" ;
-    asymille:hasNote "Magnetisation of superparamagnetic particles against field." .
-
-asymille:Parameter_langevin_ms a asymille:Parameter ;
-    rdfs:label "ms" ;
-    asymille:belongsTo asymille:Function_langevin ;
-    asymille:hasMeaning "saturation" ;
-    asymille:hasSymbol "M_s" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_langevin_scale a asymille:Parameter ;
-    rdfs:label "scale" ;
-    asymille:belongsTo asymille:Function_langevin ;
-    asymille:hasMeaning "field at which the argument is 1: k_B T/μ" ;
-    asymille:hasSymbol "s" ;
-    asymille:hasDefault 1 .
-
-asymille:Derived_langevin_initial_slope a asymille:DerivedQuantity ;
-    rdfs:label "initial_slope" ;
-    asymille:belongsTo asymille:Function_langevin ;
-    asymille:hasMeaning "slope at zero field, M_s/3s" .
+    asymille:hasNote "Magnetisation of superparamagnetic particles against field." ;
+    asymille:hasParameter "ms: saturation. Default 1. Written M_s in the equation." ;
+    asymille:hasParameter "scale: field at which the argument is 1: k_B T/μ. Default 1. Written s in the equation." ;
+    asymille:alsoGives "initial_slope: slope at zero field, M_s/3s" .
 
 asymille:Function_brillouin a asymille:FitFunction ;
     rdfs:label "brillouin" ;
     rdfs:comment "Brillouin (quantum paramagnet)" ;
+    asymille:hasDescription "Brillouin (quantum paramagnet). J is usually known: hold it. With J = 1/2 this is tanh(x/s). Magnetisation of a paramagnet of angular momentum J against field." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = M_s [(2J+1)/(2J) · coth((2J+1)/(2J) · x/s) − 1/(2J) · coth(1/(2J) · x/s)]" ;
     asymille:writtenAs "f1:brillouin(ms~1, j~0.5, scale~1)" ;
-    asymille:hasNote "J is usually known: hold it. With J = 1/2 this is tanh(x/s)." .
-
-asymille:Parameter_brillouin_ms a asymille:Parameter ;
-    rdfs:label "ms" ;
-    asymille:belongsTo asymille:Function_brillouin ;
-    asymille:hasMeaning "saturation" ;
-    asymille:hasSymbol "M_s" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_brillouin_j a asymille:Parameter ;
-    rdfs:label "j" ;
-    asymille:belongsTo asymille:Function_brillouin ;
-    asymille:hasMeaning "angular momentum J" ;
-    asymille:hasSymbol "J" ;
-    asymille:hasDefault 0.5e0 ;
-    asymille:hasLowerBound 0.5e0 .
-
-asymille:Parameter_brillouin_scale a asymille:Parameter ;
-    rdfs:label "scale" ;
-    asymille:belongsTo asymille:Function_brillouin ;
-    asymille:hasMeaning "field at which the argument is 1: k_B T/gμ_B J" ;
-    asymille:hasSymbol "s" ;
-    asymille:hasDefault 1 .
+    asymille:hasNote "J is usually known: hold it. With J = 1/2 this is tanh(x/s)." ;
+    asymille:askedAs "Magnetisation of a paramagnet of angular momentum J against field." ;
+    asymille:hasParameter "ms: saturation. Default 1. Written M_s in the equation." ;
+    asymille:hasParameter "j: angular momentum J. Default 0.5e0, at least 0.5e0. Written J in the equation." ;
+    asymille:hasParameter "scale: field at which the argument is 1: k_B T/gμ_B J. Default 1. Written s in the equation." .
 
 asymille:Function_curie_weiss a asymille:FitFunction ;
     rdfs:label "curie_weiss" ;
     rdfs:comment "Curie–Weiss" ;
+    asymille:hasDescription "Curie–Weiss. Susceptibility against temperature, above the ordering temperature." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = \\chi_0 + C/(x − \\theta)" ;
     asymille:writtenAs "f1:curie_weiss(c~1, theta~0, chi0~0)" ;
-    asymille:hasNote "Susceptibility against temperature, above the ordering temperature." .
-
-asymille:Parameter_curie_weiss_c a asymille:Parameter ;
-    rdfs:label "c" ;
-    asymille:belongsTo asymille:Function_curie_weiss ;
-    asymille:hasMeaning "Curie constant" ;
-    asymille:hasSymbol "C" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_curie_weiss_theta a asymille:Parameter ;
-    rdfs:label "theta" ;
-    asymille:belongsTo asymille:Function_curie_weiss ;
-    asymille:hasMeaning "Weiss temperature" ;
-    asymille:hasSymbol "\\theta" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_curie_weiss_chi0 a asymille:Parameter ;
-    rdfs:label "chi0" ;
-    asymille:belongsTo asymille:Function_curie_weiss ;
-    asymille:hasMeaning "part that does not depend on temperature" ;
-    asymille:hasSymbol "\\chi_0" ;
-    asymille:hasDefault 0 .
+    asymille:hasNote "Susceptibility against temperature, above the ordering temperature." ;
+    asymille:hasParameter "c: Curie constant. Default 1. Written C in the equation." ;
+    asymille:hasParameter "theta: Weiss temperature. Default 0. Written \\theta in the equation." ;
+    asymille:hasParameter "chi0: part that does not depend on temperature. Default 0. Written \\chi_0 in the equation." .
 
 asymille:Function_vft a asymille:FitFunction ;
     rdfs:label "vft" ;
     rdfs:comment "Vogel–Fulcher–Tammann" ;
+    asymille:hasDescription "Vogel–Fulcher–Tammann. Viscosity or relaxation time of a glass former against temperature, above T₀." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = A exp(B/(x − T_0))" ;
     asymille:writtenAs "f1:vft(A~1, B~1000, t0~100)" ;
-    asymille:hasNote "Viscosity or relaxation time of a glass former against temperature, above T₀." .
-
-asymille:Parameter_vft_A a asymille:Parameter ;
-    rdfs:label "A" ;
-    asymille:belongsTo asymille:Function_vft ;
-    asymille:hasMeaning "value at high temperature" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_vft_B a asymille:Parameter ;
-    rdfs:label "B" ;
-    asymille:belongsTo asymille:Function_vft ;
-    asymille:hasMeaning "a temperature that sets the steepness" ;
-    asymille:hasSymbol "B" ;
-    asymille:hasDefault 1000 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Parameter_vft_t0 a asymille:Parameter ;
-    rdfs:label "t0" ;
-    asymille:belongsTo asymille:Function_vft ;
-    asymille:hasMeaning "temperature at which it diverges" ;
-    asymille:hasSymbol "T_0" ;
-    asymille:hasDefault 100 .
+    asymille:hasNote "Viscosity or relaxation time of a glass former against temperature, above T₀." ;
+    asymille:hasParameter "A: value at high temperature. Default 1. Written A in the equation." ;
+    asymille:hasParameter "B: a temperature that sets the steepness. Default 1000, at least 0. Written B in the equation." ;
+    asymille:hasParameter "t0: temperature at which it diverges. Default 100. Written T_0 in the equation." .
 
 asymille:Function_diode a asymille:FitFunction ;
     rdfs:label "diode" ;
     rdfs:comment "Diode (Shockley)" ;
+    asymille:hasDescription "Diode (Shockley). x is the voltage. A series resistance is not in this form." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = I_s (exp(x / V_0) − 1)" ;
     asymille:writtenAs "f1:diode(i_s~1e-09, v0~0.05)" ;
-    asymille:hasNote "x is the voltage. A series resistance is not in this form." .
-
-asymille:Parameter_diode_i_s a asymille:Parameter ;
-    rdfs:label "i_s" ;
-    asymille:belongsTo asymille:Function_diode ;
-    asymille:hasMeaning "saturation current" ;
-    asymille:hasSymbol "I_s" ;
-    asymille:hasDefault 1e-09 .
-
-asymille:Parameter_diode_v0 a asymille:Parameter ;
-    rdfs:label "v0" ;
-    asymille:belongsTo asymille:Function_diode ;
-    asymille:hasMeaning "n·k_B T/q, in the unit of x" ;
-    asymille:hasSymbol "V_0" ;
-    asymille:hasDefault 0.05e0 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_diode_ideality_300K a asymille:DerivedQuantity ;
-    rdfs:label "ideality_300K" ;
-    asymille:belongsTo asymille:Function_diode ;
-    asymille:hasMeaning "ideality factor n if the junction is at 300 K" .
+    asymille:hasNote "x is the voltage. A series resistance is not in this form." ;
+    asymille:hasParameter "i_s: saturation current. Default 1e-09. Written I_s in the equation." ;
+    asymille:hasParameter "v0: n·k_B T/q, in the unit of x. Default 0.05e0, at least 0. Written V_0 in the equation." ;
+    asymille:alsoGives "ideality_300K: ideality factor n if the junction is at 300 K" .
 
 asymille:Function_lorentzian_derivative a asymille:FitFunction ;
     rdfs:label "lorentzian_derivative" ;
     rdfs:comment "Derivative of a Lorentzian (resonance line)" ;
+    asymille:hasDescription "Derivative of a Lorentzian (resonance line). What a lock-in records of a Lorentzian line: electron and ferromagnetic resonance." ;
     asymille:inFamily asymille:Family_Physics_and_chemistry ;
     asymille:hasKind "curve" ;
     asymille:hasEquation "y = −2A/\\pi · (\\sigma (x − x_c))/([(x − x_c)^2 + \\sigma^2]^2)" ;
     asymille:writtenAs "f1:lorentzian_derivative(amplitude~1, center~0, sigma~1)" ;
-    asymille:hasNote "What a lock-in records of a Lorentzian line: electron and ferromagnetic resonance." .
+    asymille:hasNote "What a lock-in records of a Lorentzian line: electron and ferromagnetic resonance." ;
+    asymille:hasParameter "amplitude: area of the Lorentzian it is the derivative of. Default 1. Written A in the equation." ;
+    asymille:hasParameter "center: position of the resonance. Default 0. Written x_c in the equation." ;
+    asymille:hasParameter "sigma: half width at half maximum of the Lorentzian. Default 1, at least 0. Written \\sigma in the equation." ;
+    asymille:alsoGives "pp_width: peak-to-peak width, 2σ/√3" .
 
-asymille:Parameter_lorentzian_derivative_amplitude a asymille:Parameter ;
-    rdfs:label "amplitude" ;
-    asymille:belongsTo asymille:Function_lorentzian_derivative ;
-    asymille:hasMeaning "area of the Lorentzian it is the derivative of" ;
-    asymille:hasSymbol "A" ;
-    asymille:hasDefault 1 .
-
-asymille:Parameter_lorentzian_derivative_center a asymille:Parameter ;
-    rdfs:label "center" ;
-    asymille:belongsTo asymille:Function_lorentzian_derivative ;
-    asymille:hasMeaning "position of the resonance" ;
-    asymille:hasSymbol "x_c" ;
-    asymille:hasDefault 0 .
-
-asymille:Parameter_lorentzian_derivative_sigma a asymille:Parameter ;
-    rdfs:label "sigma" ;
-    asymille:belongsTo asymille:Function_lorentzian_derivative ;
-    asymille:hasMeaning "half width at half maximum of the Lorentzian" ;
-    asymille:hasSymbol "\\sigma" ;
-    asymille:hasDefault 1 ;
-    asymille:hasLowerBound 0 .
-
-asymille:Derived_lorentzian_derivative_pp_width a asymille:DerivedQuantity ;
-    rdfs:label "pp_width" ;
-    asymille:belongsTo asymille:Function_lorentzian_derivative ;
-    asymille:hasMeaning "peak-to-peak width, 2σ/√3" .
-
-asymille:Expression_abs a asymille:ExpressionFunction ;
-    rdfs:label "abs" .
-
-asymille:Expression_acos a asymille:ExpressionFunction ;
-    rdfs:label "acos" .
-
-asymille:Expression_asin a asymille:ExpressionFunction ;
-    rdfs:label "asin" .
-
-asymille:Expression_atan a asymille:ExpressionFunction ;
-    rdfs:label "atan" .
-
-asymille:Expression_atan2 a asymille:ExpressionFunction ;
-    rdfs:label "atan2" .
-
-asymille:Expression_ceil a asymille:ExpressionFunction ;
-    rdfs:label "ceil" .
-
-asymille:Expression_cos a asymille:ExpressionFunction ;
-    rdfs:label "cos" .
-
-asymille:Expression_cosh a asymille:ExpressionFunction ;
-    rdfs:label "cosh" .
-
-asymille:Expression_erf a asymille:ExpressionFunction ;
-    rdfs:label "erf" .
-
-asymille:Expression_erfc a asymille:ExpressionFunction ;
-    rdfs:label "erfc" .
-
-asymille:Expression_exp a asymille:ExpressionFunction ;
-    rdfs:label "exp" .
-
-asymille:Expression_floor a asymille:ExpressionFunction ;
-    rdfs:label "floor" .
-
-asymille:Expression_gamma a asymille:ExpressionFunction ;
-    rdfs:label "gamma" .
-
-asymille:Expression_heaviside a asymille:ExpressionFunction ;
-    rdfs:label "heaviside" .
-
-asymille:Expression_ln a asymille:ExpressionFunction ;
-    rdfs:label "ln" .
-
-asymille:Expression_log a asymille:ExpressionFunction ;
-    rdfs:label "log" .
-
-asymille:Expression_log10 a asymille:ExpressionFunction ;
-    rdfs:label "log10" .
-
-asymille:Expression_log2 a asymille:ExpressionFunction ;
-    rdfs:label "log2" .
-
-asymille:Expression_max a asymille:ExpressionFunction ;
-    rdfs:label "max" .
-
-asymille:Expression_min a asymille:ExpressionFunction ;
-    rdfs:label "min" .
-
-asymille:Expression_pow a asymille:ExpressionFunction ;
-    rdfs:label "pow" .
-
-asymille:Expression_sign a asymille:ExpressionFunction ;
-    rdfs:label "sign" .
-
-asymille:Expression_sin a asymille:ExpressionFunction ;
-    rdfs:label "sin" .
-
-asymille:Expression_sinh a asymille:ExpressionFunction ;
-    rdfs:label "sinh" .
-
-asymille:Expression_sqrt a asymille:ExpressionFunction ;
-    rdfs:label "sqrt" .
-
-asymille:Expression_tan a asymille:ExpressionFunction ;
-    rdfs:label "tan" .
-
-asymille:Expression_tanh a asymille:ExpressionFunction ;
-    rdfs:label "tanh" .
+asymille:Formula_custom a asymille:CustomFormula ;
+    rdfs:label "custom formula" ;
+    asymille:hasDescription "A component written as a formula of x of your own, in braces, when no function of the catalogue is the law to fit: any expression, equation or model given by the user. Each name in it other than x is a parameter, to be named and started after the braces. It may use + - * / ^, numbers, and these functions: abs, acos, asin, atan, atan2, ceil, cos, cosh, erf, erfc, exp, floor, gamma, heaviside, ln, log, log10, log2, max, min, pow, sign, sin, sinh, sqrt, tan, tanh." ;
+    asymille:writtenAs "u:{a*exp(-x/tau) + c}(a~1, tau~2, c~0)" .
 
 asymille:Weighting_none a asymille:Weighting ;
     rdfs:label "none" ;
@@ -2287,6 +915,7 @@ asymille:Publisher_Report a asymille:Publisher ;
 asymille:Preset_nature_1 a asymille:JournalPreset ;
     rdfs:label "nature-1" ;
     rdfs:comment "Nature and Nature journals, single column" ;
+    asymille:hasDescription "The size and type of a figure for Nature and Nature journals, single column: 89 mm wide, Arial, 7 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_Nature_and_Nature_journals ;
     asymille:forColumn "single column" ;
     asymille:widthMm 89 ;
@@ -2303,6 +932,7 @@ asymille:Preset_nature_1 a asymille:JournalPreset ;
 asymille:Preset_nature_1h a asymille:JournalPreset ;
     rdfs:label "nature-1h" ;
     rdfs:comment "Nature and Nature journals, one and a half columns" ;
+    asymille:hasDescription "The size and type of a figure for Nature and Nature journals, one and a half columns: 120 mm wide, Arial, 7 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_Nature_and_Nature_journals ;
     asymille:forColumn "one and a half columns" ;
     asymille:widthMm 120 ;
@@ -2319,6 +949,7 @@ asymille:Preset_nature_1h a asymille:JournalPreset ;
 asymille:Preset_nature_2 a asymille:JournalPreset ;
     rdfs:label "nature-2" ;
     rdfs:comment "Nature and Nature journals, double column" ;
+    asymille:hasDescription "The size and type of a figure for Nature and Nature journals, double column: 183 mm wide, Arial, 7 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_Nature_and_Nature_journals ;
     asymille:forColumn "double column" ;
     asymille:widthMm 183 ;
@@ -2335,6 +966,7 @@ asymille:Preset_nature_2 a asymille:JournalPreset ;
 asymille:Preset_science_1 a asymille:JournalPreset ;
     rdfs:label "science-1" ;
     rdfs:comment "Science, one column" ;
+    asymille:hasDescription "The size and type of a figure for Science, one column: 55 mm wide, Arial, 7 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_Science ;
     asymille:forColumn "one column" ;
     asymille:widthMm 55 ;
@@ -2351,6 +983,7 @@ asymille:Preset_science_1 a asymille:JournalPreset ;
 asymille:Preset_science_2 a asymille:JournalPreset ;
     rdfs:label "science-2" ;
     rdfs:comment "Science, two columns" ;
+    asymille:hasDescription "The size and type of a figure for Science, two columns: 120 mm wide, Arial, 7 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_Science ;
     asymille:forColumn "two columns" ;
     asymille:widthMm 120 ;
@@ -2367,6 +1000,7 @@ asymille:Preset_science_2 a asymille:JournalPreset ;
 asymille:Preset_science_3 a asymille:JournalPreset ;
     rdfs:label "science-3" ;
     rdfs:comment "Science, three columns" ;
+    asymille:hasDescription "The size and type of a figure for Science, three columns: 183 mm wide, Arial, 7 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_Science ;
     asymille:forColumn "three columns" ;
     asymille:widthMm 183 ;
@@ -2383,6 +1017,7 @@ asymille:Preset_science_3 a asymille:JournalPreset ;
 asymille:Preset_acs_1 a asymille:JournalPreset ;
     rdfs:label "acs-1" ;
     rdfs:comment "ACS (JACS, Nano Letters, ACS Nano…), single column (3.33 in)" ;
+    asymille:hasDescription "The size and type of a figure for ACS (JACS, Nano Letters, ACS Nano…), single column (3.33 in): 84.6 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_ACS_JACS_Nano_Letters_ACS_Nano ;
     asymille:forColumn "single column (3.33 in)" ;
     asymille:widthMm 84.6e0 ;
@@ -2399,6 +1034,7 @@ asymille:Preset_acs_1 a asymille:JournalPreset ;
 asymille:Preset_acs_2 a asymille:JournalPreset ;
     rdfs:label "acs-2" ;
     rdfs:comment "ACS (JACS, Nano Letters, ACS Nano…), double column (7 in)" ;
+    asymille:hasDescription "The size and type of a figure for ACS (JACS, Nano Letters, ACS Nano…), double column (7 in): 177.8 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_ACS_JACS_Nano_Letters_ACS_Nano ;
     asymille:forColumn "double column (7 in)" ;
     asymille:widthMm 177.8e0 ;
@@ -2415,6 +1051,7 @@ asymille:Preset_acs_2 a asymille:JournalPreset ;
 asymille:Preset_aps_1 a asymille:JournalPreset ;
     rdfs:label "aps-1" ;
     rdfs:comment "APS (Physical Review, PRL), single column (3⅜ in)" ;
+    asymille:hasDescription "The size and type of a figure for APS (Physical Review, PRL), single column (3⅜ in): 86 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_APS_Physical_Review_PRL ;
     asymille:forColumn "single column (3⅜ in)" ;
     asymille:widthMm 86 ;
@@ -2431,6 +1068,7 @@ asymille:Preset_aps_1 a asymille:JournalPreset ;
 asymille:Preset_aps_1h a asymille:JournalPreset ;
     rdfs:label "aps-1h" ;
     rdfs:comment "APS (Physical Review, PRL), one and a half columns" ;
+    asymille:hasDescription "The size and type of a figure for APS (Physical Review, PRL), one and a half columns: 140 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_APS_Physical_Review_PRL ;
     asymille:forColumn "one and a half columns" ;
     asymille:widthMm 140 ;
@@ -2447,6 +1085,7 @@ asymille:Preset_aps_1h a asymille:JournalPreset ;
 asymille:Preset_aps_2 a asymille:JournalPreset ;
     rdfs:label "aps-2" ;
     rdfs:comment "APS (Physical Review, PRL), double column" ;
+    asymille:hasDescription "The size and type of a figure for APS (Physical Review, PRL), double column: 178 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_APS_Physical_Review_PRL ;
     asymille:forColumn "double column" ;
     asymille:widthMm 178 ;
@@ -2463,6 +1102,7 @@ asymille:Preset_aps_2 a asymille:JournalPreset ;
 asymille:Preset_aip_1 a asymille:JournalPreset ;
     rdfs:label "aip-1" ;
     rdfs:comment "AIP (APL, JAP, JCP), single column" ;
+    asymille:hasDescription "The size and type of a figure for AIP (APL, JAP, JCP), single column: 85 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_AIP_APL_JAP_JCP ;
     asymille:forColumn "single column" ;
     asymille:widthMm 85 ;
@@ -2478,6 +1118,7 @@ asymille:Preset_aip_1 a asymille:JournalPreset ;
 asymille:Preset_aip_2 a asymille:JournalPreset ;
     rdfs:label "aip-2" ;
     rdfs:comment "AIP (APL, JAP, JCP), double column" ;
+    asymille:hasDescription "The size and type of a figure for AIP (APL, JAP, JCP), double column: 170 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_AIP_APL_JAP_JCP ;
     asymille:forColumn "double column" ;
     asymille:widthMm 170 ;
@@ -2493,6 +1134,7 @@ asymille:Preset_aip_2 a asymille:JournalPreset ;
 asymille:Preset_elsevier_1 a asymille:JournalPreset ;
     rdfs:label "elsevier-1" ;
     rdfs:comment "Elsevier, single column" ;
+    asymille:hasDescription "The size and type of a figure for Elsevier, single column: 90 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_Elsevier ;
     asymille:forColumn "single column" ;
     asymille:widthMm 90 ;
@@ -2509,6 +1151,7 @@ asymille:Preset_elsevier_1 a asymille:JournalPreset ;
 asymille:Preset_elsevier_1h a asymille:JournalPreset ;
     rdfs:label "elsevier-1h" ;
     rdfs:comment "Elsevier, one and a half columns" ;
+    asymille:hasDescription "The size and type of a figure for Elsevier, one and a half columns: 140 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_Elsevier ;
     asymille:forColumn "one and a half columns" ;
     asymille:widthMm 140 ;
@@ -2525,6 +1168,7 @@ asymille:Preset_elsevier_1h a asymille:JournalPreset ;
 asymille:Preset_elsevier_2 a asymille:JournalPreset ;
     rdfs:label "elsevier-2" ;
     rdfs:comment "Elsevier, double column" ;
+    asymille:hasDescription "The size and type of a figure for Elsevier, double column: 190 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_Elsevier ;
     asymille:forColumn "double column" ;
     asymille:widthMm 190 ;
@@ -2541,6 +1185,7 @@ asymille:Preset_elsevier_2 a asymille:JournalPreset ;
 asymille:Preset_rsc_1 a asymille:JournalPreset ;
     rdfs:label "rsc-1" ;
     rdfs:comment "RSC, single column" ;
+    asymille:hasDescription "The size and type of a figure for RSC, single column: 83 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_RSC ;
     asymille:forColumn "single column" ;
     asymille:widthMm 83 ;
@@ -2556,6 +1201,7 @@ asymille:Preset_rsc_1 a asymille:JournalPreset ;
 asymille:Preset_rsc_2 a asymille:JournalPreset ;
     rdfs:label "rsc-2" ;
     rdfs:comment "RSC, double column" ;
+    asymille:hasDescription "The size and type of a figure for RSC, double column: 171 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_RSC ;
     asymille:forColumn "double column" ;
     asymille:widthMm 171 ;
@@ -2571,6 +1217,7 @@ asymille:Preset_rsc_2 a asymille:JournalPreset ;
 asymille:Preset_springer_1 a asymille:JournalPreset ;
     rdfs:label "springer-1" ;
     rdfs:comment "Springer, single column" ;
+    asymille:hasDescription "The size and type of a figure for Springer, single column: 84 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_Springer ;
     asymille:forColumn "single column" ;
     asymille:widthMm 84 ;
@@ -2587,6 +1234,7 @@ asymille:Preset_springer_1 a asymille:JournalPreset ;
 asymille:Preset_springer_1h a asymille:JournalPreset ;
     rdfs:label "springer-1h" ;
     rdfs:comment "Springer, one and a half columns" ;
+    asymille:hasDescription "The size and type of a figure for Springer, one and a half columns: 129 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_Springer ;
     asymille:forColumn "one and a half columns" ;
     asymille:widthMm 129 ;
@@ -2603,6 +1251,7 @@ asymille:Preset_springer_1h a asymille:JournalPreset ;
 asymille:Preset_springer_2 a asymille:JournalPreset ;
     rdfs:label "springer-2" ;
     rdfs:comment "Springer, double column" ;
+    asymille:hasDescription "The size and type of a figure for Springer, double column: 174 mm wide, Arial, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_Springer ;
     asymille:forColumn "double column" ;
     asymille:widthMm 174 ;
@@ -2619,6 +1268,7 @@ asymille:Preset_springer_2 a asymille:JournalPreset ;
 asymille:Preset_pnas_1 a asymille:JournalPreset ;
     rdfs:label "pnas-1" ;
     rdfs:comment "PNAS, one column" ;
+    asymille:hasDescription "The size and type of a figure for PNAS, one column: 87 mm wide, Arial, 7 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_PNAS ;
     asymille:forColumn "one column" ;
     asymille:widthMm 87 ;
@@ -2635,6 +1285,7 @@ asymille:Preset_pnas_1 a asymille:JournalPreset ;
 asymille:Preset_pnas_1h a asymille:JournalPreset ;
     rdfs:label "pnas-1h" ;
     rdfs:comment "PNAS, one and a half columns" ;
+    asymille:hasDescription "The size and type of a figure for PNAS, one and a half columns: 114 mm wide, Arial, 7 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_PNAS ;
     asymille:forColumn "one and a half columns" ;
     asymille:widthMm 114 ;
@@ -2651,6 +1302,7 @@ asymille:Preset_pnas_1h a asymille:JournalPreset ;
 asymille:Preset_pnas_2 a asymille:JournalPreset ;
     rdfs:label "pnas-2" ;
     rdfs:comment "PNAS, two columns" ;
+    asymille:hasDescription "The size and type of a figure for PNAS, two columns: 178 mm wide, Arial, 7 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_PNAS ;
     asymille:forColumn "two columns" ;
     asymille:widthMm 178 ;
@@ -2667,6 +1319,7 @@ asymille:Preset_pnas_2 a asymille:JournalPreset ;
 asymille:Preset_ieee_1 a asymille:JournalPreset ;
     rdfs:label "ieee-1" ;
     rdfs:comment "IEEE, one column (3.5 in)" ;
+    asymille:hasDescription "The size and type of a figure for IEEE, one column (3.5 in): 88.9 mm wide, Times New Roman, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_IEEE ;
     asymille:forColumn "one column (3.5 in)" ;
     asymille:widthMm 88.9e0 ;
@@ -2683,6 +1336,7 @@ asymille:Preset_ieee_1 a asymille:JournalPreset ;
 asymille:Preset_ieee_2 a asymille:JournalPreset ;
     rdfs:label "ieee-2" ;
     rdfs:comment "IEEE, two columns (7.16 in)" ;
+    asymille:hasDescription "The size and type of a figure for IEEE, two columns (7.16 in): 181.9 mm wide, Times New Roman, 8 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_IEEE ;
     asymille:forColumn "two columns (7.16 in)" ;
     asymille:widthMm 181.9e0 ;
@@ -2699,6 +1353,7 @@ asymille:Preset_ieee_2 a asymille:JournalPreset ;
 asymille:Preset_slide a asymille:JournalPreset ;
     rdfs:label "slide" ;
     rdfs:comment "Screen, a slide (16:9)" ;
+    asymille:hasDescription "The size and type of a figure for Screen, a slide (16:9): 254 mm wide, Arial, 16 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_Screen ;
     asymille:forColumn "a slide (16:9)" ;
     asymille:widthMm 254 ;
@@ -2715,6 +1370,7 @@ asymille:Preset_slide a asymille:JournalPreset ;
 asymille:Preset_thesis a asymille:JournalPreset ;
     rdfs:label "thesis" ;
     rdfs:comment "Report, a page of a thesis" ;
+    asymille:hasDescription "The size and type of a figure for Report, a page of a thesis: 150 mm wide, Arial, 10 pt axis titles." ;
     asymille:publishedBy asymille:Publisher_Report ;
     asymille:forColumn "a page of a thesis" ;
     asymille:widthMm 150 ;

@@ -1,0 +1,106 @@
+# What a function is ASKED AS, where Asymille's registry does not say it.
+#
+# WRITTEN BY HAND, with the pack — the only part of the catalogue that is. A
+# question reaches the memory as "a bell curve" or "the charging of a
+# capacitor", and the registry describes `gaussian` and `exp_rise` by their
+# equation and their parameters: exact, and not what anyone asks. One line per
+# function gives the words. fetchers/build_catalogue.py puts each line in the
+# function's description, and states it apart as `askedAs`, so that what Asymille
+# says and what this file adds can be told apart in the memory.
+#
+# The rules of a line:
+#   - what the curve is called, and one or two measurements it is fitted to;
+#   - nothing that the registry's own note already says (those functions are
+#     absent from this file, on purpose);
+#   - nothing about WHEN to prefer it to another function: that is a judgement,
+#     and it lives in skills/choosing-a-model.
+#
+# The right home of these lines is the `note` of each function in Asymille
+# (asymille/functions.py), where the page would show them too. This file is
+# what stands in until they are there: a line moved to the registry is a line
+# to delete here. A name that is not a function of the registry stops the
+# generator.
+
+gaussian: >-
+  A bell curve, a normal distribution. A line broadened by the instrument or
+  by the Doppler effect; the profile of a laser beam.
+lorentzian: >-
+  A resonance; a spectral line broadened by a finite lifetime (natural,
+  homogeneous broadening). Also called a Cauchy or Breit–Wigner profile.
+pearson7: >-
+  A peak with adjustable tails, between a Lorentzian and a Gaussian: X-ray and
+  neutron diffraction peaks.
+moffat: >-
+  A peak with adjustable wings, known from astronomy: the image of a star, a
+  point spread function.
+skewed_gaussian: >-
+  An asymmetric peak: a Gaussian that leans to one side, a skewed distribution.
+lognormal: >-
+  An asymmetric distribution of a positive quantity, with a long tail towards
+  large values: sizes of particles, grains or droplets.
+fano: >-
+  An asymmetric resonance: a discrete state that interferes with a continuum
+  or a background, with a dip beside the maximum.
+sinc2: >-
+  The intensity diffracted by a single slit; the power spectrum of a
+  rectangular pulse.
+constant: >-
+  A flat background, an offset under the signal.
+linear: >-
+  A straight line: a linear regression, or a sloping background under peaks.
+quadratic: >-
+  A parabola: a curved background, or a quadratic dependence.
+cubic: >-
+  A curved background of third order, when a parabola is not enough.
+poly4: >-
+  A curved background of fourth order.
+poly5: >-
+  A curved background of fifth order.
+exp_decay: >-
+  One lifetime: radioactive decay, a luminescence or fluorescence lifetime, a
+  relaxation, the discharge of a capacitor.
+exp_decay2: >-
+  A bi-exponential decay: two lifetimes, a fast and a slow component.
+exp_decay3: >-
+  A tri-exponential decay: three lifetimes.
+exp_rise: >-
+  A saturating rise: the charging of a capacitor, an approach to equilibrium,
+  a signal that builds up and levels off.
+exp_growth: >-
+  Growth without limit at a constant rate: a population or a signal that
+  doubles at regular intervals.
+power_law: >-
+  A scaling law; a straight line on a log–log plot.
+power_offset: >-
+  A scaling law above a constant level.
+logarithm: >-
+  A straight line on a plot whose x axis is logarithmic.
+decay2_gauss: >-
+  Two lifetimes seen with a Gaussian response: time-resolved luminescence,
+  pump–probe with a fast and a slow component.
+logistic: >-
+  A smooth transition between two levels, symmetric about its midpoint: a
+  switching or melting curve, a titration, growth that saturates.
+hill: >-
+  Binding or response that saturates, with cooperativity: the binding of a
+  ligand, a sigmoid on a linear axis that starts from zero.
+dose_response: >-
+  A sigmoid in the logarithm of a dose or of a concentration: EC50, IC50.
+sine: >-
+  A periodic signal of constant amplitude.
+damped_sine: >-
+  An oscillation that dies out: ringing after an impulse, a damped oscillator,
+  a free induction decay.
+arrhenius: >-
+  A thermally activated rate, conductivity or diffusion against temperature.
+langmuir: >-
+  Adsorption: the coverage of a surface against pressure or concentration,
+  saturating at a monolayer.
+michaelis_menten: >-
+  Enzyme kinetics: the rate of a reaction against the concentration of
+  substrate.
+fermi_dirac: >-
+  A step widened by temperature: the occupation of electronic states around
+  the Fermi level.
+brillouin: >-
+  Magnetisation of a paramagnet of angular momentum J against field.

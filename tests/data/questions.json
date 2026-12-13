@@ -1,0 +1,356 @@
+{
+ "about": "Questions by what a thing IS, never by its name, and the names that answer each. `questions` were written before the descriptions were enriched, to measure them; the last two rest on words Asymille's registry does not have (a Moffat profile is a star's image, a log-normal is a distribution of sizes). `questions_after` were written with data/function-uses.yaml, in other words than its lines: they say whether those lines are found by more than their own wording. tests/test_memory.py asks every one of the pack's memory.",
+ "questions": [
+  [
+   "an asymmetric peak",
+   [
+    "split_lorentzian",
+    "split_gaussian",
+    "skewed_gaussian",
+    "exp_gaussian",
+    "doniach",
+    "fano"
+   ]
+  ],
+  [
+   "an exponential decay with two time constants",
+   [
+    "exp_decay2"
+   ]
+  ],
+  [
+   "a peak whose shape is between a Gaussian and a Lorentzian",
+   [
+    "voigt",
+    "pseudo_voigt",
+    "pearson7"
+   ]
+  ],
+  [
+   "a chromatography peak with a tail",
+   [
+    "exp_gaussian"
+   ]
+  ],
+  [
+   "luminescence intensity decreasing with temperature",
+   [
+    "thermal_quenching",
+    "thermal_quenching2"
+   ]
+  ],
+  [
+   "band gap as a function of temperature",
+   [
+    "varshni",
+    "bose_einstein"
+   ]
+  ],
+  [
+   "magnetisation of a paramagnet against field",
+   [
+    "langevin",
+    "brillouin"
+   ]
+  ],
+  [
+   "magnetic susceptibility against temperature",
+   [
+    "curie_weiss"
+   ]
+  ],
+  [
+   "current against voltage of a diode",
+   [
+    "diode"
+   ]
+  ],
+  [
+   "enzyme kinetics, rate against concentration",
+   [
+    "michaelis_menten",
+    "hill"
+   ]
+  ],
+  [
+   "an adsorption isotherm",
+   [
+    "langmuir"
+   ]
+  ],
+  [
+   "the Fermi edge in photoemission",
+   [
+    "fermi_gaussian",
+    "fermi_dirac"
+   ]
+  ],
+  [
+   "a black body spectrum",
+   [
+    "planck"
+   ]
+  ],
+  [
+   "viscosity of a glass former with temperature",
+   [
+    "vft"
+   ]
+  ],
+  [
+   "activation energy from rates at several temperatures",
+   [
+    "arrhenius"
+   ]
+  ],
+  [
+   "an oscillation that dies out",
+   [
+    "damped_sine"
+   ]
+  ],
+  [
+   "a sigmoid between two plateaus",
+   [
+    "logistic",
+    "erf_step",
+    "dose_response"
+   ]
+  ],
+  [
+   "a dose response curve, to get the EC50",
+   [
+    "dose_response"
+   ]
+  ],
+  [
+   "a knife-edge beam profile",
+   [
+    "erf_step"
+   ]
+  ],
+  [
+   "the diffraction pattern of a single slit",
+   [
+    "sinc2"
+   ]
+  ],
+  [
+   "an electron spin resonance line recorded with a lock-in",
+   [
+    "lorentzian_derivative"
+   ]
+  ],
+  [
+   "growth of a population that saturates",
+   [
+    "gompertz",
+    "logistic"
+   ]
+  ],
+  [
+   "a stretched exponential relaxation",
+   [
+    "stretched_exp"
+   ]
+  ],
+  [
+   "a fluorescence decay seen through the width of the laser pulse",
+   [
+    "decay_gauss",
+    "decay2_gauss"
+   ]
+  ],
+  [
+   "a sloping background under the peaks",
+   [
+    "linear"
+   ]
+  ],
+  [
+   "a resonance with an asymmetric line that interferes with a continuum",
+   [
+    "fano"
+   ]
+  ],
+  [
+   "the core level line of a metal in photoemission",
+   [
+    "doniach"
+   ]
+  ],
+  [
+   "a signal rising to a plateau with a time constant",
+   [
+    "exp_rise"
+   ]
+  ],
+  [
+   "a straight line on a log-log plot",
+   [
+    "power_law",
+    "power_offset"
+   ]
+  ],
+  [
+   "the half-life of a decay",
+   [
+    "exp_decay"
+   ]
+  ],
+  [
+   "failure probability against time",
+   [
+    "weibull"
+   ]
+  ],
+  [
+   "the image of a star on a detector",
+   [
+    "moffat"
+   ]
+  ],
+  [
+   "a distribution of particle sizes skewed towards large sizes",
+   [
+    "lognormal"
+   ]
+  ]
+ ],
+ "questions_after": [
+  [
+   "a bell-shaped distribution of values",
+   [
+    "gaussian"
+   ]
+  ],
+  [
+   "a line broadened by the lifetime of the excited state",
+   [
+    "lorentzian"
+   ]
+  ],
+  [
+   "a constant level under the signal",
+   [
+    "constant"
+   ]
+  ],
+  [
+   "a parabolic dependence",
+   [
+    "quadratic"
+   ]
+  ],
+  [
+   "voltage across a capacitor while it charges",
+   [
+    "exp_rise"
+   ]
+  ],
+  [
+   "a signal that rings after a kick",
+   [
+    "damped_sine"
+   ]
+  ],
+  [
+   "how one quantity scales with another",
+   [
+    "power_law",
+    "power_offset"
+   ]
+  ],
+  [
+   "cooperative binding of oxygen to haemoglobin",
+   [
+    "hill"
+   ]
+  ],
+  [
+   "a pure tone, a single frequency",
+   [
+    "sine"
+   ]
+  ],
+  [
+   "a luminescence decay with a fast and a slow lifetime",
+   [
+    "exp_decay2",
+    "decay2_gauss"
+   ]
+  ],
+  [
+   "the point spread function of a telescope",
+   [
+    "moffat"
+   ]
+  ],
+  [
+   "a powder diffraction peak",
+   [
+    "pearson7",
+    "pseudo_voigt",
+    "voigt"
+   ]
+  ]
+ ],
+ "presets": [
+  [
+   "a single column figure for Physical Review",
+   [
+    "aps-1"
+   ]
+  ],
+  [
+   "a double column figure for Nature",
+   [
+    "nature-2"
+   ]
+  ],
+  [
+   "a slide for a talk",
+   [
+    "slide"
+   ]
+  ],
+  [
+   "a figure for a thesis",
+   [
+    "thesis"
+   ]
+  ],
+  [
+   "one column of an ACS journal",
+   [
+    "acs-1"
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "a formula of my own that is not in the catalogue",
+   [
+    "custom formula"
+   ]
+  ],
+  [
+   "counting noise, Poisson statistics",
+   [
+    "statistical"
+   ]
+  ],
+  [
+   "error bars read from a column",
+   [
+    "instrumental"
+   ]
+  ],
+  [
+   "a vector figure with the fonts embedded",
+   [
+    "pdf"
+   ]
+  ]
+ ]
+}
