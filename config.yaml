@@ -1,0 +1,137 @@
+# asymille pack — the USER-facing agent, for a SciBlocks platform.
+#
+# The `pack:` block is ignored by agent-slapsci (which reads only the agents and
+# pool keys) and read by pack-kit and by the platform. Everything else — which
+# ontology, which memory database, what this agent is for — is already
+# expressed where it is used, and is not repeated here:
+#
+#   ontology     -> MEMORY_ONTOLOGY, in the memory tool's env
+#   memory db    -> MEMORY_DB, same place
+#   description  -> the first paragraph of prompts/lead.md, which agent-slapsci
+#                   already turns into the delegate_to_* docstring
+#
+# READ-ONLY BY CONSTRUCTION. No web group, no ingestion tool, nothing that can
+# write to the memory, NO SHELL and NO NETWORK: this agent computes nothing. It
+# writes a job (a small JSON beside a file of numbers), and Asymille runs it as
+# a published HAPS application, on the target the USER chose — never one the
+# agent chose. See DESIGN.md for why it is made this way.
+#
+# A pack ships MACHINERY, never a model. The provider/model below are defaults
+# meant to be overridden: the host decides which LLM serves this pack, the user's
+# own choice first (see pack_kit.llm_policy).
+
+pack:
+  version: "0.1.0"
+  aliases: [fit, curve-fitting, fitting, asymille]
+  admin_config: config_admin.yaml
+
+  # WHAT this pack runs, never WHERE. The entry names an application published
+  # on a HAPS: its command is fixed, and no code travels. The platform finds it
+  # on the user's execution target; the agent uses it through execution-kit's
+  # run_* tools (below). Nothing in this file names a server, an account or a
+  # key.
+  #
+  #   asymille   `python asymille_job.py RUNDIR JOB` on JOB.json and the file of
+  #              numbers it names: a fit, a figure, or both (application/)
+  #
+  # ONE application, where pybigdft has two. A fit takes milliseconds and its
+  # refusals are written for a person, so the fit is its own check: there is no
+  # `role: check` to declare.
+  #
+  # On a shared server the publisher sets an instance and the mime type
+  # becomes application/x-asymille-<instance>; the platform resolves that, not
+  # this file.
+  applications:
+    - name: asymille
+      mime_type: application/x-asymille
+      role: compute
+
+  # No `container:` — nothing here is run by the maintainer's agent either. For
+  # computation, the image is part of the published application
+  # (application/Dockerfile).
+
+
+agents:
+
+  asymille_lead:
+    provider: anthropic
+    model: claude-sonnet-5-5
+    prompt_file: "{here}/prompts/lead.md"
+    max_history_messages: 60
+    model_params:
+      temperature: 0.2
+    tools:
+      # `files` and `search`: the agent looks at the first lines of a file of
+      # numbers to name its columns, and reads what a job wrote back. No `plan`:
+      # a job is three calls in a fixed order, and agent-slapsci keeps one plan
+      # per process, which a head agent in the same process may want for itself.
+      builtin: [files, search]
+      # The pack's METHOD, as the maintainer described it to the curator: one
+      # skills/<name>/SKILL.md per procedure. Only `name: description` sits in
+      # the prompt; the body is loaded by read_skill when a task matches. An
+      # empty directory costs nothing. Read at startup: a skill written today
+      # reaches users at their next session.
+      skills:
+        dir: "{here}/skills"
+      native:
+        # aom_ingest's memory_tools (formerly always-on-memory's), not the copy in tools_for_agent: that
+        # one is an older fork which never passed triplet_mode, so every ingest
+        # silently fell back to flat binary extraction.
+        # `file:` and not `module:`, even when the value below names a module.
+        # The two branches differ: `file:` builds a FRESH module object per
+        # entry, so this wrapper's capture-at-import of MEMORY_DB / MEMORY_ONTOLOGY
+        # / MEMORY_TRIPLET_MODE is per pack. `module:` returns the process-wide
+        # singleton, and two packs would share whichever configuration was
+        # imported last — a pack answering from another pack's graph.
+        #
+        # `{module:memory_tools}` asks agent-slapsci to locate an INSTALLED
+        # module and then load it by path: no bet on where the code sits on
+        # disk. The constructor writes a relative path here instead when
+        # aom-ingest is not installed but a checkout sits above this pack.
+        - file: "{module:memory_tools}"
+          functions: [query_memory]      # read only — see the header
+          env:
+            MEMORY_DB: "{here}/memory/asymille.db"
+            MEMORY_ONTOLOGY: "{here}/ontology/schema.ttl"
+            # Pairwise facts, loaded from data/asymille-catalogue.ttl without
+            # an LLM (fetchers/ttl_instances.py). Must match config_admin.yaml.
+            MEMORY_TRIPLET_MODE: binary
+            MEMORY_AUTO_CONSOLIDATE: "false"
+            MEMORY_COREFERENCE: "false"
+        # Every file produced for the caller is DECLARED: path, role, where it
+        # came from. Kept AFTER the memory entry: pack-kit reads the memory as
+        # native[0].
+        - module: pack_kit.outputs
+          functions: [declare_file]
+        # A job, written before a run and read after it. Standard library only:
+        # these two write and read JSON, and know nothing of Asymille. What a
+        # model, a column or a preset is, the application decides.
+        - file: "{here}/tools/jobs.py"
+          functions: [prepare_job, read_result]
+        # The application above, run on the USER's target: execution-kit's
+        # tools, a library like the memory's. There is no target argument and
+        # no key in any call: the host's resolver reads them from the agent's
+        # working directory — a platform's stores, or the local files of
+        # whoever runs the agent (~/.config/execution-kit). `module:`, not
+        # `file:`: one module object per process.
+        - module: execution_kit.tools
+          functions: [run_applications, run_submit, run_result, run_cancel]
+        # A user surface takes native tools from pack-kit, the memory,
+        # execution-kit's tools, or a FILE OF THE PACK — anything else makes
+        # use_pack refuse the pack (registry.ALLOWED_NATIVE_MODULES).
+      options:
+        show_tool_calls: true
+        max_tool_iterations: 30
+        workdir: "{here}/sandbox"
+        # The caller approves DELIVERIES, not drafts: the agent prepares and
+        # runs jobs freely in its own compartment, and asks before DECLARING a
+        # figure or a table of results as a deliverable.
+        policy:
+          default: allow
+          ask: [declare_file]
+          deny: [delete_file]
+
+
+pool:
+  entry_agent: asymille_lead
+  max_depth: 1

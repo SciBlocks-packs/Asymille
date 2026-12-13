@@ -1,0 +1,19 @@
+# Runtime state: regenerated, never versioned.
+memory/
+knowledge/
+sandbox/
+# experience/ — the builder's experience memory — is NOT here: it is lived once,
+# not rebuilt, and is versioned with the pack. Only SQLite's transient files are.
+experience/**/*.db-wal
+experience/**/*.db-shm
+experience/**/*.db-journal
+# The software image, fetched by `python -m pack_kit.pull` (hundreds of MB).
+.images/
+
+# Its environment, rebuilt by `uv sync` from pyproject.toml (uv.lock is kept:
+# it is what makes that rebuild the same one).
+.venv/
+
+# Python and test leftovers.
+__pycache__/
+.pytest_cache/

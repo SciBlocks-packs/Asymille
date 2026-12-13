@@ -1,0 +1,68 @@
+# Documentation this pack learns from.
+#
+# Declared here rather than buried in a command, so that a maintainer can see at
+# a glance what the memory was built from, add a source, or retire one. `learn.sh`
+# reads this file; nothing else does.
+#
+# Each entry states what it is FOR, not just where it is. The `learn:` text goes
+# into the scholar's task verbatim: it is the difference between "ingest this
+# page" and "ingest the things from this page that will be asked about later".
+#
+#   mode: page   fetch this URL only
+#   mode: site   crawl, breadth-first, from this URL
+#
+#   url_prefix   the boundary of a `site` crawl. DEFAULT: the start URL's own
+#                DIRECTORY — which is narrower than it looks, and the reason a
+#                crawl often brings back a single page. A documentation index
+#                frequently sits one level below the pages it lists
+#                (…/codes/home/ listing …/codes/<name>/), and the default keeps
+#                none of them. Set this to the directory that CONTAINS both.
+#   max_pages    default 25, capped at 200
+#   max_depth    link hops from the start URL, default 2, capped at 5
+#   preprocess   what each fetched page becomes before the memory reads it.
+#                true (DEFAULT): a stateless LLM call keeps what the ontology
+#                and `learn:` ask for, in parts of `content_limit` characters.
+#                false: no preprocessing — the fetched text reaches the memory
+#                AS IS, no summary, no parts — for sources that are already
+#                clean documents (converted articles, curated notes).
+#                "{here}/fetchers/x.py::clean": your own function, called once
+#                per page as clean(page), page = {url, content, title}. It
+#                returns the text to ingest, a list of texts (one memory each),
+#                or None to skip the page.
+#                `learn:` is read by the default only.
+#   postprocess  "{here}/fetchers/x.py::link": your own function, run once the
+#                source's pages are in the memory, as link(urls, db) — the pages
+#                that landed, and the path of the memory database.
+#
+#   Both take `<key>_args` (keyword arguments for the function) and `<key>_env`
+#   (set before your file is imported), exactly as `fetcher:` does. A function
+#   that cannot be loaded stops its source before anything is read or replaced.
+#
+# A source with a vague `learn:` produces a vague memory. Say what will be asked
+# of it later, and say to keep numbers, commands and identifiers verbatim — a
+# paraphrased command is a broken command.
+
+content_limit: 20000
+
+sources:
+  # NO SOURCE, ON PURPOSE. This pack's memory is not learned from prose: it is
+  # Asymille's own catalogue, generated from its registries and loaded as it is,
+  # with no LLM —
+  #
+  #     ASYMILLE_HOME=… python fetchers/build_catalogue.py   # data/asymille-catalogue.ttl
+  #     python fetchers/ttl_instances.py                     # -> memory/asymille.db
+  #
+  # so `./learn.sh` has nothing to do here. A guide on fitting practice, a
+  # journal's guide for authors would be declared below, like this —
+  #
+  # - id: doc-index
+  #   url: "https://…"
+  #   mode: page          # page | site
+  #   about: >-
+  #     What this page is, in one sentence.
+  #   learn: |
+  #     What to take from it, and what will be asked of it later.
+  #
+  # — but read ontology/schema.ttl first: prose brings n-ary facts, and this
+  # memory is binary.
+  []

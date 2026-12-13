@@ -1,0 +1,327 @@
+# Design note — Asymille as a pack on HAPS
+
+Status: **first version built** (2026-12-13). The pack attaches to a platform,
+its application was run through a local HAPS with the agent's own tools, and
+its memory answers from Asymille's catalogue. Three things were *not* done and
+are named in §8: the agent has not been run with a model, the image has not
+been built, and nothing was published on a shared HAPS.
+
+Asymille's repository was not changed. Everything the pack needs of it and
+does not find there is in §9, as work owed.
+
+---
+
+## 1. What was asked
+
+Make Asymille — curve fitting, analysis and publication figures, today a page
+in a browser over a Python engine — usable by an agent of the platform, as a
+pack "like the pybigdft pack", carrying the functions an agent can use.
+
+## 2. The decisions
+
+Taken in conversation on 2026-12-13, in this order. Each one narrowed the next.
+
+| | decision | by |
+|---|---|---|
+| 1 | **Asymille runs as a HAPS application**, not as native tools in the host's process | the maintainer, "without hesitation" |
+| 2 | **The knowledge is a TTL**, put into the memory database without an LLM call | the maintainer |
+| 3 | **The agent is autonomous but narrow**: it uses the fits, the plots and the journal renderings. No chain of operations to compose | the maintainer, against a wider first proposal |
+| 4 | **A manual page per pack** (Asymille's own page, served by the platform as it serves a pack's agent or its graph) is wanted, and is **not treated here** | the maintainer |
+| 5 | **Asymille's repository is not modified** | the maintainer |
+
+What follows from them, and was chosen while building:
+
+- **One application, not two.** pybigdft has `bigdft` and `bigdft-dryrun`
+  (`role: check`). A fit takes milliseconds and its refusals are sentences
+  written for a person, so the fit is its own check.
+- **The application lives in the pack's repository** (`application/`), because
+  of decision 5. That is not its place: §9.
+- **The page's code is run, not ported.** Reading a file, laying out a figure:
+  both are JavaScript in Asymille, written without a DOM and already run in Node
+  by Asymille's own tests. The application loads those files as they are.
+
+## 3. Why an application, and not tools in the host
+
+The engine (`asymille/` without `asymille/web`) imports no web framework, takes
+arrays and returns a dictionary. Wrapping it as native tools was the short
+road. It was not taken, for what the table says.
+
+| | native tools in the pack | **HAPS application** |
+|---|---|---|
+| what the host installs | scipy, lmfit, matplotlib and Asymille, in the platform's process | nothing: the pack's two tools are standard library |
+| latency | milliseconds | seconds (measured: 4 to 8 s on a local HAPS, §8) |
+| what a fit leaves behind | nothing | a job record: the digest of every input file, the command as published with the commit of the code, the results — what a capsule and a method are built from |
+| reading a file, laying out a figure | to be rewritten in Python: a second importer, a second layout | the image holds Node: Asymille's `importer.js` and `plot.js` run as they are |
+| a fit after a calculation | a different kind of step | a step like the others: an `application:` step of a method |
+
+The second and fourth rows decided it. Asymille's own rule is that a figure's
+look is decided in one place (`plot.js` `layout`) and that `figures.py` only
+draws: a Python layout for the agent would have been the second source that
+rule forbids. And a host that must hold a numerical stack for one pack is a
+host that pack cannot leave.
+
+The cost is the latency. It is the right trade for an agent, which waits on a
+model for longer than that at every turn. It would be the wrong one for a
+person dragging a slider: §11.
+
+## 4. What a job is
+
+A job is a directory: `NAME.json` and the file of numbers it names. Nothing in
+either is executed.
+
+```json
+{"data": "spectrum.txt",
+ "x": "Frequence", "y": "Puissance",
+ "range": [1500, 2500],
+ "fit":    {"model": "p1:lorentzian + bg:constant"},
+ "figure": {"journal": "aps-1", "format": "pdf"}}
+```
+
+`fit` and `figure` are each optional. The full list of what a job may hold, and
+of what comes back, is in `application/README.md`; four points carry the design.
+
+**The model is one line of text.** Asymille already reads and writes a model
+as `p1:gaussian(center~5, sigma>0) + bg:linear` (`models.parse`, `models.write`).
+A string is the one shape a tool schema carries faithfully: a model as a nested
+object would reach the LLM as "an object", and it would invent one.
+
+**Names are enough.** A parameter the line gives no value takes one read from
+the data (`fitting.guess`); one the line writes is kept. So the agent chooses
+functions and estimates nothing. The result says, per parameter, where its
+starting value came from.
+
+**A refusal is a result.** An unknown column, a model that cannot be read, a
+preset that does not exist: the job completes with `ok: false` and Asymille's
+own sentence, which names what to change ("no column 'Count'. The file holds
+1: Energy, 2: Counts"). Only a failure of the program itself is a failure of
+the job.
+
+**The figure comes back with a description.** Nobody sees the picture before
+deciding whether it is the right one, least of all an agent. `figure.json`
+says what is on it: size, type, each curve with its number of points and its
+ranges, the preset and the reserve Asymille states of its presets.
+
+Left out of a job, on purpose (decision 3): §10.
+
+## 5. How the application is made
+
+```
+JOB.json + data ──► asymille_job.py
+                      │  read      page.js ─► importer.js          the page's own detection of
+                      │                                            headings, units, separators
+                      │  fit       asymille.fitting                guess, then fit
+                      │  lay out   page.js ─► model.js, plot.js    the graph the page would make,
+                      │                                            the preset, the list of things to draw
+                      │  draw      asymille.figures                that list, as PDF, EPS, TIFF, PNG, SVG
+                      ▼
+                    out/  result.json  report.txt  curve.csv  figure.<fmt>  figure.json
+```
+
+`asymille_job.py` decides nothing about a fit or a figure: it carries a job to
+the code that does. `page.js` loads Asymille's scripts from `ASYMILLE_HOME` the
+way `tools/check_page.js` does, and builds the graph with the page's own calls
+(`sheetFrom`, `plot`, `addFit`, `showFit`, `applyFormat`, `layout`).
+
+**One copy, known.** Applying a journal's preset is `applyJournal`, in
+`page/js/inspect.js`, a panel that needs a browser. `page.js` holds its five
+lines as `formatOf` and hands the result to `plot.applyFormat`, which is the
+page's own. This is the one place where the application could drift from the
+page (§9).
+
+**One choice made here.** The engine draws a fitted curve on 800 points.
+Measured on the example spectrum (4001 points over 4000 kHz, a peak 2 kHz
+wide): the curve as drawn peaked at 1.61e-7 where the fit puts 2.03e-7 — the
+figure showed a fit lower than the one found. The job asks for four points per
+point of data fitted (800 at least, 20 000 at most), and the peak is drawn at
+2.05e-7. `fit.points` overrides it.
+
+`runtime.py` publishes the application and serves it, on the model of
+execution-kit's `echo` runtime. What is fixed there, and therefore in no job:
+the command (an argv, never a shell); the code, whose commit is written into
+the published `code`; what a job may bring — `JOB.json` and files of numbers,
+by name, eight at most, at the top of the archive. Each job runs in its own
+directory with an environment of three names.
+
+## 6. The agent
+
+`config.yaml`, read-only by construction: no web, no shell, no code execution.
+
+| tool | from | what |
+|---|---|---|
+| `query_memory` | the memory | Asymille's catalogue: which function, which parameter, which preset |
+| `prepare_job` | `tools/jobs.py` | writes `jobs/NAME/NAME.json` beside a copy of the data, from scalar arguments |
+| `run_applications`, `run_submit`, `run_result`, `run_cancel` | `execution_kit.tools` | the application, on the user's target |
+| `read_result` | `tools/jobs.py` | the fit in a few lines, the warnings word for word, what the figure shows |
+| `declare_file` | `pack_kit.outputs` | a figure or a table handed to the caller, who approves it |
+| files, search, `read_skill` | builtin | the first lines of a file of numbers; the two skills |
+
+Four calls per question, in a fixed order: `prepare_job`, `run_submit`,
+`run_result`, `read_result`.
+
+**The pack's two tools know nothing of Asymille.** They write and read JSON.
+Whether a model can be read, a column exists, a journal has a preset is said by
+the application, which holds the code that decides. A check of those in
+`tools/jobs.py` would be a second parser, wrong within a release. They check
+what concerns files: names, places, that a job which was run is not written
+over.
+
+**The full result never reaches the model.** Measured on two Gaussians and a
+line over 500 points: the engine's result is 203 824 characters of JSON, of
+which 146 784 are the curve. What `read_result` hands over for the example
+spectrum is under 2 000. The curve is a file.
+
+**What the prompt insists on**, because it is where a fit goes wrong without
+anyone noticing: warnings are passed on word for word; "converged" is not
+"right" (the description of the figure is how a fit at the wrong place shows);
+without error bars a reduced χ² is not a verdict; a preset is applied with its
+reserve, every time.
+
+## 7. The memory
+
+The knowledge is Asymille's registries, which are already exact. A model
+reading them back out of prose would return an approximation of a file that
+states the facts. So (decision 2):
+
+1. `fetchers/build_catalogue.py` writes `data/asymille-catalogue.ttl` from
+   what `functions.py`, `fitting.py`, `figures.py` and `journals.py` describe
+   of themselves — the descriptions the page draws its lists from. Each
+   function's example (`writtenAs`) is a line Asymille wrote and read back.
+2. `fetchers/ttl_instances.py` — pack-kit's own loader, copied as pack-kit
+   asks — writes the graph into `memory/asymille.db` under
+   `ontology/schema.ttl`. The only model that runs is the local one that
+   embeds labels.
+
+Measured: 376 individuals (55 fit functions, 192 parameters, 42 derived
+quantities, 28 journal presets, 12 publishers, 27 functions of a custom
+expression, 6 families, 5 methods, 5 formats, 4 weightings), 1 511 triplets, 0
+rejected, loaded in 21 s, a database of 2.6 MB. Asked "how wide is a single
+column figure for Physical Review", `query_memory` returns the three APS
+presets with their widths and the reserve; asked for "an exponential decay
+with two time constants", `exp_decay2` first, with its line.
+
+Three choices:
+
+- **`binary`**, not `nary`: every fact is pairwise. Prose learned beside the
+  catalogue later would bring n-ary facts; that is the day to rebuild in
+  `nary`, not to mix two shapes in one graph. `sources.yaml` declares nothing.
+- **What a job cannot ask for is not in the memory**: the 18 operations and the
+  instrument response are left out of the catalogue. An agent that read them
+  would promise them.
+- **The reserve travels with every preset** (`hasReserve`): Asymille says its
+  presets were written from the guides for authors and not re-read from the
+  publishers. The graph says it 28 times, the application says it in
+  `figure.json`, `read_result` tells the agent to say it.
+
+**What the graph does not know**: which model suits which measurement. That is
+a judgement, written nowhere in the registries. It is in `skills/`
+(`choosing-a-model`, `figure-for-a-journal`), which are **a first draft
+written with the pack**, from Asymille's own notes and warnings — not a
+maintainer's practice, and to be reviewed as such.
+
+## 8. What was measured, and what was not
+
+On one machine, 2026-12-13, Asymille at commit `af48778`.
+
+| | |
+|---|---|
+| the engine alone, two Gaussians and a line on 500 points | `guess` 3 ms, `fit` 12 ms |
+| one job, run directly: the example spectrum (4001 points), a Lorentzian on a constant, a PDF at `aps-1` | 0.6 s inside the program; 2.0 s for the process as the runtime sees it |
+| the same job through a local HAPS (execution-kit's devstack), submitted and read with `execution_kit.tools` | 4 to 8 s from `run_submit` to the files written back |
+| what the job record holds | the sha256 of `JOB.json` and of the data file, the command as published with Asymille's commit, `argv`, the results, the elapsed time |
+| the runtime's refusal of a file that is not a job's | the job fails before anything runs, naming the file |
+| attaching the pack | `use_pack("fit")` → `connected`, `delegate_to_asymille`; the agent holds the 8 tools above and no shell, web or code tool |
+| both configurations | `agent-slapsci --validate` exits 0 |
+| tests | 31, none calling a model; 20 run with neither Asymille nor a HAPS |
+
+Not measured, and not to be read as done:
+
+- **The agent with a model.** No key was available. That the prompt leads a
+  model to the four calls, to the right function, to passing warnings on, is a
+  design, not an observation. This is the first thing to run.
+- **The image.** `application/Dockerfile` is written and was not built (no
+  Docker daemon on the machine). The runtime ran from a virtual environment.
+  Without a digest, a job record says which commit of Asymille ran but not
+  which numpy, scipy and lmfit.
+- **A shared HAPS.** Only the devstack: one machine, password accounts, no
+  instance suffix, no queue.
+- **The platform's resolver.** The tools ran with execution-kit's local
+  resolver (one user, files under `EXECUTION_KIT_HOME`), not with the
+  platform's, which reads the user from the workspace path.
+- **Fonts.** The machine has no Arial: every figure was drawn in Liberation
+  Sans, which has its metrics. The application says so in each result.
+
+## 9. What is owed
+
+**To Asymille's repository** (untouched here, decision 5):
+
+1. **`applyJournal` moves from `inspect.js` to `plot.js`**, beside
+   `applyFormat`. `page.js` then calls it and its copy goes. Five lines.
+2. **The application moves there**: `asymille_job.py`, `page.js`, `runtime.py`,
+   the Dockerfile, and `tests/test_application.py`. A program that runs
+   Asymille belongs with Asymille's tests, so that a change of `model.js` that
+   breaks a job fails where it is made. The pack keeps the agent's side. Until
+   then, the application is tied to the page's internal calls with nothing in
+   Asymille's repository to say so.
+3. **A licence.** The repository has none; the pack has none either, rather
+   than choose one for it.
+
+**To execution-kit, or the HAPS** (already noted in `execution-on-haps.md`):
+
+4. **What an application accepts does not travel.** `Application.accepts`
+   exists, and `HapsBackend` does not fill it. So `run_submit` sends every
+   file of the job's directory, and the runtime is the only check. It is why a
+   job is a directory of its own, and why `prepare_job` builds it. The runtime
+   publishes its list as a tag (`accepts::…`) for the day it is read.
+
+**To publish:**
+
+5. Build the image, run the tests against it, publish with `--image <digest>`.
+6. Who publishes, and under which instance, on the shared server.
+
+**On the platform:** nothing to install — `pack-kit` and `execution-kit` are
+its own dependencies. The memory is rebuilt at install by one command, with no
+key. A pack-kit release could carry the database as pybigdft's does.
+
+## 10. Left out, and how each would open
+
+Each is in the engine or the page today. None is reachable from a job, and the
+prompt says so rather than letting the agent improvise.
+
+| left out | where it is | what opening it takes |
+|---|---|---|
+| the 18 operations (smoothing, baselines, derivative, Fourier, peak finding…) | `analysis.run`, by name | an `operations` section of a job, and their entries in the catalogue. The risk is the agent composing a treatment: open them one at a time, with a skill each |
+| several curves on one figure | `model.addData` | `y` as a list. Small |
+| the same fit over many files | `model.runSeries`, in JavaScript, with the server injected | Node can run it against the engine in the image. The neighbour-to-neighbour rule must not be rewritten |
+| a global fit, errors on x, a measured response | `fitting.fit_global`, `sigma_x`, `response` | more columns named in a job |
+| spreadsheets, Origin projects | `files.js` | loading it in `page.js`; untested in Node |
+| an Asymille project as an output | `model.serialize` | one more file under `out/`. Adding an output breaks nothing, and it is what would let a person open in the page what the agent did |
+
+## 11. The manual page (not treated here)
+
+Decision 4: a pack could also bring a page for people who do not want an
+agent — Asymille's own, or the BigDFT workshop — served by the platform as it
+serves a pack's agent or its graph. Four remarks for the day it is taken up:
+
+- **Optional.** `hpc_infrastructure` has nothing to show. It would be a fifth
+  surface, declared by the packs that have one.
+- **The panel contract does not fit as it is.** A panel is published by an
+  installed library; a pack is a directory. Either the page becomes a library
+  the host installs, or it runs in a container, as JupyterLab does. The second
+  keeps what decision 1 bought: the host imports nothing.
+- **A tension of Asymille's own.** Its page computes in the request, in
+  milliseconds, and that is what makes fitting by hand possible. A HAPS job per
+  gesture would break it. Whether a fit made by hand leaves a record, and
+  when, is to be decided there. Asymille's standalone server also forbids
+  being framed (`frame-ancestors 'none'`).
+- **What ties the agent and the page is a file**: the project. See the last
+  row of §10.
+
+## 12. Open questions
+
+1. Does the application move to Asymille's repository now, or after the agent
+   has been tried with a model? (§9, 2)
+2. Which of §10 opens first? Several curves on one figure is the smallest and
+   the most likely to be asked.
+3. Should a method (`method_library/`) with an `application: asymille` step be
+   the acceptance test, as it is for pybigdft — a fit frozen into a capsule
+   and replayed?

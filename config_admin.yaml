@@ -1,0 +1,173 @@
+# Asymille pack — the MAINTAINER's agents.
+#
+# Never loaded by use_pack: pack-kit reads config.yaml and only config.yaml, so a
+# user's conversation cannot reach any of this. Launched by hand, or from the
+# Agent tab of serve.sh:
+#
+#     uv run agent-slapsci -c config_admin.yaml --terminal
+#
+# The curator is the maintainer's INTERFACE to the pack. It is where the pack
+# grows, in four directions:
+#
+#   the memory     which pages are worth declaring in sources.yaml, why X is
+#                  missing, what has gone stale and must be purged
+#   the method     the pack's skills (skills/<name>/SKILL.md) are READ by the
+#                  curator — it no longer writes them (see its tools below).
+#                  The method grows from EXPERIENCE instead: the builder, the
+#                  agent that acts, keeps a memory of what it did (aom-memory,
+#                  `hooks:` on its block); the maintainer judges those episodes
+#                  and fixes the recipes they consolidate into
+#   the tools      it asks the builder — the second agent below — to write a
+#                  Python tool into tools/, then wires it into config.yaml
+#   the check      validate_pack, after every change: agent-slapsci --validate
+#                  on the config, without a shell
+#
+#   learn.sh                 bulk ingestion of the sources DECLARED in
+#                            sources.yaml — deterministic, one stateless call per
+#                            page, no agent. Use it for the routine.
+#   pack_kit.serve           the web UI: inspect the graph, arbitrate pending
+#                            merges, review dead letters, inject by hand.
+#
+# Do NOT use the curator to ingest a whole site. It was tried, and an agent told
+# to "learn this documentation" crawls, reads one file, and writes a single
+# summary of its own making: one memory from a 41 KB page. That is what learn.sh
+# exists for.
+#
+# WHAT IS CONFIRMED, AND WHY. Everything these two agents write ends up in front
+# of users: a skill is text the user's agent obeys, a tool is code it runs. So
+# every write asks you first (policy: ask). Policies are per TOOL, not per path:
+# the curator's sandbox is the whole pack, and the same confirmation is all that
+# stands between it and this very file. Read what it proposes to write here as
+# carefully as what it proposes for config.yaml.
+
+agents:
+
+  asymille_curator:
+    provider: anthropic
+    model: claude-sonnet-5
+    prompt_file: "{here}/prompts/curator.md"
+    max_history_messages: 40
+    model_params:
+      temperature: 0.1
+    tools:
+      # `web` is granted HERE and nowhere else in the pack. It reads the network,
+      # which is a different authority from reading the sandbox, and it is the
+      # expensive one. `search` comes with it: crawl_site returns an INDEX, not
+      # the pages, so without search a crawl is unusable. No shell: the one
+      # command the curator needs is validate_pack, below.
+      builtin: [web, search, files]
+      native:
+        - file: "{module:memory_tools}"
+          # The full surface, including the destructive ones. purge_source is
+          # what makes re-learning possible: a page that changed must have its
+          # old memories dropped, or the graph asserts the old and the new facts
+          # side by side and nothing flags the contradiction.
+          functions: [query_memory, add_text, add_file, consolidate_memories,
+                      purge_source, run_coreference]
+          env:
+            MEMORY_DB: "{here}/memory/asymille.db"
+            MEMORY_ONTOLOGY: "{here}/ontology/schema.ttl"
+            MEMORY_PROVIDER: anthropic
+            MEMORY_MODEL: claude-haiku-4-5
+            MEMORY_EXTRACTION_PASSES: "2"
+            MEMORY_TRIPLET_MODE: binary   # must match config.yaml
+            MEMORY_AUTO_CONSOLIDATE: "false"
+            MEMORY_COREFERENCE: "false"
+        - module: pack_kit.maintainer_tools
+          # check_skills is off, with the skill writing it checked (below).
+          # functions: [validate_pack, check_skills]
+          functions: [validate_pack]
+      # delegate_to_asymille_builder: the tools are written by an agent that
+      # holds a shell and never reads the network. The curator reads the
+      # network and never holds a shell. Neither alone has both.
+      agents: [asymille_builder]
+      # The pack's skills, READ — and building-pack-tools, to review what the
+      # builder hands back; it lives in maintainer_skills/, which the user's
+      # agent never sees.
+      #
+      # Skill WRITING is off: writing-pack-skills (the interview procedure) is
+      # no longer loaded, check_skills (above) is off, and the curator's prompt
+      # no longer asks for it. Measured (aom_memory, eval/s1/BILAN.md, "côté
+      # utilisateur d'un pack"): the same recipe given to the agent as a skill
+      # it reads with read_skill was turned into a plan to manage, and ran out
+      # of iterations before answering in 2 runs out of 3; injected with the
+      # request, it was followed, 3 out of 3, for 2.5 times fewer tokens. The
+      # method now comes from the builder's experience memory (below). The
+      # files stay in maintainer_skills/: uncomment to get the old way back.
+      skills:
+        dir: "{here}/skills"
+        files:
+          # - "{here}/maintainer_skills/writing-pack-skills/SKILL.md"
+          - "{here}/maintainer_skills/building-pack-tools/SKILL.md"
+      options:
+        show_tool_calls: true
+        max_tool_iterations: 40
+        # The whole pack: skills/, config.yaml, sources.yaml are its to edit.
+        workdir: "{here}"
+        policy:
+          default: allow
+          ask: [write_file, edit_file, delete_file, append_to_file,
+                insert_after_line, fetch_url, crawl_site, purge_source]
+
+  asymille_builder:
+    provider: anthropic
+    model: claude-sonnet-5
+    prompt_file: "{here}/prompts/builder.md"
+    # A tool is designed, written, run, fixed and validated: many turns.
+    max_history_messages: 60
+    model_params:
+      temperature: 0.1
+    # Its EXPERIENCE memory (aom-memory turn hook, agent-slapsci >= 0.3.0). The
+    # builder is the agent that acts — it writes code, runs it, fixes it — so
+    # its turns are the ones worth learning from. Around every task the curator
+    # delegates to it:
+    #   before  the closest recipe consolidated from judged episodes (else a
+    #           short index of similar past builds, else nothing) is put in
+    #           front of the task;
+    #   during  every tool call, result and error is recorded, without an LLM;
+    #   after   the task is written as an episode, even when it failed or was
+    #           stopped — a failure is the most instructive episode.
+    # The maintainer judges the episodes (`aom-memory review`) and consolidates
+    # the judged ones into recipes (`aom-memory consolidate`), with
+    # AOM_HOME={here}/experience. The builder never validates its own work.
+    #
+    # experience/ is VERSIONED with the pack, unlike memory/: the domain memory
+    # is rebuilt by learn.sh, the experience is lived once and cannot be.
+    hooks:
+      - name: aom_memory
+        options:
+          home: "{here}/experience"
+    tools:
+      # `code` for check_python_syntax before every write; `shell` to run what
+      # it wrote. No `web`, no `external`: what it needs to know about the
+      # domain comes in the curator's task, not from pages it would read with a
+      # shell in hand.
+      builtin: [files, search, code, shell]
+      native:
+        # add_dependency: a library a tool needs goes into pyproject.toml (so
+        # `uv sync` rebuilds it and publish ships it) and is installed — a PyPI
+        # name only, never a URL, a path or an option, and asked first below.
+        - module: pack_kit.maintainer_tools
+          functions: [validate_pack, add_dependency]
+      skills:
+        dir: "{here}/maintainer_skills"
+        enable: [building-pack-tools]
+      options:
+        show_tool_calls: true
+        max_tool_iterations: 60
+        # tools/ only. It cannot touch config.yaml, the skills, the memory or
+        # the prompts: it hands the curator a YAML entry, and the curator wires it.
+        workdir: "{here}/tools"
+        policy:
+          default: allow
+          # It writes Python that the USER's agent will run. run_command's
+          # danger scoring filters commands, not generated code. And installing
+          # a package runs code from PyPI: you see its name before it does.
+          ask: [write_file, edit_file, delete_file, append_to_file, insert_after_line,
+                add_dependency]
+
+
+pool:
+  entry_agent: asymille_curator
+  # One delegation deep: curator → builder, and no further.
+  max_depth: 1
